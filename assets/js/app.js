@@ -113,6 +113,7 @@
   }
 
   function go() {
+    const lbx = document.getElementById("lightbox"); if (lbx && lbx.open) lbx.close();
     let p = parseHash();
     let i = idxOf(p);
     if (i < 0) { i = 0; history.replaceState(null, '', '#/'); }
@@ -218,6 +219,12 @@
     const src = FC_ASSETS.logos[key] || FC_ASSETS.icons[key];
     const name = (FC_ASSETS.logos[key] ? 'franconnect-' : 'franconnect-icon-') + key.replace(/^logo-/, 'logo-');
     const save = (blob, fn) => { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast(`<span>Downloading <b>${esc(fn)}</b></span>`); };
+    /* Logos ship as real files: a plain same-origin link downloads in every browser */
+    if (FC_ASSETS.logos[key] && location.protocol !== 'file:') {
+      const a = document.createElement('a'); a.href = `assets/logos/${name}.${ext}`; a.download = `${name}.${ext}`;
+      document.body.appendChild(a); a.click(); a.remove();
+      return toast(`<span>Downloading <b>${esc(name + '.' + ext)}</b></span>`);
+    }
     const blob = new Blob([src], { type: 'image/svg+xml' });
     if (ext === 'svg') return save(blob, name + '.svg');
     const m = src.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); const w = +m[1], h = +m[2];

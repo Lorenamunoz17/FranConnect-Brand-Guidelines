@@ -98,7 +98,7 @@
         </ol>
         <div class="downloads" data-a="up" style="--i:8">
           <div><h2 class="h-sm">Official brand assets</h2><p class="muted">Vector logos and icons extracted from the master Illustrator file.</p></div>
-          <div class="chips"><a class="chip chip--solid" href="downloads/franconnect-logo-pack.zip" download>${I.dl}Logo pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-icon-pack.zip" download>${I.dl}Icon pack (.zip)</a></div>
+          <div class="chips"><a class="chip chip--solid" href="downloads/franconnect-logo-pack.zip" download>${I.dl}Logo pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-icon-pack.zip" download>${I.dl}Icon pack (.zip)</a><a class="chip chip--solid" href="downloads/poppins-font.zip" download>${I.dl}Poppins font (.zip)</a><a class="chip chip--solid" href="downloads/montserrat-font.zip" download>${I.dl}Montserrat font (.zip)</a></div>
         </div>
       </div>
     </section>`;
@@ -322,6 +322,7 @@
             <div class="spec-set" data-a="letters">${P.alphabet.map((l, li) => `<span class="spec-line">${letters(l, 4 + li * 20)}</span>`).join('')}<span class="spec-line spec-num">${letters(P.numerals, 44)}</span></div>
           </div>
           <p class="spec-sym">${esc(P.symbols)}</p>
+          <a class="chip chip--solid tf-dl" href="downloads/poppins-font.zip" download>${I.dl}Download Poppins (.ttf)</a>
         </div>
       </section>
       <section class="tf">${tab(M.name, M.role, '', 4)}
@@ -332,6 +333,7 @@
             <ul class="ui-nav"><li><i class="d1"></i>COMMAND CENTER</li><li><i class="d2"></i>ANALYTICS</li><li><i class="d3"></i>SALES</li></ul>
             <div class="ui-card"><strong>Training Dashboard</strong><span>View your assigned learning and track your progress.</span><span class="ui-btn">View Training</span></div>
           </div>
+          <a class="chip chip--solid tf-dl" href="downloads/montserrat-font.zip" download>${I.dl}Download Montserrat (.ttf)</a>
         </div>
       </section>
     </div>
