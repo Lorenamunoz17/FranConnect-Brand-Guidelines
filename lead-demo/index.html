@@ -3,45 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guided Lead Demo</title>
-<meta name="claude:search" content="Interactive guided product demo of a franchise sales CRM. The visitor types a question in a chat dock at the bottom and an animated cursor performs the steps on a mock lead record: closing a lead, marking it dead, moving it to an opening project, or checking compliance documents. Similar to an in-app walkthrough or digital adoption tour.">
+<title>FranConnect Guided Demo</title>
+<meta name="claude:search" content="Interactive guided product demo of the FranConnect franchise sales platform. The visitor types a question in a chat dock at the bottom and an animated cursor performs the steps on a mock lead record: closing a lead, marking it dead, moving it to an opening project, or checking compliance documents. Similar to an in-app walkthrough or digital adoption tour.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: shipped SaaS product, calm and exact; the bot is a patient trainer.
    IDEA: an in-app guided tour — the CRM itself is the picture, a ghost cursor acts it out.
    PICTURE: the lead record fills the top; the chat dock sits under it like a console.
-   COLOUR and TYPE: cobalt #1240e0 chrome, white panels, pale #eef2ff zones; status colours from the pipeline. Inter.
+   COLOUR and TYPE: FranConnect brand — Navy #021A38 chrome, Orange #E07300 actions, Blue #17669B links; Montserrat (platform), Poppins (guide).
    LAYOUT: app frame (rail + header + record) over a fixed-height chat dock; stacks on phones. */
-:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--panel:light-dark(#fff,#121829);--ink:light-dark(#141a2e,#e6e9f5);--mute:light-dark(#5d6680,#98a0b8);--line:light-dark(#dfe4f2,#252d45);--blue:#1240e0;--teal:#11a3a8;--orange:#e8820c;--green:#2e9e48;--red:#d0302f;--soft:light-dark(#eef2ff,#182040)}
+:root{color-scheme:light dark;--bg:light-dark(#F9F9F9,#010f22);--panel:light-dark(#fff,#04213f);--ink:light-dark(#021A38,#eef2f6);--mute:light-dark(#717171,#a9b6c4);--line:light-dark(#E7E6E4,#173a5c);--navy:#021A38;--deep:#134564;--blue:light-dark(#17669B,#40C9FF);--teal:light-dark(#134564,#C1DBEA);--orange:#E07300;--vivid:#FF7F0B;--green:#0B8F48;--red:#AC3446;--soft:light-dark(#E6EBEF,#0A2D52)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Montserrat,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+:focus-visible{outline:2px solid var(--vivid);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
-.logo{display:flex;align-items:center;gap:8px;font-weight:700}
-.logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:block;transform:skewX(-12deg)}
-.search{flex:1;max-width:380px;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;color:var(--mute);font-size:13px}
-.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.top{display:flex;align-items:center;gap:16px;height:52px;padding:0 16px;background:var(--navy);color:#fff;flex:none}
+.logo{display:flex;align-items:center;flex:none}.logo svg{height:26px;width:auto;display:block}
+.search{flex:1;max-width:380px;height:32px;border:1px solid #ffffff33;background:#ffffff12;color:#c1dbea!important;border-radius:6px;padding:0 10px;display:flex;align-items:center;color:var(--mute);font-size:13px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#C1DBEA}
 .who b{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px}
 .shell{flex:1;display:flex;overflow:hidden}
-.rail{width:52px;background:#0f2a5c;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:14px}
+.rail{width:52px;background:var(--deep);flex:none;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:14px}
 .rail span{width:20px;height:20px;border-radius:5px;background:#ffffff26}
-.rail span.on{background:#fff}
+.rail span.on{background:var(--vivid)}
 .stage{flex:1;overflow:auto;position:relative;padding:16px 18px 24px}
 @media(max-width:600px){.rail{display:none}.search{display:none}.stage{padding:12px}}
 </style>
 <header class="top">
-  <div class="logo"><i></i>LeadDesk</div>
+  <div class="logo"><svg role="img" aria-label="FranConnect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295.56 70.63" width="295.56" height="70.63"><path fill="#FFFFFF" d="M72.64 36.7L72.64 26.69C72.64 23.3 70.62 20.22 67.51 18.88L23.69 -0L23.7 0.16C24.18 8.28 29.44 15.62 37.65 19.62L72.64 36.7"/><path fill="#CFCDC9" d="M47.39 26.8L18.92 43.16L-0 33.93L20.49 23.58C28.55 19.52 38.72 20.33 45.78 25.6L47.39 26.8"/><path fill="#CFCDC9" d="M25.26 43.83L53.73 27.47L72.64 36.7L52.15 47.05C44.09 51.11 33.92 50.3 26.86 45.03L25.26 43.83"/><path fill="#FFFFFF" d="M-0 33.93L-0 41.86C-0 46.52 2.77 50.73 7.05 52.57L48.95 70.63L48.94 70.47C48.46 62.35 43.2 55.01 35 51.01L-0 33.93"/><path fill="#FFFFFF" d="M86.47 54.38L86.47 37.68L84.7 37.4C84.31 37.32 84 37.18 83.77 36.99C83.54 36.8 83.42 36.52 83.42 36.17L83.42 34.16L86.47 34.16L86.47 32.65C86.47 31.48 86.64 30.43 86.99 29.5C87.34 28.58 87.85 27.79 88.5 27.14C89.16 26.49 89.96 25.99 90.9 25.65C91.84 25.3 92.9 25.13 94.08 25.13C95.02 25.13 95.9 25.26 96.71 25.51L96.61 27.97C96.59 28.16 96.54 28.31 96.45 28.42C96.36 28.53 96.23 28.62 96.08 28.68C95.93 28.74 95.75 28.78 95.55 28.8C95.36 28.82 95.14 28.83 94.92 28.83C94.33 28.83 93.81 28.89 93.36 29.02C92.9 29.14 92.51 29.36 92.19 29.68C91.87 29.99 91.63 30.4 91.47 30.91C91.3 31.42 91.22 32.05 91.22 32.81L91.22 34.16L96.53 34.16L96.53 37.66L91.38 37.66L91.38 54.38L86.47 54.38"/><path fill="#FFFFFF" d="M103.92 37.52C104.56 36.3 105.32 35.34 106.19 34.64C107.07 33.95 108.1 33.6 109.29 33.6C110.24 33.6 110.99 33.81 111.56 34.22L111.24 37.9C111.18 38.13 111.08 38.3 110.95 38.4C110.83 38.5 110.66 38.55 110.45 38.55C110.25 38.55 109.95 38.52 109.56 38.45C109.17 38.39 108.79 38.35 108.42 38.35C107.88 38.35 107.39 38.43 106.97 38.59C106.54 38.75 106.16 38.98 105.82 39.28C105.49 39.58 105.19 39.94 104.93 40.36C104.67 40.79 104.43 41.27 104.2 41.81L104.2 54.38L99.29 54.38L99.29 33.98L102.17 33.98C102.68 33.98 103.03 34.07 103.23 34.25C103.43 34.43 103.56 34.75 103.63 35.21L103.92 37.52"/><path fill="#FFFFFF" d="M124.64 45.67C123.23 45.74 122.03 45.86 121.07 46.04C120.1 46.22 119.32 46.45 118.74 46.73C118.16 47 117.74 47.33 117.49 47.7C117.23 48.07 117.11 48.48 117.11 48.91C117.11 49.77 117.36 50.39 117.87 50.76C118.38 51.13 119.05 51.32 119.87 51.32C120.88 51.32 121.75 51.14 122.49 50.77C123.22 50.41 123.94 49.86 124.64 49.11L124.64 45.67M113.39 36.82C115.74 34.68 118.56 33.6 121.86 33.6C123.05 33.6 124.12 33.8 125.06 34.19C126 34.58 126.8 35.12 127.45 35.82C128.1 36.51 128.59 37.35 128.93 38.31C129.27 39.28 129.44 40.34 129.44 41.5L129.44 54.38L127.21 54.38C126.75 54.38 126.39 54.31 126.14 54.17C125.88 54.03 125.69 53.75 125.54 53.33L125.1 51.86C124.59 52.32 124.08 52.73 123.59 53.08C123.1 53.43 122.59 53.73 122.06 53.96C121.53 54.2 120.96 54.38 120.36 54.51C119.76 54.64 119.09 54.7 118.36 54.7C117.5 54.7 116.7 54.58 115.98 54.35C115.25 54.12 114.62 53.77 114.09 53.31C113.56 52.84 113.14 52.27 112.85 51.58C112.56 50.89 112.42 50.09 112.42 49.17C112.42 48.65 112.5 48.14 112.67 47.63C112.85 47.12 113.13 46.63 113.52 46.17C113.91 45.71 114.42 45.27 115.04 44.86C115.66 44.45 116.43 44.09 117.34 43.78C118.25 43.48 119.3 43.23 120.51 43.04C121.72 42.85 123.09 42.73 124.64 42.69L124.64 41.5C124.64 40.13 124.35 39.12 123.77 38.46C123.19 37.81 122.35 37.48 121.24 37.48C120.45 37.48 119.79 37.57 119.27 37.76C118.74 37.94 118.28 38.15 117.88 38.38C117.49 38.62 117.12 38.83 116.8 39.01C116.48 39.2 116.11 39.29 115.72 39.29C115.37 39.29 115.08 39.2 114.84 39.02C114.6 38.84 114.41 38.63 114.27 38.39L113.39 36.82"/><path fill="#FFFFFF" d="M138.64 36.49C139.05 36.08 139.49 35.69 139.95 35.34C140.4 34.99 140.89 34.69 141.4 34.45C141.91 34.2 142.46 34.01 143.04 33.87C143.62 33.73 144.26 33.66 144.95 33.66C146.06 33.66 147.05 33.85 147.91 34.23C148.77 34.61 149.49 35.14 150.07 35.82C150.64 36.5 151.08 37.32 151.38 38.26C151.68 39.21 151.83 40.26 151.83 41.4L151.83 54.38L146.92 54.38L146.92 41.4C146.92 40.15 146.63 39.19 146.06 38.5C145.49 37.82 144.62 37.48 143.46 37.48C142.61 37.48 141.81 37.67 141.07 38.06C140.33 38.44 139.62 38.96 138.96 39.63L138.96 54.38L134.05 54.38L134.05 33.98L137.05 33.98C137.69 33.98 138.11 34.28 138.31 34.88L138.64 36.49"/><path fill="#FFFFFF" d="M171.1 38.3C170.95 38.48 170.81 38.63 170.67 38.73C170.53 38.84 170.33 38.89 170.06 38.89C169.81 38.89 169.57 38.82 169.33 38.66C169.09 38.51 168.8 38.34 168.47 38.14C168.14 37.95 167.75 37.78 167.29 37.63C166.83 37.48 166.26 37.4 165.59 37.4C164.73 37.4 163.97 37.56 163.32 37.87C162.67 38.18 162.13 38.63 161.7 39.21C161.27 39.79 160.95 40.5 160.74 41.33C160.52 42.16 160.42 43.09 160.42 44.14C160.42 45.23 160.53 46.2 160.77 47.05C161 47.89 161.33 48.61 161.77 49.18C162.21 49.76 162.74 50.2 163.36 50.5C163.98 50.79 164.69 50.94 165.47 50.94C166.25 50.94 166.88 50.85 167.37 50.65C167.85 50.46 168.26 50.25 168.59 50.02C168.92 49.79 169.21 49.57 169.46 49.38C169.7 49.19 169.98 49.09 170.28 49.09C170.68 49.09 170.98 49.25 171.18 49.55L172.59 51.34C172.04 51.98 171.46 52.51 170.82 52.94C170.18 53.37 169.52 53.72 168.84 53.98C168.16 54.23 167.45 54.41 166.73 54.52C166.01 54.63 165.29 54.68 164.57 54.68C163.32 54.68 162.13 54.45 161.01 53.98C159.9 53.5 158.93 52.82 158.09 51.92C157.26 51.01 156.6 49.91 156.11 48.61C155.63 47.3 155.39 45.81 155.39 44.14C155.39 42.64 155.6 41.25 156.03 39.98C156.46 38.7 157.1 37.59 157.93 36.65C158.77 35.72 159.8 34.99 161.03 34.46C162.27 33.93 163.68 33.66 165.29 33.66C166.81 33.66 168.15 33.91 169.3 34.4C170.44 34.89 171.47 35.59 172.39 36.5L171.1 38.3"/><path fill="#FFFFFF" d="M184.32 50.9C186.02 50.9 187.27 50.33 188.09 49.19C188.9 48.05 189.31 46.38 189.31 44.18C189.31 41.98 188.9 40.3 188.09 39.15C187.27 38 186.02 37.42 184.32 37.42C182.6 37.42 181.32 38 180.49 39.16C179.66 40.32 179.25 41.99 179.25 44.18C179.25 46.37 179.66 48.03 180.49 49.18C181.32 50.33 182.6 50.9 184.32 50.9M184.32 33.66C185.83 33.66 187.21 33.91 188.45 34.4C189.69 34.89 190.75 35.58 191.63 36.49C192.51 37.39 193.19 38.49 193.67 39.78C194.14 41.09 194.38 42.54 194.38 44.14C194.38 45.76 194.14 47.22 193.67 48.51C193.19 49.81 192.51 50.92 191.63 51.84C190.75 52.75 189.69 53.45 188.45 53.94C187.21 54.43 185.83 54.68 184.32 54.68C182.8 54.68 181.41 54.43 180.16 53.94C178.92 53.45 177.86 52.75 176.97 51.84C176.09 50.92 175.41 49.81 174.92 48.51C174.44 47.22 174.2 45.76 174.2 44.14C174.2 42.54 174.44 41.09 174.92 39.78C175.41 38.49 176.09 37.39 176.97 36.49C177.86 35.58 178.92 34.89 180.16 34.4C181.41 33.91 182.8 33.66 184.32 33.66"/><path fill="#FFFFFF" d="M202.74 36.49C203.14 36.08 203.58 35.69 204.04 35.34C204.5 34.99 204.98 34.69 205.49 34.45C206 34.2 206.55 34.01 207.13 33.87C207.71 33.73 208.35 33.66 209.04 33.66C210.15 33.66 211.14 33.85 212 34.23C212.86 34.61 213.58 35.14 214.16 35.82C214.74 36.5 215.17 37.32 215.47 38.26C215.77 39.21 215.92 40.26 215.92 41.4L215.92 54.38L211.01 54.38L211.01 41.4C211.01 40.15 210.72 39.19 210.15 38.5C209.58 37.82 208.71 37.48 207.55 37.48C206.7 37.48 205.9 37.67 205.16 38.06C204.42 38.44 203.72 38.96 203.05 39.63L203.05 54.38L198.14 54.38L198.14 33.98L201.14 33.98C201.78 33.98 202.2 34.28 202.4 34.88L202.74 36.49"/><path fill="#FFFFFF" d="M225.17 36.49C225.58 36.08 226.01 35.69 226.47 35.34C226.93 34.99 227.41 34.69 227.92 34.45C228.43 34.2 228.98 34.01 229.56 33.87C230.14 33.73 230.78 33.66 231.47 33.66C232.58 33.66 233.57 33.85 234.43 34.23C235.29 34.61 236.01 35.14 236.59 35.82C237.17 36.5 237.6 37.32 237.9 38.26C238.2 39.21 238.35 40.26 238.35 41.4L238.35 54.38L233.44 54.38L233.44 41.4C233.44 40.15 233.15 39.19 232.58 38.5C232.01 37.82 231.14 37.48 229.98 37.48C229.13 37.48 228.33 37.67 227.59 38.06C226.85 38.44 226.15 38.96 225.48 39.63L225.48 54.38L220.57 54.38L220.57 33.98L223.58 33.98C224.21 33.98 224.63 34.28 224.83 34.88L225.17 36.49"/><path fill="#FFFFFF" d="M256.15 41.83C256.15 41.2 256.06 40.6 255.88 40.03C255.7 39.47 255.43 38.98 255.07 38.55C254.71 38.13 254.26 37.79 253.71 37.55C253.16 37.3 252.52 37.18 251.79 37.18C250.37 37.18 249.26 37.59 248.44 38.39C247.63 39.2 247.1 40.35 246.88 41.83L256.15 41.83M246.78 44.8C246.86 45.84 247.05 46.75 247.34 47.51C247.63 48.27 248.01 48.9 248.49 49.4C248.97 49.9 249.53 50.27 250.19 50.51C250.85 50.76 251.57 50.88 252.37 50.88C253.16 50.88 253.85 50.79 254.43 50.6C255 50.42 255.51 50.21 255.94 49.99C256.37 49.76 256.75 49.56 257.07 49.37C257.4 49.19 257.71 49.09 258.02 49.09C258.43 49.09 258.73 49.25 258.93 49.55L260.34 51.34C259.8 51.98 259.19 52.51 258.51 52.94C257.84 53.37 257.13 53.72 256.39 53.97C255.66 54.23 254.91 54.41 254.15 54.52C253.38 54.63 252.65 54.68 251.93 54.68C250.51 54.68 249.19 54.44 247.97 53.97C246.75 53.5 245.69 52.81 244.79 51.89C243.89 50.97 243.18 49.82 242.66 48.47C242.15 47.11 241.89 45.53 241.89 43.74C241.89 42.35 242.11 41.04 242.56 39.82C243.02 38.59 243.66 37.52 244.5 36.61C245.35 35.71 246.37 34.99 247.59 34.46C248.8 33.93 250.17 33.66 251.69 33.66C252.98 33.66 254.16 33.87 255.25 34.28C256.34 34.69 257.27 35.29 258.06 36.08C258.84 36.87 259.45 37.83 259.89 38.98C260.34 40.13 260.56 41.44 260.56 42.91C260.56 43.65 260.48 44.15 260.32 44.41C260.16 44.67 259.86 44.8 259.41 44.8L246.78 44.8"/><path fill="#FFFFFF" d="M278.86 38.3C278.71 38.48 278.57 38.63 278.43 38.73C278.29 38.84 278.09 38.89 277.82 38.89C277.57 38.89 277.32 38.82 277.09 38.66C276.85 38.51 276.56 38.34 276.23 38.14C275.9 37.95 275.51 37.78 275.05 37.63C274.59 37.48 274.02 37.4 273.35 37.4C272.49 37.4 271.73 37.56 271.08 37.87C270.43 38.18 269.89 38.63 269.46 39.21C269.03 39.79 268.71 40.5 268.5 41.33C268.28 42.16 268.18 43.09 268.18 44.14C268.18 45.23 268.29 46.2 268.53 47.05C268.76 47.89 269.09 48.61 269.53 49.18C269.97 49.76 270.5 50.2 271.12 50.5C271.74 50.79 272.45 50.94 273.23 50.94C274.01 50.94 274.64 50.85 275.13 50.65C275.61 50.46 276.02 50.25 276.35 50.02C276.68 49.79 276.97 49.57 277.21 49.38C277.46 49.19 277.74 49.09 278.04 49.09C278.44 49.09 278.74 49.25 278.93 49.55L280.35 51.34C279.8 51.98 279.21 52.51 278.58 52.94C277.94 53.37 277.28 53.72 276.6 53.98C275.91 54.23 275.21 54.41 274.49 54.52C273.77 54.63 273.05 54.68 272.33 54.68C271.07 54.68 269.89 54.45 268.77 53.98C267.66 53.5 266.68 52.82 265.85 51.92C265.02 51.01 264.36 49.91 263.87 48.61C263.39 47.3 263.15 45.81 263.15 44.14C263.15 42.64 263.36 41.25 263.79 39.98C264.22 38.7 264.86 37.59 265.69 36.65C266.53 35.72 267.56 34.99 268.79 34.46C270.03 33.93 271.44 33.66 273.05 33.66C274.57 33.66 275.91 33.91 277.06 34.4C278.2 34.89 279.23 35.59 280.15 36.5L278.86 38.3"/><path fill="#FFFFFF" d="M290.21 54.7C288.43 54.7 287.07 54.2 286.12 53.2C285.17 52.2 284.7 50.82 284.7 49.05L284.7 37.66L282.61 37.66C282.35 37.66 282.12 37.57 281.94 37.4C281.75 37.23 281.66 36.97 281.66 36.62L281.66 34.68L284.94 34.14L285.98 28.57C286.04 28.31 286.17 28.1 286.35 27.95C286.54 27.81 286.78 27.74 287.07 27.74L289.61 27.74L289.61 34.16L295.06 34.16L295.06 37.66L289.61 37.66L289.61 48.71C289.61 49.35 289.77 49.85 290.08 50.21C290.39 50.56 290.82 50.74 291.36 50.74C291.67 50.74 291.92 50.71 292.13 50.63C292.33 50.56 292.51 50.48 292.67 50.4C292.82 50.33 292.96 50.25 293.07 50.18C293.19 50.1 293.31 50.07 293.43 50.07C293.58 50.07 293.7 50.1 293.79 50.18C293.88 50.25 293.98 50.36 294.09 50.5L295.56 52.89C294.84 53.49 294.02 53.94 293.09 54.24C292.16 54.55 291.2 54.7 290.21 54.7"/></svg></div>
   <div class="search">Search leads, stores…</div>
   <div class="who">Corporate Admin <b>CA</b></div>
 </header>
@@ -70,14 +69,14 @@ button{cursor:pointer}
 .tabs button.on{background:var(--soft);color:var(--ink);font-weight:600}
 .pipe{display:flex;overflow-x:auto;gap:2px;padding-bottom:6px;scrollbar-width:thin}
 .pipe div{flex:none;padding:8px 18px 8px 22px;font-size:12px;font-weight:600;background:var(--soft);color:var(--mute);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);white-space:nowrap}
-.pipe div.done{background:light-dark(#d4f1f2,#123a3d);color:var(--teal)}
+.pipe div.done{background:light-dark(#C1DBEA,#134564);color:var(--teal)}
 .pipe div.cur{background:var(--orange);color:#fff}
 .pipe div.cur.g{background:var(--green)}.pipe div.cur.r{background:var(--red)}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:6px}
 .fields b{display:block;font-weight:600;font-size:13px}
 .sec{font-size:12px;font-weight:700;color:var(--mute);margin:18px 0 8px;text-transform:none}
-.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;width:6%;background:var(--teal)}
-.map{height:110px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--soft) 0 10px,transparent 10px 20px),var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--red);font-size:22px}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;width:6%;background:linear-gradient(90deg,#CA5409,#FF7F0B)}
+.map{height:110px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--soft) 0 10px,transparent 10px 20px),var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--orange);font-size:22px}
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--mute);font-weight:600}
 td a{color:var(--blue)}
 .yes{color:var(--green);font-weight:700}
@@ -120,15 +119,15 @@ td a{color:var(--blue)}
 <style>
 .steps{display:flex;gap:2px;margin-bottom:14px;overflow-x:auto}
 .steps div{flex:1 0 150px;padding:9px 20px;font-size:13px;font-weight:600;background:var(--soft);color:var(--mute);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
-.steps div.on{background:var(--blue);color:#fff}.steps div.past{background:light-dark(#d6dfff,#1c2a5c);color:var(--blue)}
-.info{background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.steps div.on{background:var(--navy);color:#fff}.steps div.past{background:light-dark(#C1DBEA,#134564);color:var(--teal)}
+.info{background:linear-gradient(90deg,#021A38 0%,#042344 50%,#0A3961 75%,#17669B 100%);color:#fff;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
 @media(max-width:640px){.form,.fields{grid-template-columns:minmax(0,1fr)}}
 .f label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 .f input,.f select{width:100%;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px;font-size:15px}
 .bar{display:flex;justify-content:space-between;margin-top:16px}
 .btn{height:38px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13px}
-.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.btn.go{background:var(--orange);border-color:var(--orange);color:#fff}.btn.go:hover{background:var(--vivid)}
 .chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .chk input{width:18px;height:18px}
 </style>
@@ -172,21 +171,21 @@ td a{color:var(--blue)}
 </div>
 
 <style>
-.dock{flex:none;height:min(260px,38vh);background:var(--panel);border-top:2px solid var(--blue);display:flex;flex-direction:column}
+.dock{flex:none;height:min(260px,38vh);background:var(--panel);border-top:3px solid var(--orange);font-family:Poppins,system-ui,sans-serif;display:flex;flex-direction:column}
 .log{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:min(620px,92%);padding:9px 12px;border-radius:10px;font-size:14px}
-.msg.u{align-self:flex-end;background:var(--blue);color:#fff}
+.msg.u{align-self:flex-end;background:var(--navy);color:#fff}
 .msg.b{align-self:flex-start;background:var(--soft)}
 .msg ol{margin:6px 0 0;padding-left:20px}.msg li{color:var(--mute)}.msg li.now{color:var(--ink);font-weight:600}.msg li.done{color:var(--green)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
 .chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
-.chips button:hover{border-color:var(--blue);color:var(--blue)}
+.chips button:hover{border-color:var(--orange);color:var(--orange)}
 form{display:flex;gap:8px;padding:0 16px 12px;align-items:center}
 form input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--bg)}
-form button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600}
+form button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--orange);color:#fff;font-weight:600}
 .spd{font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
 .spd button{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:500}
-.spd button.on{border-color:var(--blue);color:var(--blue)}
+.spd button.on{border-color:var(--orange);color:var(--orange)}
 .dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin:0 2px;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
 @keyframes b{50%{opacity:.2}}
 </style>
@@ -208,9 +207,9 @@ form button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var
 #cur.down::after{animation:pulse .45s}
 @keyframes pulse{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 .ring{position:fixed;z-index:49;border:2px solid var(--orange);border-radius:7px;pointer-events:none;transition:all .4s;opacity:0;box-shadow:0 0 0 4px #e8820c33}
-.tip{position:fixed;z-index:51;background:#141a2e;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .25s;max-width:260px}
+.tip{position:fixed;z-index:51;background:var(--navy);font-family:Poppins,system-ui,sans-serif;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .25s;max-width:260px}
 </style>
-<div id="cur"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#141a2e" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div id="cur"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#021A38" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
 <div class="ring" id="ring"></div>
 <div class="tip" id="tip"></div>
 
@@ -269,21 +268,24 @@ function reset(){status='FDD Call';renderPipe();setTab('primary');view('lead');d
 /* ---------- ghost cursor ---------- */
 const cur=$('#cur'),ring=$('#ring'),tip=$('#tip');
 const wait=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id!==run?rej('stop'):res(),ms/speed));
-async function point(sel,label,id){
+let target=null,label='';
+function place(){
+  if(target&&target.isConnected){const r=target.getBoundingClientRect();
+    cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;
+    Object.assign(ring.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'});
+    tip.style.left=Math.min(innerWidth-270,Math.max(8,r.left))+'px';tip.style.top=(r.top>60?r.top-36:r.bottom+10)+'px'}
+  requestAnimationFrame(place)}
+requestAnimationFrame(place);
+async function point(sel,lbl,id){
   const el=typeof sel==='string'?$(sel):sel;if(!el)return;
-  el.scrollIntoView({block:'nearest',inline:'nearest'});await wait(120,id);
-  const r=el.getBoundingClientRect();
-  cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;
-  Object.assign(ring.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px',opacity:1});
-  tip.textContent=label||'';tip.style.opacity=label?1:0;
-  const tx=Math.min(innerWidth-270,Math.max(8,r.left));const ty=r.top>60?r.top-36:r.bottom+10;
-  tip.style.left=tx+'px';tip.style.top=ty+'px';
+  el.scrollIntoView({block:'center',inline:'nearest'});document.documentElement.scrollTop=0;document.body.scrollTop=0;
+  await wait(120,id);target=el;ring.style.opacity=1;tip.textContent=lbl||'';tip.style.opacity=lbl?1:0;
   await wait(750,id);
 }
 async function click(sel,label,id){await point(sel,label,id);cur.classList.add('down');await wait(260,id);cur.classList.remove('down')}
 async function type(sel,text,label,id){await click(sel,label,id);const el=$(sel);el.value='';for(const ch of text){el.value+=ch;await wait(45,id)}await wait(200,id)}
 async function pick(sel,val,label,id){await click(sel,label,id);$(sel).value=val;await wait(300,id)}
-function hide(){ring.style.opacity=0;tip.style.opacity=0}
+function hide(){target=null;ring.style.opacity=0;tip.style.opacity=0}
 
 /* ---------- scenarios ---------- */
 const S={
@@ -348,7 +350,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&
 function run_active(){return ring.style.opacity==='1'}
 addEventListener('resize',hide);
 reset();
-say('Hi 👋 I’m your CRM guide. Ask me how to do something and I’ll do it on screen, step by step.');
+say('Hi 👋 I’m your FranConnect guide. Ask me how to do something and I’ll do it on screen, step by step.');
 }
 </script>
 </body>
