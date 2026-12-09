@@ -85,7 +85,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @media(max-width:600px){.kwg span{width:100%}}
 .hero{padding:clamp(36px,7vh,80px) max(5vw,16px) 30px;text-align:center;background:linear-gradient(180deg,#fff 0%,#F9F9F9 100%)}
 .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 auto 12px;max-width:760px;text-wrap:balance;color:#021A38}
-.hero p{font-size:16px;color:#717171;max-width:620px;margin:0 auto 26px}
+.hero p{font-size:16px;color:#717171;max-width:620px;margin:0 auto 22px}
 .ask{display:flex;gap:8px;max-width:720px;margin:0 auto;background:#fff;border:1px solid #CFCDC9;border-radius:12px;padding:8px;box-shadow:0 10px 30px #021A3814}
 .ask input{flex:1;border:0;outline:none;font-size:17px;padding:0 10px;height:48px;background:none}
 .ask button{height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
@@ -97,7 +97,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tp h3 i{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:#fff;font-style:normal}
 .tp button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0;color:var(--link);font-size:14px;border-top:1px solid var(--line)}
 .tp button:hover{text-decoration:underline}
-.how{max-width:1100px;margin:0 auto 40px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how{max-width:860px;margin:0 auto 22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
 .how div{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#021A38}
 .how b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
 @media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
@@ -106,24 +106,25 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <section class="hero">
     <h1>What would you like to learn how to do?</h1>
     <p>Ask in your own words. We’ll walk you through it on the portal, step by step, so you can see exactly where to click.</p>
+    <div class="how"><div><b>1</b><span>Type a question or choose a suggestion.</span></div><div><b>2</b><span>Watch the guide perform each step on the portal, with every click highlighted.</span></div><div><b>3</b><span>Ask a follow-up any time from the chat bar at the bottom.</span></div></div>
     <form class="ask" id="landForm"><input id="landQ" placeholder="e.g. How do I assign a task to someone on my team?" autocomplete="off" aria-label="Your question"><button>Show me</button></form>
     <div class="hint">Or pick one of the questions below.</div>
   </section>
   <section class="topics" id="topics"></section>
   <section class="kw"><h2>Not sure what to ask? Start with a keyword</h2><p>Click any keyword to see its guide right away.</p><div id="kws"></div></section>
-  <section class="how"><div><b>1</b><span>Type a question or choose a suggestion.</span></div><div><b>2</b><span>Watch the guide perform each step on the portal, with every click highlighted.</span></div><div><b>3</b><span>Ask a follow-up any time from the chat bar at the bottom.</span></div></section>
+
 </main>
 
 <style>
 #app{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
 .shell{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip;display:flex}
-.rail{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--navy);z-index:12;transition:width .25s;overflow:hidden;padding-top:12px}
+.rail{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--navy);z-index:12;transition:width .25s;overflow:hidden auto;scrollbar-width:none;padding:8px 0}.rail::-webkit-scrollbar{display:none}
 .rail.open{width:210px;box-shadow:6px 0 20px #0003}
-.rl{display:flex;align-items:center;gap:12px;padding:6px 7px;border:0;background:none;color:#fff;width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
+.rl{display:flex;align-items:center;gap:12px;padding:5px 7px;border:0;background:none;color:#fff;width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
 .rl i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
-.rl.on i{background:var(--yel);color:#fff}
+.rl.on i{background:#fff;color:#021A38}.rl.on i svg [stroke="#021A38"]{stroke:#fff}
 .rl.on span{color:#fff}
-.rl:hover i{background:#ffffff1a}.rl.on:hover i{background:var(--vivid)}
+.rl:hover i{background:#ffffff1a}.rl.on:hover i{background:#fff}
 .rl span{opacity:0;transition:opacity .2s}
 .rail.open .rl span{opacity:1}
 .wrap{flex:1;position:relative;overflow:hidden;overflow:clip;display:flex;margin-left:46px}
@@ -155,10 +156,18 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 <div id="app" hidden>
 <div class="shell">
   <nav class="rail" id="rail">
-    <button class="rl on" id="rlCmd"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></i><span>Command Center</span></button>
-    <button class="rl" id="rlRc"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v9H8l-4 4zM20 8v9l-3-3h-6"/></svg></i><span>Resource Center</span></button>
-    <button class="rl" id="rlAn"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Analytics</span></button>
-    <button class="rl" id="rlOps"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></i><span>Operations</span></button>
+    <button class="rl on" id="rlCmd"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z" fill="currentColor" stroke="none"/></svg></i><span>Command Center</span></button>
+    <button class="rl" id="rlAn"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 6.5a5 5 0 0 0-3 9V17h6v-1.5a5 5 0 0 0-3-9z" fill="currentColor" stroke="none"/><path d="M10 19.5h4M10.5 22h3M12 1v2.2M4.6 3.8 6.2 5.4M19.4 3.8 17.8 5.4M1.8 11H4M20 11h2.2"/></svg></i><span>Analytics</span></button>
+    <button class="rl" id="rlRc"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 4h13v9H8l-3 3v-3H3z"/><path d="M6 7.5h7M6 10h5M18 8h3v9h-2v3l-3-3h-6v-2"/></svg></i><span>Resource Center</span></button>
+    <button class="rl" id="rlOps"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-4M7 15h.01M12 6v.01M17 15h.01"/></svg></i><span>Operations</span></button>
+    <button class="rl" id="rlSales"><i><svg class="i" viewBox="0 0 24 24"><path d="M2 9l4-3 4 2 3-2 4 1 5 3-3 4-6 4-3-2-4-1z"/><path d="M8 13l3 2M10 11l3 2M13 9l3 3"/></svg></i><span>Franchise Sales</span></button>
+    <button class="rl" id="rlOpen"><i><svg class="i" viewBox="0 0 24 24"><circle cx="7" cy="16" r="4"/><path d="M10 13 20 3M16 7l3 3M18 5l2 2"/></svg></i><span>Opener</span></button>
+    <button class="rl" id="rlSales2"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="currentColor" stroke="none"/><path d="M15 8c-1-1-5-1.5-6 .5s5 2.5 5.5 4.5-4.5 2.5-6.5 1" stroke="#021A38" stroke-width="2.4"/></svg></i><span>Sales Tools</span></button>
+    <button class="rl" id="rlHub"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 4h13v9H8l-3 3v-3H3z"/><path d="M6 7.5h7M6 10h5M18 8h3v9h-2v3l-3-3h-6v-2"/></svg></i><span>The Hub</span></button>
+    <button class="rl" id="rlSup"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></i><span>Support</span></button>
+    <button class="rl" id="rlAdm"><i><svg class="i" viewBox="0 0 24 24"><path d="M12 2l2 3 3.5-.5.5 3.5 3 2-2 3 .5 3.5-3.5.5-2 3-3-2-3 2-2-3-3.5-.5.5-3.5-2-3 3-2 .5-3.5L10 5z" fill="currentColor" stroke="none"/><path d="M13 7l-3 5h4l-3 5" stroke="#021A38" stroke-width="1.8"/></svg></i><span>Admin</span></button>
+    <button class="rl" id="rlFin"><i><svg class="i" viewBox="0 0 24 24"><path d="M9 3h6l-2 3h-2zM10 6c-5 3-7 7-6 11 .5 3 3 4 8 4s7.5-1 8-4c1-4-1-8-6-11z" fill="currentColor" stroke="none"/><path d="M14 11c-1-.8-4-1-4 .7s4 1.2 4 3-3 1.5-4 .6M12 9.5v1M12 16.5v1" stroke="#021A38" stroke-width="1.6"/></svg></i><span>Finance</span></button>
+    <button class="rl" id="rlMkt"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 10v4h3l9 5V5L6 10z" fill="currentColor" stroke="none"/><path d="M7 14l1.5 5h2.5L10 15M18 9a4 4 0 0 1 0 6"/></svg></i><span>Marketing</span></button>
   </nav>
   <div class="wrap">
   <main class="stage" id="stage">
@@ -312,14 +321,34 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 </section>
 
 <style>
-.ang{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
-.ang aside a{display:block;padding:6px 0;color:#17669B;font-size:12.5px}
-.ang aside input{width:100%;height:32px;border:1px solid #CFCDC9;border-radius:3px;padding:0 8px;font-size:12.5px}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-.dcard{background:#fff;border:0;border-radius:3px;box-shadow:0 1px 3px #00000014;padding:0;text-align:left;cursor:pointer;overflow:hidden}
-.dcard .th{height:96px;background:#F9F9F9;border-top:4px solid #E07300;display:flex;align-items:flex-end;gap:5px;padding:10px 14px}
-.dcard .th i{flex:1;background:#17669B;border-radius:2px 2px 0 0}.dcard .th i:nth-child(even){background:#89A2B2}
-.dcard b{display:block;padding:10px 12px 2px;font-size:13px;color:#021A38}.dcard small{display:block;padding:0 12px 10px;color:#717171}
+.anh{background:#fff;margin:-18px -18px 18px;padding:16px 24px 12px;border-bottom:1px solid #E7E6E4}
+.anh h1{margin:0;font-size:24px;letter-spacing:2px;font-weight:700;color:#021A38}
+.ang{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}
+.anside{padding:18px 0 14px}.anside h3{margin:0 18px 10px;font-size:15px;color:#021A38}
+.anside hr{border:0;border-top:1px solid #CFCDC9;margin:16px 18px}
+.ansr{display:flex;align-items:center;margin:0 18px;border:2px solid #CFCDC9;border-radius:4px;padding:0 8px;background:#fff}
+.ansr input{flex:1;min-width:0;height:34px;border:0;outline:0;font-size:12.5px;background:none}
+.anside a{display:block;padding:7px 18px;color:#17669B;font-size:13px;cursor:pointer}.anside a span{color:#717171}
+.anside a.on{background:#F2F2F1}.anside a:hover{background:#F9F9F9}
+.anbar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.antabs{display:flex;border:1px solid #CFCDC9;border-radius:3px;overflow:hidden;background:#E7E6E4}
+.antabs button{border:0;border-left:1px solid #CFCDC9;background:#E7E6E4;color:#4a4a4a;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;padding:10px 18px}
+.antabs button:first-child{border-left:0}.antabs button.on{background:#fff;color:#17669B}
+.anseq{border:1px solid #CFCDC9;background:#fff;color:#17669B;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:12px;padding:10px 18px;border-radius:3px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 26px}
+.dcard{position:relative;background:#fff;border:0;border-radius:3px;box-shadow:0 1px 4px #00000017;padding:0;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
+.dcard:hover{box-shadow:0 4px 14px #0000002a}
+.dcard .th{position:relative;aspect-ratio:300/180;background:#fff;padding:4px 4px 5px}
+.dcard .th::before{content:"";position:absolute;right:0;top:0;width:58%;height:4px;background:#F0B46A}
+.dcard .th::after{content:"";position:absolute;right:0;top:0;width:4px;height:55%;background:#F0B46A}
+.dcard .th svg{display:block;width:100%;height:100%;border-left:3px solid #A9CDEA;border-bottom:3px solid #E7E6E4}
+.dcard .th .bb{position:absolute;left:0;bottom:0;width:45%;height:3px;background:#A9CDEA}
+.dcard .meta{display:flex;justify-content:space-between;gap:8px;padding:12px 14px 14px}
+.dcard b{display:block;font-size:14px;font-weight:500;color:#222}.dcard small{display:block;margin-top:5px;color:#717171;font-size:12.5px}
+.dcard .star{flex:none;width:30px;height:30px;padding:2px;border:0;background:none;color:#4a4a4a;cursor:pointer;border-radius:50%}.dcard .star:hover{background:#F2F2F1}.dcard .star.on{color:#E07300}
+.anempty{color:#717171;font-size:13px}
+.antabs button,.anseq{white-space:nowrap}
+@media(max-width:700px){.antabs{max-width:100%;overflow-x:auto}.antabs button{padding:8px 10px;font-size:10.5px;letter-spacing:.8px}.anseq{padding:8px 12px;font-size:10.5px}.anh{margin:-12px -12px 14px;padding:12px 14px}}
 .tbar{background:#fff;box-shadow:0 1px 3px #00000014;margin-bottom:12px}.tbar .row{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #E7E6E4}.tbar .row b{flex:1;text-align:center;font-weight:500;font-size:14px;color:#021A38}.tbar .ic{border:0;background:none;width:30px;height:30px;border-radius:4px;color:#717171;font-size:14px}.tbar .ic:hover{background:#E6EBEF}.tbar .fl{padding:6px 12px;font-size:11.5px;color:#717171}
 .closeb{height:34px;border:1px solid #E7E6E4;background:#fff;border-radius:3px;padding:0 16px;color:#17669B;font-weight:600;font-size:12px;margin-bottom:8px}
 .bhead{background:#17669B;color:#fff;font-weight:600;font-size:12.5px;padding:6px 10px}.bsel{padding:10px}
@@ -373,16 +402,10 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 @media(max-width:900px){.w3,.kgrid,.ang{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="vAn" hidden>
-  <div class="ph"><div><h1>Analytics</h1><div class="crumb">⌂ / Analytics</div></div><div class="tabs"><button class="on">Dashboards</button><button>My Subscriptions</button></div></div>
-  <div class="ang"><aside class="box" style="padding:14px"><input placeholder="Search by dashboard name" aria-label="Search dashboards"><div style="font-weight:700;margin:14px 0 6px">Dashboard Categories</div><a>All (22)</a><a>Sales Index (1)</a><a>Foundation (3)</a><a>Develop (6)</a><a>Operations (8)</a><a>Profit (2)</a></aside>
-    <div class="dgrid">
-      <button class="dcard" id="dFso"><div class="th"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:30%"></i></div><b>Franchise Sales Optimization</b><small>Develop</small></button>
-      <button class="dcard" id="dLa"><div class="th"><i style="height:70%"></i><i style="height:35%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:65%"></i></div><b>Lead Activity</b><small>Develop</small></button>
-      <button class="dcard"><div class="th"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i></div><b>Franchise Awarding and Opening Progress</b><small>Develop</small></button>
-      <button class="dcard"><div class="th"><i style="height:50%"></i><i style="height:25%"></i><i style="height:85%"></i></div><b>Unit Openings</b><small>Develop</small></button>
-      <button class="dcard"><div class="th"><i style="height:65%"></i><i style="height:45%"></i><i style="height:30%"></i><i style="height:80%"></i></div><b>Broker Performance</b><small>Develop</small></button>
-      <button class="dcard"><div class="th"><i style="height:20%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:40%"></i></div><b>Lead Engagement</b><small>Foundation</small></button>
-    </div></div>
+  <div class="anh"><div><h1>ANALYTICS</h1><div class="crumb">⌂ / Analytics</div></div></div>
+  <div class="ang"><aside class="box anside"><h3>Search</h3><label class="ansr"><input id="anSearch" placeholder="Search by dashboard name" aria-label="Search by dashboard name"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#021A38" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#021A38" stroke-width="2.6"/></svg></label><hr><h3>Dashboard Categories</h3><div id="anCats"></div></aside>
+    <div><div class="anbar"><div class="antabs" id="anTabs"><button class="on" data-t="all">All</button><button data-t="fav">Favorites</button><button data-t="new">New</button><button data-t="sub">My Subscriptions</button></div><button class="anseq" id="anSeq">Change Sequence</button></div>
+    <div class="dgrid" id="dgrid"></div><p class="anempty" id="anEmpty" hidden>No dashboards match your search.</p></div></div>
 </section>
 
 <section class="view" id="vFso" hidden>
@@ -706,6 +729,47 @@ const MODS=['mTask','mDetail','mStatus','mSig','mShow','mLead'];
 function modal(id){MODS.forEach(m=>$('#'+m).hidden=m!==id);$('#dim').classList.toggle('on',!!id)}
 function closeAll(){modal(null);['bellMenu','scopeMenu','srDrop','locMenu','userMenu','gm','fStatusDd','pv','toast'].forEach(x=>$('#'+x).hidden=true);$('#rail').classList.remove('open');$('#assist').classList.remove('open')}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,1600)}
+/* ---- Analytics dashboards list ---- */
+const DASH=[
+ {n:'Performance Scorecard',c:'Other',k:[],ch:['heat']},
+ {n:'Franchise Sales Index',c:'Sales Index',k:[['Average Leads by Month','100'],['Average Closed Deals by Month','1.51'],['Average Close Rate by Month','1.50%'],['Average Days to Close','284']],ch:['table']},
+ {n:'System Growth Analysis',c:'Foundation',k:[['Total Active Units','721'],['Active','693'],['Construction','6'],['In Development','23'],['On Hold','10']],ch:['map','kpi2']},
+ {n:'Sales Forecasting & Projections',c:'Develop',k:[['Signed Agreement','33'],['Forecast Revenue','$187,623']],ch:['barline','bars']},
+ {n:'Franchise Awarding and Opening Progress',c:'Develop',k:[['Number of Deals Signed','37'],['Forecast Revenue','$313,568.00'],['# of locations','178']],ch:['pie','barline']},
+ {n:'Franchise Sales Optimization',c:'Develop',id:'dFso',k:[['New','1,684'],['Active','429'],['Engaged','797'],['Sales Qualified','624'],['Average Days to Close','523']],ch:['line','line','line']},
+ {n:'Lead Activity',c:'Develop',id:'dLa',k:[['New Lead','92'],['Contacted','19'],['Hot Lead','16'],['No Show','11'],['Initial Call','11'],['FDD Call','11']],ch:['table']},
+ {n:'Unit Openings',c:'Develop',k:[['Projected Openings','55'],['At Risk','4'],['FC Forecast','25'],['Actual Openings','721']],ch:['bars','pie']},
+ {n:'Lead Engagement',c:'Develop',k:[['Remarks','1'],['Send Email','58'],['Outlook Email','1'],['Other','9'],['Inbound Call','1']],ch:['hbars','pie']},
+ {n:'Franchise Sales Scorecard',c:'Develop',k:[],ch:['gtable']},
+ {n:'Broker Performance',c:'Develop',k:[['Leads','94'],['Brokers','8'],['Brokers Referred Leads','15'],['Conversion Rate','113.3%']],ch:['bars','bars']},
+ {n:'Site Visits',c:'Operations',k:[['Latest Compliance Score (%)','58.58'],['Compliance Status',''],['Average Time Spent','4.3']],ch:['map','line']},
+];
+const DCATS=[['All',27],['Other',1],['Sales Index',1],['Foundation',4],['Develop',8],['Operations',9],['Profit',3],['Home',1]];
+const PAL=['#17669B','#E07300','#AC3446','#59898B','#134564','#FF7F0B'];
+function thumb(d,seed){let r=seed*9301+49297;const rnd=()=>((r=(r*9301+49297)%233280)/233280);
+ let o='<svg viewBox="0 0 300 180" preserveAspectRatio="none" aria-hidden="true"><rect width="300" height="180" fill="#fff"/>';
+ const nf=2+(seed%3),fw=(290/nf);for(let i=0;i<nf;i++){o+=`<rect x="${5+i*fw}" y="5" width="${fw-4}" height="5" fill="#2F5FA7"/><rect x="${6+i*fw}" y="13" width="${fw*.45}" height="5" fill="none" stroke="#CFCDC9" stroke-width=".6"/>`}
+ let y=24;if(d.k.length){const w=290/d.k.length;d.k.forEach((k,i)=>{const x=5+i*w+w/2;o+=`<text x="${x}" y="${y+6}" font-size="5" text-anchor="middle" fill="#333">${k[0].length>24?k[0].slice(0,22)+'…':k[0]}</text><text x="${x}" y="${y+22}" font-size="${d.k.length>4?12:15}" text-anchor="middle" fill="#111" font-weight="500">${k[1]}</text>`;if(i)o+=`<line x1="${5+i*w}" y1="${y}" x2="${5+i*w}" y2="${y+28}" stroke="#E7E6E4"/>`});y+=36}
+ const n=d.ch.length,cw=290/n,ch=175-y;
+ d.ch.forEach((t,i)=>{const x0=5+i*cw+4,w=cw-8,y0=y+4,h=ch-6;o+=`<line x1="${x0}" y1="${y0+h}" x2="${x0+w}" y2="${y0+h}" stroke="#CFCDC9" stroke-width=".6"/>`;
+  if(t==='line'){let p='';for(let j=0;j<26;j++){const v=rnd();p+=(j?'L':'M')+(x0+j*w/25).toFixed(1)+','+(y0+h-4-(v>.85?v:v*.35)*(h-8)).toFixed(1)}o+=`<path d="${p}" fill="none" stroke="#59898B" stroke-width="1"/>`}
+  else if(t==='bars'||t==='barline'){const m=8;let p='';for(let j=0;j<m;j++){const v=.2+rnd()*.8,bh=v*(h-10);o+=`<rect x="${x0+j*w/m+2}" y="${y0+h-bh}" width="${w/m-5}" height="${bh}" fill="${PAL[j%4]}"/>`;p+=(j?'L':'M')+(x0+j*w/m+w/m/2).toFixed(1)+','+(y0+h-(.2+rnd()*.7)*(h-10)).toFixed(1)}if(t==='barline')o+=`<path d="${p}" fill="none" stroke="#E07300" stroke-width=".8"/>`}
+  else if(t==='hbars'){for(let j=0;j<9;j++){o+=`<rect x="${x0+20}" y="${y0+4+j*(h-8)/9}" width="${(w-24)*(.1+rnd()*.8)}" height="${(h-8)/9-2}" fill="${PAL[j%4]}"/><rect x="${x0}" y="${y0+6+j*(h-8)/9}" width="16" height="2" fill="#CFCDC9"/>`}}
+  else if(t==='pie'){const cx=x0+w/2,cy=y0+h/2,R=Math.min(w,h)/2.4;let a=0;[.38,.27,.2,.15].forEach((f,j)=>{const b=a+f*6.283,lg=f>.5?1:0;o+=`<path d="M${cx},${cy}L${cx+R*Math.cos(a)},${cy+R*Math.sin(a)}A${R},${R} 0 ${lg} 1 ${cx+R*Math.cos(b)},${cy+R*Math.sin(b)}z" fill="${PAL[j]}"/>`;a=b})}
+  else if(t==='map'){o+=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#EEF2F4"/><path d="M${x0+w*.1},${y0+h*.3}q${w*.3},-${h*.2} ${w*.6},0t${w*.2},${h*.4}l-${w*.3},${h*.3}q-${w*.3},0 -${w*.5},-${h*.3}z" fill="#DCE3E8"/>`;for(let j=0;j<9;j++)o+=`<circle cx="${x0+w*(.15+rnd()*.7)}" cy="${y0+h*(.25+rnd()*.55)}" r="${2+rnd()*3}" fill="${j%3?'#E07300':'#17669B'}" opacity=".85"/>`}
+  else if(t==='kpi2'){o+=`<text x="${x0+w*.25}" y="${y0+h*.35}" font-size="6" text-anchor="middle">Current Year</text><text x="${x0+w*.25}" y="${y0+h*.6}" font-size="15" text-anchor="middle">12</text><text x="${x0+w*.75}" y="${y0+h*.35}" font-size="6" text-anchor="middle">Current Quarter</text><text x="${x0+w*.75}" y="${y0+h*.6}" font-size="15" text-anchor="middle">4</text>`}
+  else {const rows=t==='heat'?12:10,cols=t==='table'?7:8;o+=`<rect x="${x0}" y="${y0}" width="${w}" height="7" fill="${t==='gtable'?'#3F7D58':'#2F5FA7'}"/>`;for(let j=0;j<rows;j++)for(let c=0;c<cols;c++){const cx=x0+c*w/cols,cy=y0+9+j*(h-10)/rows,v=rnd();let f=j%2?'#F9F9F9':'#fff';if(t==='heat'&&c>2)f=v<.4?'#F1B7B7':v<.8?'#CFE6C0':'#fff';if(t==='table'&&(c===2||c===4))f=v<.45?'#E89B9B':'#9ED3A2';o+=`<rect x="${cx}" y="${cy}" width="${w/cols-1}" height="${(h-10)/rows-1}" fill="${f}"/><rect x="${cx+2}" y="${cy+2}" width="${w/cols*.4}" height="1.6" fill="#B5B3AF"/>`}}
+ });
+ return o+'</svg>'}
+const anState={cat:'All',q:'',tab:'all',fav:new Set()};
+const STAR='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4L2.7 9.5l6.5-.7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+function renderAn(){const g=$('#dgrid');const q=norm(anState.q||'');
+ const list=DASH.filter(d=>(anState.cat==='All'||d.c===anState.cat)&&(!q||norm(d.n).includes(q))&&(anState.tab!=='fav'||anState.fav.has(d.n))&&(anState.tab!=='new'||['Site Visits','Lead Engagement','Broker Performance'].includes(d.n))&&(anState.tab!=='sub'||['Franchise Sales Optimization','Lead Activity'].includes(d.n)));
+ g.innerHTML=list.map(d=>`<div class="dcard" role="button" tabindex="0"${d.id?` id="${d.id}"`:''} data-n="${d.n}"><div class="th">${thumb(d,DASH.indexOf(d)+3)}<span class="bb"></span></div><div class="meta"><div><b>${d.n}</b><small>${d.c}</small></div><button class="star${anState.fav.has(d.n)?' on':''}" aria-label="Add ${d.n} to favorites">${STAR.replace('fill="none"',anState.fav.has(d.n)?'fill="currentColor"':'fill="none"')}</button></div></div>`).join('');
+ $('#anEmpty').hidden=list.length>0;
+ $('#anCats').innerHTML=DCATS.map(([c,n])=>`<a class="${c===anState.cat?'on':''}" data-c="${c}">${c} <span>(${n})</span></a>`).join('');
+ document.querySelectorAll('#anTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===anState.tab))}
+function anListReset(){anState.cat='All';anState.q='';anState.tab='all';$('#anSearch').value='';renderAn()}
 function assistHome(){$('#asTitle').textContent='AI Assist';$('#asBar').hidden=true;
   $('#asBody').innerHTML=`<div class="bot"><svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></div><h3 style="text-align:center;font-size:17px;margin:6px 0 18px">Hello! I’m your AI Assistant. How can I assist you today?</h3>
    <div class="acards"><button id="asFran"><b>Franchisee Support</b>Your assistant for streamlining daily operations</button><button><b>Platform Support</b>Your assistant for getting the most out of the portal</button></div>`}
@@ -867,8 +931,8 @@ function renderSrc(sel){vbars($('#srcChart'),SRC,'sc',sel);vbars($('#srcDet'),se
 function la(m){view('vLa');['ov','own','tl','src'].forEach(x=>$('#la'+x[0].toUpperCase()+x.slice(1)).hidden=x!==m);[...$('#vm').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
   $('#laPage').textContent={ov:'Overview | Dashboard Overview',own:'Owner Performance | Overview',tl:'Activity Timeline | Status Duration',src:'Lead Sources | Source Performance'}[m]}
 function fso(p){view('vFso');$('#fsoMain').hidden=p!=='main';$('#fsoKill').hidden=p!=='kill';$('#fsoPage').textContent=p==='main'?'Performance By Status':'Killed Leads by Reason'}
-function anReset(){renderSB(false);$('#ownDrill').hidden=true;$('#fsoView').value='Lead Status';renderOwn(null);renderTl(false,false);$('#tlCols').value='Lead Owner';$('#tlHist').classList.add('on');$('#tlDur').classList.remove('on');$('#tlSt').textContent='(All) ▾';['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=true);document.querySelectorAll('.tlo').forEach(x=>x.checked=true);renderSrc(null);la('ov');fso('main');['fnMenu','fnExp','tocMenu','tlStDd','sdAttr'].forEach(x=>$('#'+x).hidden=true)}
-const toAn=[['Open <b>Analytics</b> from the Control Panel',async id=>{await click('#rlAn','Analytics',id);view('vAn');await wait(300,id)}]];
+function anReset(){anListReset();renderSB(false);$('#ownDrill').hidden=true;$('#fsoView').value='Lead Status';renderOwn(null);renderTl(false,false);$('#tlCols').value='Lead Owner';$('#tlHist').classList.add('on');$('#tlDur').classList.remove('on');$('#tlSt').textContent='(All) ▾';['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=true);document.querySelectorAll('.tlo').forEach(x=>x.checked=true);renderSrc(null);la('ov');fso('main');['fnMenu','fnExp','tocMenu','tlStDd','sdAttr'].forEach(x=>$('#'+x).hidden=true)}
+const toAn=[['Open <b>Analytics</b> from the Control Panel',async id=>{await click('#rlAn','Analytics',id);anListReset();view('vAn');await wait(300,id)}]];
 const toFso=[...toAn,['Open the <b>Franchise Sales Optimization</b> dashboard',async id=>{await click('#dFso','Franchise Sales Optimization',id);fso('main');await wait(300,id)}]];
 const toLa=[...toAn,['Open the <b>Lead Activity</b> dashboard',async id=>{await click('#dLa','Lead Activity',id);la('ov');await wait(300,id)}]];
 const addAttr=async(id,list)=>{await click('#sdAdd','Add Data',id);$('#sdAttr').hidden=false;for(const [k,l] of list){await click('#'+k+'L',l,id);$('#'+k).checked=true}await click('#sdOk','OK',id);$('#sdAttr').hidden=true;list.forEach(([k])=>SD.cols.add({aName:'name',aOwner:'owner',aLast:'last',aDays:'days'}[k]));renderSD();await wait(300,id)};
@@ -1025,6 +1089,16 @@ $('#nfw').addEventListener('click',e=>{if(e.target.id==='nfw')$('#nfw').hidden=t
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#nfw').hidden=true});
 addEventListener('resize',()=>{if(!target)hide()});
 $('#rlAn').addEventListener('click',()=>{if(!target)view('vAn')});
+$('#dgrid').addEventListener('click',e=>{const st=e.target.closest('.star');const c=e.target.closest('.dcard');if(!c)return;const n=c.dataset.n;
+ if(st){e.stopPropagation();anState.fav.has(n)?anState.fav.delete(n):anState.fav.add(n);renderAn();toast(anState.fav.has(n)?'Added to Favorites':'Removed from Favorites');return}
+ if(target)return;if(c.id==='dFso')fso('main');else if(c.id==='dLa')la('ov');else toast(n+' isn’t part of these guides yet')});
+$('#anCats').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;anState.cat=a.dataset.c;renderAn()});
+$('#anSearch').addEventListener('input',e=>{anState.q=e.target.value;renderAn()});
+$('#anTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;anState.tab=b.dataset.t;renderAn()});
+$('#anSeq').addEventListener('click',()=>toast('Drag dashboards to change their order'));
+['rlSales','rlOpen','rlSales2','rlHub','rlSup','rlAdm','rlFin','rlMkt'].forEach(x=>$('#'+x).addEventListener('click',()=>{if(!target)toast($('#'+x).textContent+' isn’t part of these guides yet')}));
+renderAn();
+
 $('#fsoClose').addEventListener('click',()=>{if(!target)view('vAn')});$('#laClose').addEventListener('click',()=>{if(!target)view('vAn')});
 $('#pPlay').addEventListener('click',()=>{if(!G0)return;if(G0.done){playFrom(0);return}paused=!paused;updPlayer()});
 $('#pRestart').addEventListener('click',()=>{if(G0)playFrom(0)});
