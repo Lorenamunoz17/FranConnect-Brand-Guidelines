@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Portal Guided Help</title>
+<meta name="claude:search" content="Interactive guided help for a franchise resource portal. The visitor starts on a home page with suggested questions, types a question, and an animated cursor shows the steps on a replica of the portal: navigating areas, creating and completing tasks, creating calendar items, using AI Assist, universal search and account options. Unanswered questions show a friendly message pointing to Support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped portal, reproduced from the training videos, unbranded; the guide is calm and friendly.
+   IDEA: an in-app guided tour — the portal itself is the picture, a ghost cursor acts out each answer with orange highlight boxes.
+   PICTURE: landing = one large question box with suggested questions; app = white header, navy control panel, page, chat dock.
+   COLOUR and TYPE: white header, navy #0a1f5c rail with yellow #f5c400 icons, blue #1a8fd6 tabs and buttons, orange highlights; Montserrat.
+   LAYOUT: header always on top; landing stacks hero, topic cards, how-it-works; app = rail + page + dock; stacks on phones. */
+:root{color-scheme:light;--bg:#f4f5f7;--ink:#2b2f36;--mute:#767b84;--line:#e3e5e9;--navy:#0a1f5c;--yel:#f5c400;--blue:#1a8fd6;--link:#1f7fc4;--btn:#4a7fd4;--orange:#E07300;--soft:#eef4fa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Montserrat,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;height:54px;padding:0 16px 0 8px;background:#fff;box-shadow:0 1px 4px #0000001a;flex:none;position:relative;z-index:20}
+.ham{width:38px;height:38px;border:0;background:none;display:grid;place-items:center;color:#555;border-radius:6px}
+.ham:hover{background:var(--soft)}
+.srch{margin-left:auto;display:flex;height:34px;border:1px solid var(--line);border-radius:4px;width:min(440px,40vw);position:relative;background:#fff}
+.srch .sc{padding:0 12px;display:flex;align-items:center;gap:14px;border:0;border-right:1px solid var(--line);color:#555;background:none}
+.srch input{flex:1;border:0;padding:0 10px;font-size:13px;outline:none;background:none}
+.srch .sb{width:38px;border:0;background:none;color:var(--blue);display:grid;place-items:center}
+.hb{height:34px;border:0;background:none;padding:0 8px;display:flex;align-items:center;gap:5px;color:#333;border-radius:4px}
+.hb.box{border:1px solid var(--line)}
+.hb:hover{background:var(--soft)}
+.me{display:flex;align-items:center;gap:8px;color:#333;border:0;background:none;padding:2px 4px;border-radius:6px}
+.me b{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:600}
+.me span{text-align:left;line-height:1.15;font-size:12px}
+.dd{position:absolute;z-index:30;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px #0002;padding:4px 0;min-width:170px}
+.dd>button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 14px;font-size:13px}
+.dd>button:hover{background:var(--soft)}
+.dd label{display:flex;gap:8px;align-items:center;padding:6px 14px;font-size:13px}
+@media(max-width:900px){.me span,.hb.loc{display:none}}
+@media(max-width:640px){.srch{display:none}.hb.box span{display:none}.top .me{margin-left:auto}}
+</style>
+<header class="top">
+  <button class="ham" id="hHam" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="srch" id="hSearch">
+    <button class="sc" id="hScope">All <small>▾</small></button>
+    <input id="hSearchIn" placeholder="Type and press enter" aria-label="Universal search">
+    <button class="sb" id="hSearchBtn" aria-label="Search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+    <div class="dd" id="scopeMenu" hidden style="top:36px;left:0;min-width:210px">
+      <label><input type="checkbox"> <b>Resource Center</b></label>
+      <label style="padding-left:34px"><input type="checkbox"> Alerts</label><label style="padding-left:34px"><input type="checkbox"> News</label>
+      <label style="padding-left:34px"><input type="checkbox"> Story</label><label style="padding-left:34px" id="scLib"><input type="checkbox"> Library</label>
+      <label style="padding-left:34px"><input type="checkbox"> Links</label><label style="padding-left:34px"><input type="checkbox"> Categories</label>
+    </div>
+    <div class="dd" id="srDrop" hidden style="top:38px;left:0;right:0;padding:6px 0"></div>
+  </div>
+  <div style="position:relative"><button class="hb loc" id="hLoc">All ▾</button>
+    <div class="dd" id="locMenu" hidden style="top:38px;left:0"><button>All</button><button id="locOne">10482</button><button>Test Location</button></div></div>
+  <button class="hb box" id="hAssist"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI Assist</span></button>
+  <button class="hb" id="hBell" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></button>
+  <div style="position:relative"><button class="me" id="hUser"><b>JM</b><span>Jordan Miles<br><small style="color:var(--mute)">Franchise User ▾</small></span></button>
+    <div class="dd" id="userMenu" hidden style="top:44px;right:0"><button>Search</button><button id="umOptions">Options</button><button>Sign Out</button></div></div>
+</header>
+
+<style>
+#landing{flex:1;overflow:auto}
+.hero{padding:clamp(36px,7vh,80px) max(5vw,16px) 30px;text-align:center;background:linear-gradient(180deg,#fff 0%,#f4f5f7 100%)}
+.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 auto 12px;max-width:760px;text-wrap:balance;color:#14203f}
+.hero p{font-size:16px;color:#555;max-width:620px;margin:0 auto 26px}
+.ask{display:flex;gap:8px;max-width:720px;margin:0 auto;background:#fff;border:1px solid #d5d9e0;border-radius:12px;padding:8px;box-shadow:0 10px 30px #0a1f5c14}
+.ask input{flex:1;border:0;outline:none;font-size:17px;padding:0 10px;height:48px;background:none}
+.ask button{height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;font-size:15px}
+.ask button:hover{background:#1479bd}
+.hint{font-size:12px;color:var(--mute);margin-top:10px}
+.topics{max-width:1100px;margin:0 auto;padding:10px max(5vw,16px) 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.tp{background:#fff;border-radius:10px;box-shadow:0 1px 3px #00000014;padding:16px 18px}
+.tp h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;color:#14203f}
+.tp h3 i{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:var(--navy);font-style:normal}
+.tp button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0;color:var(--link);font-size:14px;border-top:1px solid var(--line)}
+.tp button:hover{text-decoration:underline}
+.how{max-width:1100px;margin:0 auto 40px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.how div{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:#444}
+.how b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+@media(max-width:700px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="landing">
+  <section class="hero">
+    <h1>What would you like to learn how to do?</h1>
+    <p>Ask in your own words. We’ll walk you through it on the portal, step by step, so you can see exactly where to click.</p>
+    <form class="ask" id="landForm"><input id="landQ" placeholder="e.g. How do I assign a task to someone on my team?" autocomplete="off" aria-label="Your question"><button>Show me</button></form>
+    <div class="hint">Or pick one of the questions below.</div>
+  </section>
+  <section class="topics" id="topics"></section>
+  <section class="how"><div><b>1</b><span>Type a question or choose a suggestion.</span></div><div><b>2</b><span>Watch the guide perform each step on the portal, with every click highlighted.</span></div><div><b>3</b><span>Ask a follow-up any time from the chat bar at the bottom.</span></div></section>
+</main>
+
+<style>
+#app{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.shell{flex:1;position:relative;overflow:hidden;display:flex}
+.rail{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--navy);z-index:12;transition:width .25s;overflow:hidden;padding-top:12px}
+.rail.open{width:210px;box-shadow:6px 0 20px #0003}
+.rl{display:flex;align-items:center;gap:12px;padding:6px 7px;border:0;background:none;color:var(--yel);width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
+.rl i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
+.rl.on i{background:var(--yel);color:var(--navy)}
+.rl span{opacity:0;transition:opacity .2s}
+.rail.open .rl span{opacity:1}
+.wrap{flex:1;position:relative;overflow:hidden;display:flex;margin-left:46px}
+.stage{flex:1;overflow:auto;padding:16px 22px 30px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
+.ph h1{font-size:21px;margin:0;font-weight:700;text-transform:uppercase;color:#1f2329}
+.crumb{font-size:11px;color:var(--mute);padding-bottom:8px}
+.tabs{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:12px 14px;font-size:13px;font-weight:500;color:#555;text-transform:uppercase;border-bottom:2px solid transparent}
+.tabs button.on{color:var(--blue);border-color:var(--blue);font-weight:600}
+.grid9{width:36px;height:36px;border:0;background:none;color:#555;display:grid;place-items:center;position:relative}
+.box{background:#fff;border-radius:3px;box-shadow:0 1px 3px #00000014}
+.sh{font-size:13px;font-weight:600;color:#555;text-transform:uppercase;margin:4px 0 10px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.obtn{height:34px;border:1px solid var(--line);background:#fff;border-radius:3px;padding:0 14px;color:var(--blue);font-weight:600;font-size:12px;text-transform:uppercase}
+.lbtn{height:28px;border:0;border-radius:3px;background:var(--btn);color:#fff;padding:0 10px;font-size:12px}
+.bbtn{height:38px;border:0;border-radius:3px;background:var(--blue);color:#fff;padding:0 22px;font-weight:600;text-transform:uppercase;font-size:13px}
+.wbtn{height:38px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--blue);padding:0 18px;font-weight:600;text-transform:uppercase;font-size:13px}
+.ybtn{height:30px;border:0;border-radius:3px;background:var(--yel);color:#333;padding:0 12px;font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:#333}
+td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;text-align:left;font-size:12px}
+.fld{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}
+.fld label{text-align:right;color:#444;font-size:12.5px}
+.fld input,.fld select,.fld textarea{height:30px;border:1px solid #d6d9de;border-radius:2px;background:#fff;padding:0 8px;font-size:12.5px;max-width:300px;width:100%}
+.fld textarea{height:64px;padding:6px 8px}
+.fld input[type=checkbox],.fld input[type=radio]{width:auto;height:auto;max-width:none;margin:0 4px 0 0;vertical-align:middle}
+.fld label label,.fld div label{text-align:left}
+@media(max-width:700px){.stage{padding:12px}.fld{grid-template-columns:minmax(0,1fr)}.fld label{text-align:left}}
+</style>
+<div id="app" hidden>
+<div class="shell">
+  <nav class="rail" id="rail">
+    <button class="rl on" id="rlCmd"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></i><span>Command Center</span></button>
+    <button class="rl" id="rlRc"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v9H8l-4 4zM20 8v9l-3-3h-6"/></svg></i><span>Resource Center</span></button>
+    <button class="rl" id="rlOps"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></i><span>Operations</span></button>
+  </nav>
+  <div class="wrap">
+  <main class="stage" id="stage">
+
+<style>
+.cc{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}
+@media(max-width:1000px){.cc{grid-template-columns:minmax(0,1fr)}}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:18px}
+.st{display:flex;gap:12px}.st i{flex:none;width:64px;height:64px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;font-size:11px;text-align:center;line-height:1.1}
+.st h4{margin:0 0 4px;color:var(--link);font-size:13px}.st p{margin:0 0 8px;font-size:12px;color:#555}
+.st button{height:30px;border:0;border-radius:3px;background:var(--blue);color:#fff;font-weight:600;font-size:11px;padding:0 12px;text-transform:uppercase}
+.docs a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--link);font-size:12px}
+.docs a::before{content:"";width:12px;height:14px;border:2px solid var(--link);border-radius:2px;flex:none}
+.mt{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.mt button{border:0;background:#fff;padding:8px 20px;font-weight:600;color:#666;font-size:12px}.mt button.on{background:var(--soft);color:var(--blue)}
+.badge{display:inline-block;color:#fff;font-weight:700;font-size:10px;padding:3px 6px;border-radius:2px;text-transform:uppercase}
+@media(max-width:700px){.stories{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="vCmd">
+  <div class="ph"><div><h1>Welcome!</h1><div class="crumb">⌂ / Command Center</div></div><button class="obtn" style="margin-bottom:8px">Settings</button></div>
+  <div class="cc">
+    <div>
+      <div class="sh">Top Stories</div>
+      <div class="box stories">
+        <div class="st"><i style="background:#c8102e">SEASON<br>KICKOFF</i><div><h4>Season Kickoff Webinar</h4><p>The plan is in place. Join us Friday, December 4 from 1:00–5:00 pm ET.</p><button>Read more</button></div></div>
+        <div class="st"><i style="background:#1a8fd6">TUESDAY<br>TIPS</i><div><h4>Tuesday Tips Are Back!</h4><p>Weekly tips return December 1 and run every Tuesday at 3:00 p.m. ET.</p><button>Read more</button></div></div>
+        <div class="st"><i style="background:#0a1f5c">REGIONAL<br>MEETINGS</i><div><h4>Regional Meeting Registration Open</h4><p>Your last chance to connect with fellow franchisees before the season begins.</p><button>Read more</button></div></div>
+        <div class="st"><i style="background:#2e9e48">NEW<br>TRAINING</i><div><h4>Holiday Training Now Available</h4><p>Get ready for the November launch with the new training in eLearning.</p><button>Read more</button></div></div>
+      </div>
+      <div class="sh" style="margin-top:20px">Calendar <span class="mt"><button class="on" id="calMine">Mine</button><button id="calTeam">Team</button></span></div>
+      <div class="box" style="padding:6px 0" id="ccCal"></div>
+    </div>
+    <aside><div class="sh">Library Documents</div>
+      <div class="box docs"><div style="text-align:center;padding:10px;color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)">RECENTLY UPLOADED</div>
+        <a>How do I raise my review score?</a><a>Season 2026 Agenda</a><a>Franchisee Product Guide</a><a>Preparer Product Guide</a><a>Preseason Loan Comparison</a><a>2027 Client Forms Combined</a></div></aside>
+  </div>
+</section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.cats div{display:grid;justify-items:center;gap:8px;padding:20px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--link);font-weight:600;font-size:12.5px;text-align:center}
+.cats svg{width:34px;height:34px;color:var(--navy);stroke-width:1.6}
+@media(max-width:700px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gm{position:absolute;right:0;top:40px;width:260px;background:#fff;box-shadow:0 8px 24px #0003;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;padding:16px;gap:16px;z-index:9}
+.gm button{border:0;background:none;display:grid;justify-items:center;gap:6px;font-size:12px;color:#555;padding:6px;border-radius:6px}
+.gm button:hover{background:var(--soft)}
+.gm i{width:38px;height:38px;border-radius:50%;background:#2bb3b1;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.filt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 30px;padding:16px;margin-bottom:14px}
+.ms{position:relative}
+.ms>button{height:30px;width:100%;max-width:300px;border:1px solid #d6d9de;background:#fff;text-align:left;padding:0 8px;font-size:12.5px;border-radius:2px}
+.cal{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px}
+.slots div{display:grid;grid-template-columns:80px minmax(0,1fr);border-bottom:1px solid var(--line);height:26px;font-size:11px;color:#555}
+.slots div span{padding:5px 8px;border-right:1px solid var(--line)}
+.ev{background:#dff4f7;color:#15806f;font-size:11.5px;padding:4px 8px;margin:1px 0;border-left:3px solid #2bb3b1}
+.mini{font-size:11px;text-align:center}.mini b{display:block;background:#e9ebee;padding:4px;margin-bottom:4px}
+.mini div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.mini span{padding:3px 0}.mini .h{background:#dff4d7;border:1px solid #9fd38f}
+.cform{padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+@media(max-width:800px){.filt,.cform,.cal{grid-template-columns:minmax(0,1fr)}.mini{display:none}}
+</style>
+<section class="view" id="vRc" hidden>
+  <div class="ph"><div><h1 id="rcTitle">Overview</h1><div class="crumb" id="rcCrumb">⌂ / Resource Center / Overview</div></div>
+    <div class="tabs" id="rcTabs"><button data-r="overview" class="on">Overview</button><button>Categories</button><button>Library</button><button>Alerts</button><button data-r="cal" id="rcTabCal">Calendar</button><button data-r="tasks" id="rcTabTasks" hidden>Tasks</button>
+      <span style="position:relative"><button class="grid9" id="rcGrid" aria-label="More apps"><svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></button>
+      <div class="gm" id="gm" hidden><button><i>?</i>News</button><button id="gmTasks"><i>✓</i>Tasks</button><button><i>∞</i>Related Links</button></div></span></div></div>
+
+  <div id="rcOverview">
+    <div class="cc"><div><div class="sh">Categories</div><div class="box cats" id="cats"></div></div>
+      <aside><div class="sh">Library Documents</div><div class="box docs"><div style="text-align:center;padding:10px;color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)">RECENTLY UPLOADED</div><a>Tax School Errata</a><a>Connect App User Guide</a><a>Field Communications Newsletter</a><a>Season 2026 Agenda</a><a>Franchisee Product Guide</a></div></aside></div>
+  </div>
+
+  <div id="rcTasks" hidden>
+    <div style="text-align:right;margin-bottom:8px"><button class="lnk" id="addTask">Add Task</button> | <button class="lnk" id="showFilters">Show Filters</button></div>
+    <div class="box filt" id="filters" hidden>
+      <div class="fld"><label>Category :</label><select><option>Resource Center</option></select></div>
+      <div class="fld"><label>Task Status :</label><div class="ms"><button id="fStatus">All Selected ▾</button>
+        <div class="dd" id="fStatusDd" hidden style="top:32px;left:0;min-width:200px"><label><input type="checkbox" id="fsNS"> Not Started</label><label><input type="checkbox" id="fsWIP"> Work In Progress</label><label><input type="checkbox"> Completed</label><label><input type="checkbox"> Waiting For Someone</label><label><input type="checkbox"> Deferred</label></div></div></div>
+      <div class="fld"><label>Subject :</label><input></div><div class="fld"><label>Priority :</label><select><option>Select</option></select></div>
+      <div style="display:flex;gap:6px"><button class="lbtn" id="fSearch">Search</button><button class="lbtn">Save View</button></div>
+    </div>
+    <div class="box"><div style="display:flex;justify-content:space-between;padding:10px;font-weight:600">TASKS <span style="font-weight:400;color:var(--mute)" id="tCount"></span></div>
+      <div style="overflow-x:auto"><table id="tTable"></table></div>
+      <div style="padding:10px;display:flex;gap:6px"><button class="lbtn">Change Status</button><button class="lbtn">Print</button><button class="lbtn">Export As Excel</button></div></div>
+  </div>
+
+  <div id="rcCal" hidden>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px"><select style="height:30px;border:1px solid #d6d9de"><option>Jordan Miles</option></select><span style="font-size:12px">24 Nov 2026 12:55 <b>GMT -05:00 US/Eastern</b></span></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px"><span class="mt"><button class="on">Day</button><button>Week</button><button>Month</button></span>
+      <span style="font-size:11px">Colors: <b style="color:#c0392b">Appointment</b> <b style="color:#2c6fc9">Meeting</b> <b style="color:#15806f">Task</b> <b style="color:#7b3fb3">Event</b></span>
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="ybtn" id="calCreate">Create</button><button class="ybtn">More ▾</button></span></div>
+    <div class="cal"><div class="box"><div style="background:#e9ebee;padding:6px 10px;font-weight:600">‹ Tuesday November 24 2026 ›</div><div class="slots" id="slots"></div></div>
+      <div class="mini" id="mini"></div></div>
+  </div>
+
+  <div id="rcCreate" hidden>
+    <div class="box"><div style="padding:12px 16px;font-weight:700;border-bottom:1px solid var(--line)">CREATE <small style="float:right;font-weight:400;color:var(--mute)">Fields marked with * are mandatory.</small></div>
+      <div class="cform">
+        <div class="fld"><label>Schedule :</label><select id="cSched"><option>Appointment</option><option>Meeting</option><option>Event</option></select></div><div></div>
+        <div class="fld"><label>*Subject :</label><input id="cSubj"></div><div class="fld"><label>Description :</label><textarea id="cDesc"></textarea></div>
+        <div class="fld"><label>*Start Date :</label><input id="cSD" value="11/24/2026"></div><div class="fld"><label>*End Date :</label><input value="11/24/2026"></div>
+        <div class="fld"><label>Start Time :</label><select><option>10 : 00 AM</option></select></div><div class="fld"><label>End Time :</label><select><option>11 : 00 AM</option></select></div>
+        <div class="fld"><label>Location :</label><textarea id="cLoc"></textarea></div>
+        <div style="display:grid;gap:8px;align-content:start"><label><input type="checkbox" id="cRem"> Reminder <span style="color:var(--mute)">(Remind before: 5 minutes)</span></label><label><input type="checkbox" id="cBusy"> Show me as busy</label><label><input type="checkbox"> Recurring</label></div>
+        <div class="fld"><label>Priority :</label><select><option>Select</option><option>High</option></select></div>
+        <div class="fld"><label>*Visible to All :</label><select id="cVis"><option>Select</option><option>Yes</option><option>No</option></select></div>
+      </div>
+      <div style="padding:0 16px 16px;display:flex;gap:6px;flex-wrap:wrap"><button class="lbtn" id="cCreate">Create</button><button class="lbtn">Reset</button><button class="lbtn">Create and Add Another</button><button class="lbtn">Cancel</button></div></div>
+  </div>
+</section>
+
+<style>
+.otabs{display:flex;flex-wrap:wrap;gap:2px;margin:8px 0 0}
+.otabs button{border:1px solid #d6d9de;background:#f6f7f8;padding:5px 9px;font-size:12px}
+.otabs button.on{background:#666;color:#fff;border-color:#666}
+.obar{background:#666;color:#fff;font-weight:700;padding:5px 8px;font-size:12px;margin-bottom:12px}
+.note{border:1px solid var(--line);background:#fafbfc;padding:10px 14px;font-size:12px;margin-bottom:12px}
+</style>
+<section class="view" id="vOpt" hidden>
+  <div class="crumb" style="font-size:12px"><span style="color:var(--link)">Options</span> &gt; <b id="oCrumb">Change Password</b></div>
+  <div class="otabs" id="otabs"><button data-o="pw">Change Password</button><button>Change Profile Info</button><button data-o="su" id="otStartup">Configure Module Startup</button><button>Integrator</button><button>Quick Links</button><button data-o="nt" id="otNotif">Notifications</button><button data-o="sg" id="otSig">My Signatures</button></div>
+  <div id="opPw"><div class="obar">CHANGE PASSWORD</div><div class="note">Password must be between 10 and 30 characters long and contain at least 1 digit.</div>
+    <div class="fld"><label>*Old Password :</label><input type="password" disabled></div></div>
+  <div id="opSu" hidden><div class="obar">CONFIGURE MODULE STARTUP</div><table class="box"><tr><th>Default Login Module</th><th>Module</th><th>Default Sub Module</th></tr>
+    <tr><td><input type="radio" name="su" id="suCmd" checked aria-label="Command Center"></td><td>Command Center</td><td>Command Center</td></tr>
+    <tr><td><input type="radio" name="su" id="suRc" aria-label="Resource Center"></td><td>Resource Center</td><td>Overview</td></tr>
+    <tr><td><input type="radio" name="su" aria-label="Operations"></td><td>Operations</td><td>Operations</td></tr></table>
+    <div style="margin-top:10px;display:flex;gap:6px"><button class="lbtn" id="suSave">Save</button><button class="lbtn">Reset</button></div></div>
+  <div id="opNt" hidden><div class="obar">NOTIFICATIONS</div><div class="note">Below is the list of automatic emails and notifications sent to you. Clear a check box to stop receiving it.</div>
+    <table class="box"><tr><th>Module</th><th>Notification Type</th><th>Email</th><th>Notification</th></tr>
+    <tr><td>COMMON</td><td>Export Data Notification</td><td></td><td><input type="checkbox" checked aria-label="Notification"></td></tr>
+    <tr><td></td><td>Task Reminder Notification</td><td><input type="checkbox" checked id="nTask" aria-label="Email"></td><td></td></tr>
+    <tr><td>OPERATIONS</td><td>New Task Added</td><td><input type="checkbox" checked aria-label="Email"></td><td></td></tr></table>
+    <div style="margin-top:10px;display:flex;gap:6px"><button class="lbtn" id="nSave">Save</button><button class="lbtn">Cancel</button></div></div>
+  <div id="opSg" hidden><div class="obar">MY SIGNATURES</div><div id="sigList" style="margin-bottom:10px">No Signature Available</div><div style="display:flex;gap:6px"><button class="lbtn">Back</button><button class="lbtn" id="sigAdd">Add Signature</button></div></div>
+</section>
+  </main>
+
+<style>
+.dim{position:absolute;inset:0;background:#0b1430a6;z-index:14;opacity:0;pointer-events:none;transition:opacity .25s}.dim.on{opacity:1;pointer-events:auto}
+.mod{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,94%);max-height:94%;overflow:auto;background:#fff;z-index:15;box-shadow:0 10px 40px #0004;padding:18px 22px;border-radius:2px}
+.mod h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;display:flex;justify-content:space-between}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:12.5px}.kv span{color:#666}
+@media(max-width:700px){.mgrid,.kv{grid-template-columns:minmax(0,1fr)}}
+.assist{position:absolute;top:0;right:0;bottom:0;width:min(520px,100%);background:#fff;z-index:16;box-shadow:-8px 0 30px #0003;display:flex;flex-direction:column;transform:translateX(105%);transition:transform .3s}
+.assist.open{transform:none}
+.assist header{display:flex;align-items:center;gap:8px;padding:14px 16px;font-weight:600;font-size:13px;text-transform:uppercase}
+.assist header span{margin-left:auto;display:flex;gap:10px;color:#555}
+.ab{flex:1;overflow:auto;padding:10px 20px;display:flex;flex-direction:column}
+.bot{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#1a8fd6,#0a1f5c);margin:10px auto;display:grid;place-items:center;color:#fff}
+.acards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acards button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:12px;text-align:left;box-shadow:0 1px 3px #0001;font-size:12px}
+.acards b{display:block;font-size:13px;margin-bottom:3px}
+.sugg{border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:10px 0}.sugg div{padding:7px 0;font-size:13px}
+.ain{display:flex;border:1px solid #cfd3d9;border-radius:22px;margin:10px 16px 6px;padding:0 6px 0 14px;align-items:center}
+.ain input{flex:1;border:0;outline:none;height:40px;font-size:14px;background:none}
+.ain button{width:30px;height:30px;border:0;border-radius:50%;background:#e9ebee}
+.amsg{align-self:flex-end;background:#f1f3f6;border-radius:10px;padding:8px 12px;margin:8px 0;font-size:13px}
+.aans{border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.aans ol{padding-left:18px;margin:6px 0}
+.pv{position:absolute;inset:0;background:#3b3d42;z-index:17;display:flex;flex-direction:column}
+.pv header{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 16px;background:#2b2d31;font-size:13px}
+.pv .pg{flex:1;overflow:auto;padding:20px}
+.pv .pg div{background:#fff;max-width:720px;margin:0 auto;padding:30px 40px;min-height:600px}
+.toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#2e9e48;color:#fff;padding:8px 16px;border-radius:4px;z-index:18;font-weight:600;font-size:12.5px}
+</style>
+  <div class="dim" id="dim"></div>
+  <div class="mod" id="mTask" hidden>
+    <h2><span>Log a Task</span><span>✕</span></h2><div style="text-align:right;font-size:11px;color:var(--mute);margin-bottom:8px">Fields marked with * are mandatory.</div>
+    <div class="mgrid">
+      <div class="fld"><label>*Store ID :</label><select id="tStore"><option>Select</option><option>10482</option><option>Test Location</option></select></div><div></div>
+      <div class="fld"><label>*Assigned To :</label><select id="tAssign"><option>Select</option><option>Jordan Miles</option><option>Casey Ruiz</option><option>Ava Chen</option><option>Liam Ortiz</option></select></div><div></div>
+      <div class="fld"><label>*Status :</label><select id="tStatus"><option>Not Started</option><option>Work In Progress</option><option>Completed</option><option>Waiting For Someone</option><option>Deferred</option></select></div>
+      <div class="fld"><label>*Task Type :</label><select><option>Default</option></select></div>
+      <div class="fld" style="grid-column:1/-1"><label>*Subject :</label><input id="tSubject" style="max-width:520px"></div>
+      <div class="fld"><label></label><label style="text-align:left"><input type="checkbox"> Timeless Task</label></div>
+      <div class="fld"><label>Priority :</label><select id="tPri"><option>Select</option><option>Low</option><option>Medium</option><option>High</option></select></div>
+      <div class="fld"><label>*Start Date :</label><input value="11/24/2026"></div>
+      <div class="fld"><label></label><label style="text-align:left" id="tCal"><input type="checkbox" checked> Add To Calendar</label></div>
+      <div class="fld"><label>Start Time :</label><select><option>12 : 15 PM</option></select></div><div class="fld"><label>End Time :</label><select><option>1 : 15 PM</option></select></div>
+      <div class="fld" style="grid-column:1/-1"><label>Task Description :</label><textarea id="tDesc" style="max-width:520px"></textarea></div>
+      <div class="fld" style="grid-column:1/-1" id="tRem"><label>Set Reminder :</label><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px"><label><input type="radio" name="rm"> No Reminder</label><label><input type="radio" name="rm" checked> 15 Minutes Prior</label><label><input type="radio" name="rm"> Set Time Yourself</label><label><input type="checkbox"> Send Reminder Notification</label></div></div>
+    </div>
+    <div class="mfoot"><button class="wbtn">Close</button><button class="wbtn">Create and Add Another</button><button class="bbtn" id="tCreate">Create</button></div>
+  </div>
+  <div class="mod" id="mDetail" hidden style="width:min(640px,94%)">
+    <h2><span>Task Details</span><span><button class="lnk">Modify</button> <button class="lnk" id="dComplete">Complete</button></span></h2>
+    <div class="kv"><div><span>Associated To:</span> 10482 (Casey Ruiz)</div><div><span>Added By:</span> Jordan Miles</div><div><span>Assign To:</span> Jordan Miles</div><div><span>Status:</span> Work In Progress</div><div><span>Subject:</span> Complete store audit</div><div><span>Priority:</span> Medium</div><div><span>Start:</span> 11/25/2026 10:30 AM</div><div><span>End:</span> 02:30 PM</div></div>
+    <div class="mfoot"><button class="wbtn">Close</button><button class="wbtn">Print</button></div>
+  </div>
+  <div class="mod" id="mStatus" hidden style="width:min(640px,94%)">
+    <h2><span>Change Status</span><span>✕</span></h2>
+    <div class="kv" style="margin-bottom:14px"><div><span>Store ID:</span> 10482</div><div><span>Subject:</span> Complete store audit</div><div><span>Assigned To:</span> Jordan Miles</div><div><span>Duration:</span> 04:00 hrs.</div></div>
+    <div class="fld"><label>*Status :</label><select id="csStatus"><option>Not Started</option><option selected>Work In Progress</option><option>Completed</option><option>Waiting For Someone</option><option>Deferred</option></select></div>
+    <div class="fld" style="margin-top:8px"><label>Comments :</label><textarea></textarea></div>
+    <div style="display:flex;gap:6px;margin-top:14px"><button class="lbtn" id="csProcess">Process</button><button class="lbtn">Close</button></div>
+  </div>
+  <div class="mod" id="mSig" hidden>
+    <h2><span>My Signature</span><span>✕</span></h2>
+    <div class="fld" style="grid-template-columns:90px minmax(0,1fr)"><label>*Title</label><input id="sigTitle" style="max-width:none"></div>
+    <div style="margin:10px 0 4px;font-size:12.5px">*Signature</div>
+    <div style="border:1px solid #d6d9de"><div style="background:#f6f7f8;padding:6px 8px;font-size:12px;color:#555;border-bottom:1px solid #d6d9de">File  Edit  Insert  Format  ·  <b>B</b> <i>I</i> <u>U</u>  ·  ≡  ·  🔗</div><textarea id="sigBody" style="width:100%;height:120px;border:0;padding:10px;resize:none"></textarea></div>
+    <label style="display:block;margin:10px 0;font-size:12.5px" id="sigDefL"><input type="checkbox" id="sigDef"> Set as default</label>
+    <div style="display:flex;gap:6px"><button class="lbtn" id="sigSave">Add Signature</button><button class="lbtn">Close</button></div>
+  </div>
+  <aside class="assist" id="assist">
+    <header><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span id="asTitle" style="margin:0">AI Assist</span><span><b id="asFull" title="Full screen">⤢</b><b id="asClose">✕</b></span></header>
+    <div class="ab" id="asBody"></div>
+    <div class="ain" id="asBar" hidden><input id="asIn" placeholder="Ask me anything ..." aria-label="Ask AI Assist"><button id="asSend" aria-label="Send">↑</button></div>
+    <div style="text-align:center;font-size:11px;color:var(--mute);padding:0 0 10px">AI can make mistakes. Consider checking important information for accuracy.</div>
+  </aside>
+  <div class="pv" id="pv" hidden><header><span>New Owner Checklist</span><span>1 / 5</span><span style="display:flex;gap:16px"><b id="pvDl">⤓</b><b id="pvClose">✕</b></span></header>
+    <div class="pg"><div><h2 style="color:#0a1f5c;margin-top:0">New Owner Checklist</h2><p>Opening a new business is a large task. When the process is divided into small steps it becomes very manageable. This checklist outlines the steps for starting your new franchise.</p><h3>Immediately after initial owner training</h3><p>☐ Apply for a preparer identification number.<br>☐ Complete the application requirements for your state.<br>☐ Apply for any required state, city or local business licenses at least 30 days before opening.</p><h3>Complete in October</h3><p>☐ Participate in scheduled new owner calls.<br>☐ Complete lease negotiations and submit leases to your operations team.</p></div></div></div>
+  <div class="toast" id="toast" hidden>Saved successfully</div>
+  </div>
+</div>
+
+<style>
+.dock{flex:none;height:min(250px,36vh);background:#fff;border-top:3px solid var(--orange);display:flex;flex-direction:column;box-shadow:0 -4px 14px #0000000f}
+.dh{display:flex;align-items:center;gap:10px;padding:6px 16px 0;font-size:12px;color:var(--mute)}
+.dh button{border:1px solid var(--line);background:#fff;border-radius:6px;height:30px;padding:0 10px;font-size:12px;color:var(--navy)}
+.log{flex:1;overflow:auto;padding:6px 16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:min(640px,92%);padding:9px 13px;border-radius:10px;font-size:13.5px;color:#14203f}
+.msg.u{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:2px}
+.msg.b{align-self:flex-start;background:#f6f7f9;border:1px solid var(--line);border-bottom-left-radius:2px}
+.msg ol{margin:6px 0 0;padding-left:20px}.msg li{color:#777}.msg li.now{color:#14203f;font-weight:600}.msg li.done{color:#2e9e48}
+.dform{display:flex;gap:8px;padding:6px 16px 12px;align-items:center}
+.dform input{flex:1;height:44px;border:1px solid #cfd3d9;border-radius:8px;padding:0 12px;font-size:16px;background:#fff}
+.dform>button{height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600}
+.spd{font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.spd button{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:12px}
+.spd button.on{border-color:var(--orange);color:var(--orange)}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#bbb;margin:0 2px;animation:bl 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.2}}
+@media(max-width:700px){.spd{display:none}}
+</style>
+<section class="dock" id="dock" hidden>
+  <div class="dh"><button id="goHome">← Home</button><span>Guided demo · sample data</span></div>
+  <div class="log" id="log"></div>
+  <form class="dform" id="f"><input id="q" placeholder="Ask another question…" autocomplete="off" aria-label="Your question"><button>Show me</button>
+    <div class="spd" id="spd">Speed <button type="button" data-s="0.6">slow</button><button type="button" data-s="1" class="on">normal</button><button type="button" data-s="1.8">fast</button></div></form>
+</section>
+</div>
+
+<style>
+.nfw{position:fixed;inset:0;background:#0b1430b3;z-index:60;display:grid;place-items:center;padding:16px}
+.nf{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:26px 26px 22px;text-align:center;box-shadow:0 20px 60px #0005}
+.nf i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff3e3;color:var(--orange);font-size:28px;font-style:normal;margin:0 auto 12px}
+.nf h2{margin:0 0 8px;font-size:20px;color:#14203f}
+.nf p{margin:0 0 10px;color:#555;font-size:14px}
+.nf q{display:block;font-style:italic;color:#14203f;background:#f6f7f9;border-radius:8px;padding:8px 10px;margin:0 0 12px}
+.nf .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nf .row button{height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px}
+.nf .p1{background:var(--blue);color:#fff;border:0}.nf .p2{background:#fff;border:1px solid #cfd3d9;color:#14203f}
+.nf .sup{background:#eef4fa;border-radius:8px;padding:10px;font-size:13px;color:#14203f;margin-top:12px;text-align:left}
+</style>
+<div class="nfw" id="nfw" hidden role="dialog" aria-modal="true" aria-labelledby="nfT">
+  <div class="nf"><i>?</i><h2 id="nfT">We don’t have a guide for this yet</h2>
+    <q id="nfQ"></q>
+    <p>Thanks for asking! We’re adding new guides all the time, and your question helps us decide what comes next.</p>
+    <p>In the meantime, our Support team will be glad to help you with this request.</p>
+    <div class="sup" id="nfSup" hidden><b>How to reach Support:</b> open the <b>Support</b> category in the Resource Center or submit a ticket to your support team. Include your question so they can help you faster.</div>
+    <div class="row"><button class="p2" id="nfSupport">Contact Support</button><button class="p1" id="nfRetry">Try another question</button></div></div>
+</div>
+
+<style>
+#cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transition:transform .6s cubic-bezier(.4,.1,.2,1);transform:translate(50vw,60vh)}
+#cur[hidden]{display:none}
+#cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px #0005)}
+#cur.down svg{transform:scale(.8)}
+#cur::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--orange);opacity:0}
+#cur.down::after{animation:pulse .45s}
+@keyframes pulse{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.ring{position:fixed;z-index:49;border:3px solid var(--orange);border-radius:3px;pointer-events:none;transition:all .4s;opacity:0}
+.tip{position:fixed;z-index:51;background:#14203f;color:#fff;font:600 12px Montserrat,system-ui,sans-serif;padding:6px 10px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .25s;max-width:280px}
+</style>
+<div id="cur" hidden><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#14203f" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div class="ring" id="ring"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let speed=1,run=0;
+
+/* ---------- static content ---------- */
+const CATS=[['Training','M4 20h16M7 20V9h10v11M9 5h6'],['Marketing & Brand','M3 11l18-8v18L3 13zM7 13v6'],['Operations','M4 21V9l8-6 8 6v12M9 21v-6h6v6'],['Getting Started','M4 12h16M14 6l6 6-6 6'],['General Information','M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18'],['Support','M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z'],['Convention','M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6'],['Compliance','M4 12l5 5L20 6'],['Products','M4 7l8-4 8 4v10l-8 4-8-4z']];
+$('#cats').innerHTML=CATS.map(([n,p])=>`<div><svg class="i" viewBox="0 0 24 24"><path d="${p}"/></svg>${n}</div>`).join('');
+const TOPICS=[
+ ['⌂','Getting around',['How do I move between the main areas?','How do I change my startup page?']],
+ ['✓','Tasks',['How do I create and assign a task?','How do I filter and complete my tasks?']],
+ ['▦','Calendar',['How do I create a meeting on the calendar?']],
+ ['⌕','Search & resources',['How do I find a document with universal search?']],
+ ['✦','AI Assist',['How do I ask AI Assist a question?']],
+ ['☺','Your account',['How do I add an email signature?','How do I turn notifications on or off?']]];
+$('#topics').innerHTML=TOPICS.map(([ic,t,qs])=>`<div class="tp"><h3><i>${ic}</i>${t}</h3>${qs.map(q=>`<button type="button">${q}</button>`).join('')}</div>`).join('');
+const slots=['09:00 AM','09:15 AM','09:30 AM','09:45 AM','10:00 AM','10:15 AM','10:30 AM','10:45 AM','11:00 AM','11:15 AM','11:30 AM','11:45 AM','12:00 PM','12:15 PM'];
+function renderSlots(extra){$('#slots').innerHTML=slots.map(s=>`<div><span>${s}</span><span style="border:0">${s==='10:00 AM'&&extra?`<div class="ev" id="newEv" style="background:#e3edfb;color:#2c6fc9;border-color:#2c6fc9">${esc(extra)}</div>`:''}${s==='12:15 PM'?'<div class="ev">Complete store audit</div>':''}</span></div>`).join('')}
+const month=(name,start,days,hi)=>`<b>${name}</b><div>${['S','M','T','W','T','F','S'].map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(start)}${Array.from({length:days},(_,i)=>`<span class="${hi.includes(i+1)?'h':''}">${i+1}</span>`).join('')}</div>`;
+$('#mini').innerHTML=month('NOVEMBER 2026',0,30,[2,3,5,9,10,12,16,18,24])+'<div style="height:10px"></div>'+month('DECEMBER 2026',2,31,[1,2,3,8,11,15,16,17,21]);
+const CC={mine:[['Complete store audit','WORK IN PROGRESS','#6a3fb3','Medium','Resource Center']],team:[['Monitor performance & adjust','NOT STARTED','#d93025','High','Playbook'],['Create a strong client experience','NOT STARTED','#d93025','High','Playbook'],['Know your opportunity & set goals','NOT STARTED','#d93025','High','Playbook'],['Complete store audit','WORK IN PROGRESS','#6a3fb3','Medium','Resource Center']]};
+function renderCC(w){$('#calMine').classList.toggle('on',w==='mine');$('#calTeam').classList.toggle('on',w==='team');
+  $('#ccCal').innerHTML=`<table><tr><th>Subject</th><th>Status</th><th>Priority</th><th>Associated To</th></tr>${CC[w].map(r=>`<tr><td><a>${r[0]}</a></td><td><span class="badge" style="background:${r[2]}">${r[1]}</span></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>`}
+let TASKS=[];
+function baseTasks(){return [{s:'Complete store audit',sd:'11/25/2026 10:30 AM',ed:'11/25/2026 02:30 PM',by:'Jordan Miles',st:'Work In Progress',as:'Jordan Miles'},{s:'Test task',sd:'11/18/2026 07:15 PM',ed:'11/18/2026 08:15 PM',by:'Jordan Miles',st:'Completed',as:'Jordan Miles'},{s:'Meet with building inspector',sd:'09/29/2026 10:00 AM',ed:'09/29/2026 11:00 AM',by:'Casey Ruiz',st:'Completed',as:'Jordan Miles'}]}
+function renderTasks(rows){rows=rows||TASKS;$('#tCount').textContent=`Items 1 - ${rows.length} of ${rows.length}`;
+  $('#tTable').innerHTML='<tr><th></th><th>Subject</th><th>Start Date</th><th>End Date</th><th>Added By</th><th>Task Status</th><th>Task Type</th><th>Assigned To</th><th>Associated With</th></tr>'+rows.map((t,i)=>`<tr id="tr${i}"><td><input type="checkbox" aria-label="Select"></td><td><button class="lnk" id="tl${i}">${esc(t.s)}</button></td><td>${t.sd}</td><td>${t.ed}</td><td>${t.by}</td><td id="ts${i}">${t.st}</td><td>Default</td><td>${t.as}</td><td>10482</td></tr>`).join('')}
+
+/* ---------- view state ---------- */
+const VIEWS=['vCmd','vRc','vOpt'];
+function view(v){VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#stage').scrollTop=0;
+  ['rlCmd','rlRc','rlOps'].forEach(x=>$('#'+x).classList.toggle('on',(v==='vCmd'&&x==='rlCmd')||((v==='vRc')&&x==='rlRc')))}
+const RCT={overview:['Overview','Overview'],tasks:['Tasks','Tasks'],cal:['Calendar','Calendar'],create:['Calendar','Calendar']};
+function rc(sub){view('vRc');['overview','tasks','cal','create'].forEach(x=>$('#rc'+x[0].toUpperCase()+x.slice(1)).hidden=x!==sub);
+  $('#rcTitle').textContent=RCT[sub][0];$('#rcCrumb').textContent='⌂ / Resource Center / '+RCT[sub][1];
+  $('#rcTabTasks').hidden=sub!=='tasks';
+  [...$('#rcTabs').querySelectorAll('button[data-r]')].forEach(b=>b.classList.toggle('on',b.dataset.r===sub||(sub==='create'&&b.dataset.r==='cal')))}
+const OT={pw:['opPw','Change Password'],su:['opSu','Configure Module Startup'],nt:['opNt','Notifications'],sg:['opSg','My Signatures']};
+function opt(t){view('vOpt');Object.entries(OT).forEach(([k,[id]])=>$('#'+id).hidden=k!==t);$('#oCrumb').textContent=OT[t][1];
+  [...$('#otabs').children].forEach(b=>b.classList.toggle('on',b.dataset.o===t))}
+const MODS=['mTask','mDetail','mStatus','mSig'];
+function modal(id){MODS.forEach(m=>$('#'+m).hidden=m!==id);$('#dim').classList.toggle('on',!!id)}
+function closeAll(){modal(null);['scopeMenu','srDrop','locMenu','userMenu','gm','fStatusDd','pv','toast'].forEach(x=>$('#'+x).hidden=true);$('#rail').classList.remove('open');$('#assist').classList.remove('open')}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,1600)}
+function assistHome(){$('#asTitle').textContent='AI Assist';$('#asBar').hidden=true;
+  $('#asBody').innerHTML=`<div class="bot"><svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></div><h3 style="text-align:center;font-size:17px;margin:6px 0 18px">Hello! I’m your AI Assistant. How can I assist you today?</h3>
+   <div class="acards"><button id="asFran"><b>Franchisee Support</b>Your assistant for streamlining daily operations</button><button><b>Platform Support</b>Your assistant for getting the most out of the portal</button></div>`}
+function assistChat(){$('#asTitle').textContent='AI Assist · Franchisee Support';$('#asBar').hidden=false;
+  $('#asBody').innerHTML=`<div class="sugg"><b style="font-size:12.5px">💬 Try asking these questions…</b><div>Where can I find playbooks?</div><div>How do I access the new metrics grid?</div><div>How do I create client lists and send texts?</div><div style="text-align:center;color:var(--mute)">View more ▾</div></div>`}
+const RESULTS=[['New Owner Checklist','Library Document'],['Critical <mark>Opening</mark> Playbook','Library Folder'],['Admin Guide','Library Document'],['Territory Mapping','Library Document'],['Site Selection Call Recording','Library Document'],['Support Central','Library Document'],['Grand <mark>Opening</mark> Press Release Template','Library Document']];
+function renderResults(open){$('#srDrop').innerHTML=RESULTS.map((r,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 12px;font-size:12.5px"><span style="width:12px;height:14px;border:2px solid #999;border-radius:2px;flex:none"></span><button class="lnk" id="srL${i}" style="flex:1;font-size:12.5px">${r[0]}</button><span style="color:var(--mute);width:120px">${r[1]}</span><button class="lnk" id="srE${i}" aria-label="Expand">${open&&i===0?'▴':'▾'}</button></div>${open&&i===0?`<div id="srDet" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:6px 32px 12px;font-size:12px;background:#fafbfc"><div><span style="color:var(--mute)">Type</span><br><b>Document</b></div><div id="srFolder"><span style="color:var(--mute)">Folder</span><br><a style="color:var(--link)">New Owner Training</a></div><div><span style="color:var(--mute)">Uploaded By</span><br><b>Sam Porter</b></div><div><span style="color:var(--mute)">Last Modified</span><br><b>09/09/2025</b></div><div id="srCopy"><span style="color:var(--mute)">Download URL</span><br><span style="color:var(--link)">https://portal.example/doc… ⧉</span></div><div><span style="color:var(--mute)">Downloads</span><br><b>93</b></div></div>`:''}`).join('')+`<div style="text-align:center;padding:8px;color:var(--link);font-size:12px">Show more results for Opening Material</div>`}
+
+function reset(){closeAll();TASKS=baseTasks();renderTasks();renderCC('mine');renderSlots(null);$('#filters').hidden=true;$('#showFilters').textContent='Show Filters';$('#fStatus').textContent='All Selected ▾';
+  ['fsNS','fsWIP','sigDef'].forEach(x=>$('#'+x).checked=false);$('#nTask').checked=true;$('#suCmd').checked=true;$('#sigList').textContent='No Signature Available';
+  ['tSubject','tDesc','sigTitle','sigBody','cSubj','cDesc','cLoc','hSearchIn','asIn'].forEach(x=>$('#'+x).value='');['tStore','tAssign','tPri','cSched','cVis'].forEach(x=>$('#'+x).selectedIndex=0);$('#tStatus').selectedIndex=0;$('#csStatus').selectedIndex=1;
+  ['cRem','cBusy'].forEach(x=>$('#'+x).checked=false);assistHome();view('vCmd')}
+
+/* ---------- ghost cursor ---------- */
+const cur=$('#cur'),ring=$('#ring'),tip=$('#tip');let target=null;
+const wait=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id!==run?rej('stop'):res(),ms/speed));
+function place(){if(target&&target.isConnected){const r=target.getBoundingClientRect();
+  cur.style.transform=`translate(${r.left+Math.min(r.width/2,60)}px,${r.top+r.height/2}px)`;
+  Object.assign(ring.style,{left:r.left-5+'px',top:r.top-5+'px',width:r.width+10+'px',height:r.height+10+'px'});
+  tip.style.left=Math.min(innerWidth-290,Math.max(8,r.left))+'px';tip.style.top=(r.top>100?r.top-42:r.bottom+12)+'px'}
+  requestAnimationFrame(place)}
+requestAnimationFrame(place);
+async function point(sel,lbl,id){const el=typeof sel==='string'?$(sel):sel;if(!el)return;
+  el.scrollIntoView({block:'center',inline:'nearest'});document.documentElement.scrollTop=0;document.body.scrollTop=0;
+  await wait(120,id);target=el;ring.style.opacity=1;tip.textContent=lbl||'';tip.style.opacity=lbl?1:0;await wait(800,id)}
+async function click(sel,lbl,id){await point(sel,lbl,id);cur.classList.add('down');await wait(260,id);cur.classList.remove('down')}
+async function type(sel,text,lbl,id){await click(sel,lbl,id);const el=$(sel);el.value='';for(const ch of text){el.value+=ch;await wait(40,id)}await wait(200,id)}
+async function pick(sel,val,lbl,id){await click(sel,lbl,id);$(sel).value=val;await wait(300,id)}
+function hide(){target=null;ring.style.opacity=0;tip.style.opacity=0}
+const show=(sel,on=true)=>{$(sel).hidden=!on};
+
+/* ---------- guides ---------- */
+const toOptions=[['Open your name in the upper-right corner',async id=>{await click('#hUser','Your name opens User Options',id);show('#userMenu')}],
+  ['Choose <b>Options</b>',async id=>{await click('#umOptions','Options',id);show('#userMenu',false);opt('pw');await wait(300,id)}]];
+const toTasks=[['Open the <b>Resource Center</b> from the Control Panel',async id=>{await click('#rlRc','Resource Center',id);rc('overview');await wait(300,id)}],
+  ['Open the checkerboard menu on the right',async id=>{await click('#rcGrid','More apps',id);show('#gm')}],
+  ['Select <b>Tasks</b>',async id=>{await click('#gmTasks','Tasks',id);show('#gm',false);rc('tasks');await wait(300,id)}]];
+const G={
+ nav:{intro:'The portal has three main areas, plus tools in the top bar that stay with you on every page. Here’s a quick tour:',steps:[
+  ['Hover the <b>Control Panel</b> on the left',async id=>{await point('#rail','Hover to expand the Control Panel',id);$('#rail').classList.add('open');await wait(400,id)}],
+  ['<b>Command Center</b>: your homepage and platform updates',id=>point('#rlCmd','Command Center',id)],
+  ['<b>Resource Center</b>: documents, training and resources',id=>point('#rlRc','Resource Center',id)],
+  ['<b>Operations</b>: field operations and franchise consultation',id=>point('#rlOps','Operations',id)],
+  ['Click an area to open it',async id=>{await click('#rlRc','Open Resource Center',id);$('#rail').classList.remove('open');rc('overview');await wait(400,id)}],
+  ['Use <b>Universal Search</b> from any page',id=>point('#hSearch','Search across the portal',id)],
+  ['Switch between <b>one or all locations</b>',async id=>{await click('#hLoc','Location selector',id);show('#locMenu');await point('#locOne','Pick a location',id);show('#locMenu',false)}],
+  ['Get help with <b>AI Assist</b> and check <b>alerts</b>',async id=>{await point('#hAssist','AI Assist',id);await point('#hBell','Notifications',id)}],
+  ['Open your name for <b>User Options</b>',id=>point('#hUser','Profile, password, startup page, notifications, signature',id)]]},
+ startup:{intro:'You can choose which area opens first when you sign in. Here’s how:',steps:[...toOptions,
+  ['Open <b>Configure Module Startup</b>',async id=>{await click('#otStartup','Configure Module Startup',id);opt('su');await wait(300,id)}],
+  ['Select the area you want to land on',async id=>{await click('#suRc','Resource Center',id);$('#suRc').checked=true}],
+  ['Click <b>Save</b>',async id=>{await click('#suSave','Save',id);toast('Startup page saved');await wait(600,id)}]]},
+ sig:{intro:'Save a default signature once and it’s added to the emails you send from the portal:',steps:[...toOptions,
+  ['Open <b>My Signatures</b>',async id=>{await click('#otSig','My Signatures',id);opt('sg');await wait(300,id)}],
+  ['Click <b>Add Signature</b>',async id=>{await click('#sigAdd','Add Signature',id);modal('mSig');await wait(300,id)}],
+  ['Give it a <b>Title</b>',id=>type('#sigTitle','Default signature','Title (required)',id)],
+  ['Write your <b>Signature</b>',id=>type('#sigBody','Jordan Miles\nFranchise Owner · Store 10482','Signature text',id)],
+  ['Check <b>Set as default</b>',async id=>{await click('#sigDefL','Set as default',id);$('#sigDef').checked=true}],
+  ['Click <b>Add Signature</b> to save it',async id=>{await click('#sigSave','Save signature',id);modal(null);$('#sigList').innerHTML='<b>Default signature</b> (default)';await point('#sigList','Your signature',id)}]]},
+ notif:{intro:'Choose which emails and in-app alerts you receive:',steps:[...toOptions,
+  ['Open <b>Notifications</b>',async id=>{await click('#otNotif','Notifications',id);opt('nt');await wait(300,id)}],
+  ['Clear a check box to stop that email or alert',async id=>{await click('#nTask','Task Reminder email',id);$('#nTask').checked=false}],
+  ['Click <b>Save</b>',async id=>{await click('#nSave','Save',id);toast('Notification settings saved');await wait(600,id)}]]},
+ createTask:{intro:'Tasks help you assign responsibilities and keep follow-ups on track. Here’s how to create one:',steps:[...toTasks,
+  ['Click <b>Add Task</b>',async id=>{await click('#addTask','Add Task',id);modal('mTask');await wait(300,id)}],
+  ['Select the <b>Store ID</b> (location)',id=>pick('#tStore','10482','Store ID',id)],
+  ['Choose who it’s <b>Assigned To</b>',id=>pick('#tAssign','Casey Ruiz','You or another user at that location',id)],
+  ['Set the <b>Status</b>',id=>pick('#tStatus','Not Started','Status',id)],
+  ['Write a clear, actionable <b>Subject</b>',id=>type('#tSubject','Call back new client about appointment','Subject (required)',id)],
+  ['Add <b>Priority</b> and a <b>Description</b>',async id=>{await pick('#tPri','Medium','Priority',id);await type('#tDesc','Confirm time and documents needed.','Description',id)}],
+  ['Keep <b>Add To Calendar</b> on to show it on the calendar',id=>point('#tCal','Add To Calendar',id)],
+  ['Choose a <b>reminder</b>',id=>point('#tRem','15 minutes prior, your own time, or none',id)],
+  ['Click <b>Create</b>',async id=>{await click('#tCreate','Create',id);modal(null);TASKS.unshift({s:'Call back new client about appointment',sd:'11/24/2026 12:15 PM',ed:'11/24/2026 01:15 PM',by:'Jordan Miles',st:'Not Started',as:'Casey Ruiz'});renderTasks();await point('#tr0','Your new task',id)}]]},
+ viewTasks:{intro:'Find what needs attention, then update and complete your tasks:',steps:[...toTasks,
+  ['Click <b>Show Filters</b>',async id=>{await click('#showFilters','Show Filters',id);show('#filters');$('#showFilters').textContent='Hide Filters';await wait(300,id)}],
+  ['Filter by <b>Task Status</b> to focus on open work',async id=>{await click('#fStatus','Task Status',id);show('#fStatusDd');await click('#fsNS','Not Started',id);$('#fsNS').checked=true;await click('#fsWIP','Work In Progress',id);$('#fsWIP').checked=true;show('#fStatusDd',false);$('#fStatus').textContent='Not Started, Work In Progress ▾'}],
+  ['Click <b>Search</b>',async id=>{await click('#fSearch','Search',id);renderTasks(TASKS.filter(t=>t.st!=='Completed'));await wait(300,id)}],
+  ['Open the task from its link',async id=>{await click('#tl0','Task details',id);modal('mDetail');await wait(300,id)}],
+  ['Click <b>Complete</b>',async id=>{await click('#dComplete','Complete',id);modal('mStatus');await wait(300,id)}],
+  ['Set the status to <b>Completed</b>',id=>pick('#csStatus','Completed','Status',id)],
+  ['Click <b>Process</b>',async id=>{await click('#csProcess','Process',id);modal(null);TASKS[0].st='Completed';renderTasks([TASKS[0]]);await point('#ts0','Completed tasks stay on the Tasks page',id)}],
+  ['In <b>Command Center</b>, switch between <b>Mine</b> and <b>Team</b>',async id=>{await click('#rlCmd','Command Center',id);view('vCmd');await click('#calTeam','Team',id);renderCC('team');await click('#calMine','Mine',id);renderCC('mine')}]]},
+ cal:{intro:'Schedule appointments, meetings and events from the Resource Center calendar:',steps:[
+  ['Open the <b>Resource Center</b>',async id=>{await click('#rlRc','Resource Center',id);rc('overview');await wait(300,id)}],
+  ['Open the <b>Calendar</b> tab',async id=>{await click('#rcTabCal','Calendar',id);rc('cal');await wait(300,id)}],
+  ['Use <b>Day, Week or Month</b> to move around, then click <b>Create</b>',async id=>{await click('#calCreate','Create (or pick a time slot)',id);rc('create');await wait(300,id)}],
+  ['Choose the item: <b>Appointment, Meeting or Event</b>',id=>pick('#cSched','Meeting','Schedule type',id)],
+  ['Enter a <b>Subject</b> and <b>Description</b>',async id=>{await type('#cSubj','Weekly team huddle','Subject (required)',id);await type('#cDesc','Review this week’s priorities.','Description',id)}],
+  ['Check the <b>dates and times</b>',id=>point('#cSD','Start and end date and time',id)],
+  ['Add a <b>location or meeting link</b>',id=>type('#cLoc','Back office / video link','Location or link',id)],
+  ['Turn on a <b>Reminder</b>',async id=>{await click('#cRem','Reminder',id);$('#cRem').checked=true}],
+  ['Set <b>Visible to All</b> and <b>Show me as busy</b> for privacy',async id=>{await pick('#cVis','No','Visible to All',id);await click('#cBusy','Show me as busy',id);$('#cBusy').checked=true}],
+  ['Click <b>Create</b>',async id=>{await click('#cCreate','Create',id);rc('cal');renderSlots('Weekly team huddle');await point('#newEv','Your meeting is on the calendar',id)}]]},
+ assist:{intro:'AI Assist answers questions about your daily operations. Here’s how to use it:',steps:[
+  ['Click <b>AI Assist</b> in the top bar',async id=>{await click('#hAssist','AI Assist',id);$('#assist').classList.add('open');await wait(400,id)}],
+  ['Choose <b>Franchisee Support</b>',async id=>{await click('#asFran','Franchisee Support',id);assistChat();await wait(300,id)}],
+  ['Pick a suggested question or type your own',id=>type('#asIn','How do I find information on opening a location?','Ask me anything',id)],
+  ['Send it',async id=>{await click('#asSend','Send',id);const q=$('#asIn').value;$('#asIn').value='';
+    $('#asBody').innerHTML=`<div class="amsg">${esc(q)}</div><div class="aans" id="asAns">To find information on opening a location, follow the <b>Site Selection</b> guidance in the Operations Manual:<ol><li>Learn and map your territory with the mapping tool.</li><li>Identify and evaluate possible sites using traffic and demographic data.</li><li>Prepare the required site-selection forms and photos.</li><li>Contact your Operations Support Team to review your options.</li></ol><span style="color:var(--mute)">ⓘ Where did this answer come from?</span></div>`;await wait(400,id)}],
+  ['Read the answer and its sources',id=>point('#asAns','The answer includes where it came from',id)],
+  ['Expand to full screen if you need more room',id=>point('#asFull','Full screen',id)]]},
+ search:{intro:'Universal Search finds resources without browsing folder by folder:',steps:[
+  ['Type a keyword in <b>Universal Search</b>',id=>type('#hSearchIn','Opening material','Enter a keyword or phrase',id)],
+  ['Press Enter or click the search icon',async id=>{await click('#hSearchBtn','Search',id);renderResults(false);show('#srDrop');await wait(300,id)}],
+  ['Narrow results by <b>resource type</b>',async id=>{show('#srDrop',false);await click('#hScope','Search in: Alerts, News, Library, Links…',id);show('#scopeMenu');await point('#scLib','Library',id);show('#scopeMenu',false);show('#srDrop')}],
+  ['Expand a result to see its details',async id=>{await click('#srE0','Expand',id);renderResults(true);await wait(300,id)}],
+  ['Open its <b>folder</b> or <b>copy the link</b> to share it',async id=>{await point('#srFolder','Stored location',id);await point('#srCopy','Copy link',id)}],
+  ['Open the file to <b>preview</b> it',async id=>{await click('#srL0','Open preview',id);show('#srDrop',false);show('#pv');await wait(400,id)}],
+  ['Zoom, scroll or <b>download</b>, then close with <b>X</b>',async id=>{await point('#pvDl','Download',id);await click('#pvClose','Close',id);show('#pv',false)}]]}
+};
+const RULES=[
+ ['sig',/signature|firma/],['notif',/notif|email alert|alertas por correo|emails? (i|we) (get|receive)/],['startup',/startup|start-?up|landing|start page|home ?page|default (page|module)|p[aá]gina (de )?inicio/],
+ ['createTask',/((create|add|assign|new|log|make|crear|asignar|nueva|agregar).*(task|tarea))|((task|tarea).*(create|assign|crear|asignar))/],
+ ['viewTasks',/task|tarea|to-?do/],['cal',/calendar|meeting|appointment|\bevent|schedule|calendario|reuni[oó]n|cita|evento/],
+ ['assist',/assist|\bai\b|chat ?bot|asistente|virtual|\bia\b/],['search',/search|find .*(document|resource|file|checklist|guide)|document|resource|recurso|archivo|busc/],
+ ['nav',/navigat|move between|main areas|control panel|get around|areas|menu|naveg|location selector|switch location|[aá]reas/]];
+function intent(q){q=q.toLowerCase();for(const [k,r] of RULES)if(r.test(q))return k;return null}
+
+/* ---------- flow ---------- */
+const log=$('#log');
+function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
+function notFound(q){$('#nfQ').textContent=q;$('#nfSup').hidden=true;$('#nfw').hidden=false;$('#nfRetry').focus()}
+function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').hidden=false;cur.hidden=false}
+function goHome(){run++;hide();reset();$('#app').hidden=true;$('#dock').hidden=true;cur.hidden=true;$('#landing').hidden=false;log.innerHTML='';$('#landQ').value='';$('#landQ').focus()}
+async function ask(text){
+  const k=intent(text);
+  if(!k){notFound(text);return}
+  const fromLanding=!$('#landing').hidden;const id=++run;hide();
+  if(fromLanding)openApp();
+  say(esc(text),'u');const typing=say('<span class="dots"><i></i><i></i><i></i></span>');
+  reset();
+  try{await wait(650,id)}catch{return}
+  typing.remove();
+  const g=G[k];const m=say(g.intro+'<ol>'+g.steps.map(s=>`<li>${s[0]}</li>`).join('')+'</ol>');const lis=m.querySelectorAll('li');
+  try{await wait(400,id);
+    for(let i=0;i<g.steps.length;i++){lis[i].className='now';log.scrollTop=log.scrollHeight;await g.steps[i][1](id);lis[i].className='done'}
+    await wait(700,id);hide();say('Done ✓ Want to see something else? Ask below, or go back <b>Home</b> for more suggestions.');
+  }catch(e){}
+}
+$('#landForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#landQ').value.trim();if(v)ask(v)});
+$('#topics').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;$('#q').value='';ask(v)});
+$('#spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;$('#spd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#goHome').addEventListener('click',goHome);
+$('#nfRetry').addEventListener('click',()=>{$('#nfw').hidden=true;(!$('#landing').hidden?$('#landQ'):$('#q')).focus()});
+$('#nfSupport').addEventListener('click',()=>{$('#nfSup').hidden=false});
+$('#nfw').addEventListener('click',e=>{if(e.target.id==='nfw')$('#nfw').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#nfw').hidden=true});
+addEventListener('resize',()=>{if(!target)hide()});
+reset();
+}
+</script>
+</body>
+</html>
