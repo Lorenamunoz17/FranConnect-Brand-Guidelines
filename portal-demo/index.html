@@ -77,6 +77,11 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 <style>
 #landing{flex:1;overflow:auto}
+.kw{max-width:1100px;margin:0 auto 28px;padding:0 max(5vw,16px)}.kw h2{font-size:18px;color:#021A38;margin:6px 0 2px}.kw p{margin:0 0 12px;color:#717171}
+.kwg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.kwg span{width:120px;font-size:12px;font-weight:700;color:#717171;text-transform:uppercase}
+.kwg button,.nfkw button{border:1px solid #CFCDC9;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#021A38;min-height:32px}
+.kwg button:hover,.nfkw button:hover{border-color:#E07300;color:#E07300}
+@media(max-width:600px){.kwg span{width:100%}}
 .hero{padding:clamp(36px,7vh,80px) max(5vw,16px) 30px;text-align:center;background:linear-gradient(180deg,#fff 0%,#F9F9F9 100%)}
 .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 auto 12px;max-width:760px;text-wrap:balance;color:#021A38}
 .hero p{font-size:16px;color:#717171;max-width:620px;margin:0 auto 26px}
@@ -104,12 +109,13 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="hint">Or pick one of the questions below.</div>
   </section>
   <section class="topics" id="topics"></section>
+  <section class="kw"><h2>Not sure what to ask? Start with a keyword</h2><p>Click any keyword to see its guide right away.</p><div id="kws"></div></section>
   <section class="how"><div><b>1</b><span>Type a question or choose a suggestion.</span></div><div><b>2</b><span>Watch the guide perform each step on the portal, with every click highlighted.</span></div><div><b>3</b><span>Ask a follow-up any time from the chat bar at the bottom.</span></div></section>
 </main>
 
 <style>
-#app{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.shell{flex:1;position:relative;overflow:hidden;overflow:clip;display:flex}
+#app{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.shell{flex:1;min-height:0;position:relative;overflow:hidden;overflow:clip;display:flex}
 .rail{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--navy);z-index:12;transition:width .25s;overflow:hidden;padding-top:12px}
 .rail.open{width:210px;box-shadow:6px 0 20px #0003}
 .rl{display:flex;align-items:center;gap:12px;padding:6px 7px;border:0;background:none;color:#fff;width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
@@ -150,6 +156,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
   <nav class="rail" id="rail">
     <button class="rl on" id="rlCmd"><i><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg></i><span>Command Center</span></button>
     <button class="rl" id="rlRc"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 4h12v9H8l-4 4zM20 8v9l-3-3h-6"/></svg></i><span>Resource Center</span></button>
+    <button class="rl" id="rlAn"><i><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i><span>Analytics</span></button>
     <button class="rl" id="rlOps"><i><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></i><span>Operations</span></button>
   </nav>
   <div class="wrap">
@@ -285,6 +292,121 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
     <div style="margin-top:10px;display:flex;gap:6px"><button class="lbtn" id="nSave">Save</button><button class="lbtn">Cancel</button></div></div>
   <div id="opSg" hidden><div class="obar">MY SIGNATURES</div><div id="sigList" style="margin-bottom:10px">No Signature Available</div><div style="display:flex;gap:6px"><button class="lbtn">Back</button><button class="lbtn" id="sigAdd">Add Signature</button></div></div>
 </section>
+
+<style>
+.ang{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
+.ang aside a{display:block;padding:6px 0;color:#17669B;font-size:12.5px}
+.ang aside input{width:100%;height:32px;border:1px solid #CFCDC9;border-radius:3px;padding:0 8px;font-size:12.5px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.dcard{background:#fff;border:0;border-radius:3px;box-shadow:0 1px 3px #00000014;padding:0;text-align:left;cursor:pointer;overflow:hidden}
+.dcard .th{height:96px;background:#F9F9F9;border-top:4px solid #E07300;display:flex;align-items:flex-end;gap:5px;padding:10px 14px}
+.dcard .th i{flex:1;background:#17669B;border-radius:2px 2px 0 0}.dcard .th i:nth-child(even){background:#89A2B2}
+.dcard b{display:block;padding:10px 12px 2px;font-size:13px;color:#021A38}.dcard small{display:block;padding:0 12px 10px;color:#717171}
+.dbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px}
+.dbar .flt{color:#717171;font-size:11.5px}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wdg{padding:10px;position:relative}
+.wh{font-size:15px;font-weight:600;color:#021A38;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.wh small{font-size:11px;color:#717171;font-weight:500}
+.dots3{border:0;background:none;width:26px;height:26px;border-radius:4px;color:#717171;font-weight:700}
+.dots3:hover{background:#E6EBEF}
+.wdg table th{background:#17669B;color:#fff;font-size:11.5px}.wdg table td{font-size:11.5px;padding:6px 8px}
+.wdg table td:not(:first-child),.wdg table th:not(:first-child){text-align:right}
+.avgc{background:#E6EBEF}
+.sbars{display:flex;align-items:flex-end;gap:18px;height:200px;padding:10px 10px 0;border-bottom:1px solid #CFCDC9;overflow-x:auto}
+.sbar{flex:1 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;cursor:pointer;padding:0}
+.sbar span{width:46px;display:block}.sbar em{font-style:normal;font-size:11px;color:#717171;margin-top:6px;white-space:nowrap}
+.sbar:hover span{outline:2px solid #FF7F0B}
+.lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:#717171;margin-top:8px}.lgd i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:middle}
+.vm{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:flex-end;background:#fff;padding:8px;margin-bottom:12px;box-shadow:0 1px 3px #00000014}
+.vm span{font-weight:600;margin-right:8px;font-size:12.5px}
+.vm button{border:0;background:none;padding:8px 12px;font-size:12.5px;color:#021A38;border-radius:2px}
+.vm button.on{background:#17669B;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:#fff;box-shadow:0 1px 3px #00000014;padding:14px;text-align:center}.kpi small{display:block;font-size:11px;color:#717171;text-transform:uppercase}.kpi b{font-size:26px;color:#021A38}
+.vbars{display:flex;align-items:flex-end;gap:10px;height:210px;padding:24px 10px 0;border-bottom:1px solid #CFCDC9;overflow-x:auto}
+.vb{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;border:0;background:none;padding:0;cursor:pointer}
+.vb span{width:34px;background:#17669B;display:block;border-radius:2px 2px 0 0}
+.vb:hover span{background:#0093EE}
+.vb .n{font-size:10.5px;color:#021A38;margin-bottom:2px}.vb .r{font-size:10.5px;font-weight:700;color:#E07300;position:absolute;top:0}
+.vb em{font-style:normal;font-size:10.5px;color:#717171;margin-top:6px;text-align:center;line-height:1.15;min-height:24px}
+.stabs{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0}
+.stabs button{border:0;padding:10px;background:#fff;font-weight:600;font-size:12px;text-transform:uppercase;color:#021A38}
+.stabs button.on{background:#134564;color:#fff}
+.sel2{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;background:#fff;padding:12px;margin:2px 0 10px}
+.sel2 label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.sel2 select,.sel2 .msb{height:30px;border:1px solid #CFCDC9;background:#fff;border-radius:2px;font-size:12px;width:100%;max-width:240px;text-align:left;padding:0 8px}
+.dt td,.dt th{font-size:11.5px;padding:6px 8px;white-space:nowrap}
+.dt th{background:#F9F9F9}
+.dt .cnt{color:#17669B;cursor:pointer;border:0;background:none;padding:0;font-size:11.5px;font-weight:600}
+.dt tr.hl td{background:#FFE2C7}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.hb2{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
+.hb2 i{display:block;height:14px;background:#AC3446;border-radius:2px}
+@media(max-width:900px){.w3,.kgrid,.ang{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="vAn" hidden>
+  <div class="ph"><div><h1>Analytics</h1><div class="crumb">⌂ / Analytics</div></div><div class="tabs"><button class="on">Dashboards</button><button>My Subscriptions</button></div></div>
+  <div class="ang"><aside class="box" style="padding:14px"><input placeholder="Search by dashboard name" aria-label="Search dashboards"><div style="font-weight:700;margin:14px 0 6px">Dashboard Categories</div><a>All (22)</a><a>Sales Index (1)</a><a>Foundation (3)</a><a>Develop (6)</a><a>Operations (8)</a><a>Profit (2)</a></aside>
+    <div class="dgrid">
+      <button class="dcard" id="dFso"><div class="th"><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:30%"></i></div><b>Franchise Sales Optimization</b><small>Develop</small></button>
+      <button class="dcard" id="dLa"><div class="th"><i style="height:70%"></i><i style="height:35%"></i><i style="height:90%"></i><i style="height:50%"></i><i style="height:65%"></i></div><b>Lead Activity</b><small>Develop</small></button>
+      <button class="dcard"><div class="th"><i style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:75%"></i></div><b>Franchise Awarding and Opening Progress</b><small>Develop</small></button>
+      <button class="dcard"><div class="th"><i style="height:50%"></i><i style="height:25%"></i><i style="height:85%"></i></div><b>Unit Openings</b><small>Develop</small></button>
+      <button class="dcard"><div class="th"><i style="height:65%"></i><i style="height:45%"></i><i style="height:30%"></i><i style="height:80%"></i></div><b>Broker Performance</b><small>Develop</small></button>
+      <button class="dcard"><div class="th"><i style="height:20%"></i><i style="height:55%"></i><i style="height:70%"></i><i style="height:40%"></i></div><b>Lead Engagement</b><small>Foundation</small></button>
+    </div></div>
+</section>
+
+<section class="view" id="vFso" hidden>
+  <div class="ph"><div><h1>Franchise Sales Optimization</h1><div class="crumb">⌂ / Analytics / Franchise Sales Optimization</div></div>
+    <span style="position:relative;margin-bottom:8px"><button class="obtn" id="fsoToc">☰ Table of Contents</button><div class="dd" id="tocMenu" hidden style="right:0;top:38px;min-width:220px"><button>Performance By Status</button><button>Killed Leads by Stage</button><button id="tocReason">Killed Leads by Reason</button></div></span></div>
+  <div class="box dbar"><span>Franchise Sales Optimization | <b id="fsoPage">Performance By Status</b></span><span class="flt">FILTERS (1) | Status Change Date: Last 90 days</span></div>
+  <div id="fsoMain">
+    <div class="w3">
+      <div class="box wdg" id="wFunnel"><div class="wh">Sales Funnel <button class="dots3" id="fnBtn" aria-label="Widget menu">⋮</button>
+        <div class="dd" id="fnMenu" hidden style="right:0;top:28px"><button id="fnShow">Show Data</button><button id="fnExport">Export ▸</button><button>Alert</button></div>
+        <div class="dd" id="fnExp" hidden style="right:172px;top:62px;min-width:110px"><button id="fnExcel">Excel</button><button>PDF</button><button>Data</button></div></div><table id="tFunnel"></table></div>
+      <div class="box wdg"><div class="wh">Average Days Per Status</div><table id="tAvg"></table></div>
+      <div class="box wdg"><div class="wh">Leads Needed to Close a Lead</div><table id="tNeed"></table></div>
+    </div>
+    <div class="box" style="margin-top:14px;padding:12px" id="fsoBy">
+      <div class="mgrid"><div class="fld"><label>Filter By Status Category :</label><select><option>(All)</option></select></div><div class="fld"><label>View by :</label><select id="fsoView"><option>Lead Status</option><option>Lead Owner</option></select></div></div>
+      <div class="wh" style="margin-top:14px">Leads By Status <small>click a bar to see its leads</small></div><div class="sbars" id="sbars"></div><div class="lgd" id="sLgd"></div></div>
+  </div>
+  <div id="fsoKill" hidden>
+    <div class="kgrid">
+      <div class="box wdg"><div class="wh">Killed Leads by Reason</div><div id="kReasons"></div></div>
+      <div class="box wdg"><div class="wh">Killed Leads by Stage and Reason <small>click a count to drill down</small></div><div style="overflow-x:auto"><table class="dt" id="kGrid"></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="vLa" hidden>
+  <div class="ph"><div><h1>Lead Activity</h1><div class="crumb">⌂ / Analytics / Lead Activity</div></div></div>
+  <div class="box dbar"><span>Lead Activity | <b id="laPage">Overview</b></span><span class="flt" id="laFlt">FILTERS (0) | No filter selections</span></div>
+  <div class="vm" id="vm"><span>View Mode:</span><button data-m="ov" class="on">Overview</button><button>Pipeline Analysis</button><button data-m="src" id="vmSrc">Source Performance</button><button data-m="own" id="vmOwn">Owner Performance</button><button data-m="tl" id="vmTl">Activity Timeline</button></div>
+  <div id="laOv"><div class="kpis"><div class="kpi"><small>Total Leads</small><b>4,073</b></div><div class="kpi"><small>Pre-Qualified Leads</small><b>520</b></div><div class="kpi"><small>Qualified Leads</small><b>16</b></div><div class="kpi"><small>Closed Leads</small><b>46</b></div><div class="kpi"><small>Close Rate</small><b>1.13%</b></div><div class="kpi"><small>Avg Days to Close</small><b>201</b></div></div></div>
+  <div id="laOwn" hidden>
+    <div class="box wdg"><div class="wh">Total Leads &amp; Close Rate by Owner <small>select a bar to filter to that owner</small></div><div class="vbars" id="ownChart"></div><div class="lgd"><span><i style="background:#17669B"></i>Total Leads</span><span><i style="background:#E07300"></i>Close Rate</span></div></div>
+    <div class="stabs"><button class="on">Current Status Distribution</button><button>Status Change Progression</button></div>
+    <div class="box" style="overflow-x:auto"><table class="dt" id="ownT"></table></div>
+  </div>
+  <div id="laTl" hidden>
+    <div class="stabs" style="margin-top:0"><button id="tlHist">Status History</button><button class="on" id="tlDur">Status Duration</button></div>
+    <div class="sel2"><div><label>Select Columns To Display</label><select id="tlCols"><option>Lead Owner</option><option>Lead, Lead Owner</option></select></div><div><label>Select Metrics To Display</label><select><option></option></select></div>
+      <div style="position:relative"><label>Select Lead Status to Display</label><button class="msb" id="tlSt">(All) ▾</button>
+        <div class="dd" id="tlStDd" hidden style="top:52px;left:0;min-width:220px"><label id="tlAllL"><input type="checkbox" id="tlAll" checked> (All)</label><label id="tlNL"><input type="checkbox" id="tlNew" checked> New Lead</label><label id="tlAC"><input type="checkbox" id="tlAtt" checked> Attempt to Contact</label><label><input type="checkbox" class="tlo" checked> Discovery Call set</label><label><input type="checkbox" class="tlo" checked> Qualifying</label><label><input type="checkbox" class="tlo" checked> FDD Sent</label>
+          <div style="display:flex;gap:6px;padding:8px 14px"><button class="lbtn" id="tlOk">OK</button><button class="lbtn">Cancel</button></div></div></div></div>
+    <div class="box" style="overflow-x:auto"><table class="dt" id="tlT"></table></div>
+  </div>
+  <div id="laSrc" hidden>
+    <div class="kpis"><div class="kpi"><small>Total Sources</small><b>18</b></div><div class="kpi"><small>Avg Leads per Source</small><b>226</b></div></div>
+    <div class="box wdg" id="srcBox"><div class="wh">Lead Volume &amp; Close Rate by Source <small>all bars are clickable</small></div><div class="vbars" id="srcChart"></div><div class="lgd"><span><i style="background:#17669B"></i>Total Leads</span><span><i style="background:#E07300"></i>Close Rate</span></div></div>
+    <div class="box wdg" id="srcDetBox" style="margin-top:12px"><div class="wh">Lead Volume &amp; Close Rate by Source Detail <small id="srcDetLbl">all sources</small></div><div class="vbars" id="srcDet"></div></div>
+    <div class="box" style="margin-top:12px;overflow-x:auto"><div class="wh" style="padding:10px 10px 0;font-size:13px">CURRENT STATUS DISTRIBUTION (WHERE LEADS ARE NOW)</div><table class="dt" id="srcT"></table></div>
+  </div>
+</section>
   </main>
 
 <style>
@@ -315,16 +437,16 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .pv header{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 16px;background:#021A38;font-size:13px}
 .pv .pg{flex:1;overflow:auto;padding:20px}
 .pv .pg div{background:#fff;max-width:720px;margin:0 auto;padding:30px 40px;min-height:600px}
-.pzone{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) translateY(8px);z-index:19;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
-.wrap:hover .pzone,.pzone.show,.pzone:has(:focus-visible){opacity:1;pointer-events:auto;transform:translateX(-50%)}
-.pmini{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.75);border-radius:26px;box-shadow:0 10px 30px rgba(2,26,56,.18),inset 0 1px 0 rgba(255,255,255,.85);padding:4px 6px 6px;display:flex;flex-direction:column;align-items:center}
-.pexp{width:250px}
-.pbar{position:relative;padding:10px 8px 6px;cursor:pointer}
+.pzone{position:absolute;left:16px;right:16px;bottom:14px;z-index:19;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.wrap:hover .pzone,.pzone.show,.pzone:has(:focus-visible){opacity:1;pointer-events:auto;transform:none}
+.pmini{background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22));-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.75);border-radius:30px;box-shadow:0 10px 30px rgba(2,26,56,.18),inset 0 1px 0 rgba(255,255,255,.85);padding:6px 16px 6px 8px;display:flex;align-items:center;gap:14px}
+.pbar{position:relative;flex:1;padding:12px 0;cursor:pointer}
 .prog{height:4px;background:rgba(2,26,56,.15);border-radius:2px;overflow:hidden;transition:height .15s}.pbar:hover .prog{height:7px}
 .prog i{display:block;height:100%;width:0;background:#021A38;transition:width .3s}
-.ptip{position:absolute;bottom:24px;transform:translateX(-50%);background:#021A38;color:#fff;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 2px 8px #0003}
+.ptip{position:absolute;bottom:30px;transform:translateX(-50%);background:#021A38;color:#fff;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 2px 8px #0003}
 .pbar:hover .ptip{opacity:1}
-#pInfo{text-align:center;font-size:11px;font-weight:600;color:#021A38;white-space:nowrap;padding-bottom:4px}
+#pInfo{font-size:11.5px;font-weight:600;color:#021A38;white-space:nowrap}
+@media(max-width:600px){#pInfo{display:none}.pmini{gap:8px}}
 .pctl{display:flex;align-items:center;gap:6px}
 .pctl button:disabled{opacity:.35!important;cursor:default}
 .pctl button{border:0;display:grid;place-items:center;cursor:pointer;padding:0}
@@ -376,6 +498,22 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
     <label style="display:block;margin:10px 0;font-size:12.5px" id="sigDefL"><input type="checkbox" id="sigDef"> Set as default</label>
     <div style="display:flex;gap:6px"><button class="lbtn" id="sigSave">Add Signature</button><button class="lbtn">Close</button></div>
   </div>
+
+  <div class="mod" id="mShow" hidden style="width:min(760px,94%)">
+    <h2><span>Show Data</span><span style="display:flex;gap:10px;align-items:center;position:relative"><button class="lnk" id="sdAdd" style="font-size:12.5px">⊕ Add Data</button><button class="lnk" id="sdExp" style="font-size:12.5px" aria-label="Export">⇪ ▾</button>
+      <div class="dd" id="sdAttr" hidden style="right:0;top:26px;min-width:240px"><div style="padding:6px 14px;font-weight:600;font-size:12px">▾ Attributes</div><label id="aNameL"><input type="checkbox" id="aName"> Lead Name</label><label id="aOwnerL"><input type="checkbox" id="aOwner"> Lead Owner</label><label id="aLastL"><input type="checkbox" id="aLast"> Last Update</label><label id="aDaysL"><input type="checkbox" id="aDays"> Days in Current Status</label><label><input type="checkbox"> Lead Source</label><label><input type="checkbox"> Email</label>
+        <div style="display:flex;gap:8px;justify-content:flex-end;padding:8px 14px"><button class="lnk">Cancel</button><button class="lbtn" id="sdOk">OK</button></div></div></span></h2>
+    <div style="font-size:12px;color:#717171;margin-bottom:6px" id="sdCount"></div>
+    <div style="max-height:360px;overflow:auto"><table class="dt" id="sdT"></table></div>
+    <div class="mfoot"><button class="bbtn" id="sdClose">Close</button></div>
+  </div>
+  <div class="mod" id="mLead" hidden style="width:min(700px,94%)">
+    <h2><span id="lrName">Lead</span><span>✕</span></h2>
+    <div class="kv" style="margin-bottom:12px"><div><span>Lead Owner:</span> <b id="lrOwner"></b></div><div><span>Current Status:</span> <b id="lrStatus"></b></div></div>
+    <div class="sh">Activity History</div>
+    <div class="box" style="padding:10px 14px;font-size:12.5px" id="lrAct"><div style="border-left:3px solid #17669B;padding:4px 10px;margin:6px 0"><b>Email</b> · consent opted-in <span style="color:#717171">06/12/2026</span></div><div style="border-left:3px solid #59898B;padding:4px 10px;margin:6px 0"><b>Remark added</b> · follow-up call scheduled <span style="color:#717171">05/28/2026</span></div><div style="border-left:3px solid #E07300;padding:4px 10px;margin:6px 0"><b>Status changed</b> · New Lead → Attempt to Contact <span style="color:#717171">05/20/2026</span></div></div>
+    <div class="mfoot"><button class="wbtn">Close</button></div>
+  </div>
   <aside class="assist" id="assist">
     <header><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span id="asTitle" style="margin:0">AI Assist</span><span><b id="asFull" title="Full screen">⤢</b><b id="asClose">✕</b></span></header>
     <div class="ab" id="asBody"></div>
@@ -387,14 +525,16 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
   <div class="toast" id="toast" hidden>Saved successfully</div>
   <div class="pzone" id="player" hidden>
     <div class="pmini">
-      <div class="pexp"><div class="pbar" id="pBar" role="slider" aria-label="Jump to a step" tabindex="0"><div class="prog"><i id="pFill"></i></div><span class="ptip" id="pHover"></span></div><div id="pInfo"></div></div>
       <div class="pctl">
         <button type="button" class="side sm" id="pRestart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="side" id="pPrev" aria-label="Previous step" title="Previous step"><svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg></button>
         <button type="button" class="big" id="pPlay" aria-label="Pause"></button>
         <button type="button" class="side" id="pNext" aria-label="Next step" title="Next step"><svg viewBox="0 0 24 24"><path d="m3 6 8 6-8 6zM13 6l8 6-8 6z" fill="currentColor"/></svg></button>
       </div>
+      <div class="pbar" id="pBar" role="slider" aria-label="Jump to a step" tabindex="0"><div class="prog"><i id="pFill"></i></div><span class="ptip" id="pHover"></span></div>
+      <div id="pInfo"></div>
     </div>
+  </div>
   </div>
   </div>
 </div>
@@ -428,12 +568,14 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 
 <style>
 .nfw{position:fixed;inset:0;background:#021A38b3;z-index:60;display:grid;place-items:center;padding:16px}
-.nf{background:#fff;border-radius:14px;max-width:440px;width:100%;padding:26px 26px 22px;text-align:center;box-shadow:0 20px 60px #0005}
+.nf{background:#fff;border-radius:14px;max-width:500px;max-height:92vh;overflow:auto;width:100%;padding:26px 26px 22px;text-align:center;box-shadow:0 20px 60px #0005}
 .nf i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#FFE2C7;color:var(--orange);font-size:28px;font-style:normal;margin:0 auto 12px}
 .nf h2{margin:0 0 8px;font-size:20px;color:#021A38}
 .nf p{margin:0 0 10px;color:#717171;font-size:14px}
 .nf q{display:block;font-style:italic;color:#021A38;background:#F9F9F9;border-radius:8px;padding:8px 10px;margin:0 0 12px}
 .nf .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.nfkw-t{font-size:13px;font-weight:600;color:#021A38;margin:4px 0 8px}.nfkw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.nf .row a{height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
 .nf .row button{height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px}
 .nf .p1{background:var(--blue);color:#fff;border:0}.nf .p2{background:#fff;border:1px solid #CFCDC9;color:#021A38}
 .nf .sup{background:#E6EBEF;border-radius:8px;padding:10px;font-size:13px;color:#021A38;margin-top:12px;text-align:left}
@@ -442,9 +584,9 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
   <div class="nf"><i>?</i><h2 id="nfT">We don’t have a guide for this yet</h2>
     <q id="nfQ"></q>
     <p>Thanks for asking! We’re adding new guides all the time, and your question helps us decide what comes next.</p>
-    <p>In the meantime, our Support team will be glad to help you with this request.</p>
-    <div class="sup" id="nfSup" hidden><b>How to reach Support:</b> open the <b>Support</b> category in the Resource Center or submit a ticket to your support team. Include your question so they can help you faster.</div>
-    <div class="row"><button class="p2" id="nfSupport">Contact Support</button><button class="p1" id="nfRetry">Try another question</button></div></div>
+    <div class="nfkw-t">Maybe one of these topics is what you need:</div><div class="nfkw" id="nfKw"></div>
+    <p style="margin-top:12px">Still stuck? Our Support team will be glad to help: <b>helpdesk@franconnect.com</b></p>
+    <div class="row"><a class="p2" id="nfSupport" href="mailto:helpdesk@franconnect.com">✉ Contact Support</a><button class="p1" id="nfRetry">Try another question</button></div></div>
 </div>
 
 <style>
@@ -477,7 +619,17 @@ const TOPICS=[
  ['▦','Calendar',['How do I create a meeting on the calendar?']],
  ['⌕','Search & resources',['How do I find a document with universal search?']],
  ['✦','AI Assist',['How do I ask AI Assist a question?']],
- ['☺','Your account',['How do I add an email signature?','How do I turn notifications on or off?']]];
+ ['☺','Your account',['How do I add an email signature?','How do I turn notifications on or off?']],
+ ['▥','Analytics: dashboards',['How do I see the leads behind a number?','How do I find stalled leads that need follow-up?','Why are leads being killed?']],
+ ['◎','Analytics: performance',['How do I review a sales rep’s performance?','How long has each lead been in each status?','Which lead sources convert best?']]];
+const KW=[['Getting around',[['Control panel','How do I move between the main areas?'],['Startup page','How do I change my startup page?'],['Location selector','How do I switch locations?']]],
+ ['Tasks',[['Create task','How do I create a task?'],['Assign task','How do I assign a task to someone?'],['Complete task','How do I complete a task?'],['Filter tasks','How do I filter my tasks?']]],
+ ['Calendar',[['Meeting','How do I create a meeting?'],['Appointment','How do I book an appointment?'],['Event','How do I add an event?']]],
+ ['Resources',[['Universal search','How do I use universal search?'],['Documents','How do I find a document?'],['AI Assist','How do I ask AI Assist a question?']]],
+ ['Account',[['Signature','How do I add an email signature?'],['Notifications','How do I turn notifications on or off?']]],
+ ['Analytics',[['Drill-down','How do I drill down into a number?'],['Show Data','How do I use Show Data?'],['Export to Excel','How do I export to Excel?'],['Stalled leads','How do I find stalled leads?'],['Follow-up','Which leads need follow-up?'],['Owner performance','How do I see owner performance?'],['Rep coaching','How do I coach a sales rep?'],['Activity timeline','How do I use the activity timeline?'],['Days in status','How many days in each status?'],['Lead sources','Which lead sources perform best?'],['Close rate','Which lead sources have the best close rate?'],['Killed leads','Why are leads being killed?']]]];
+$('#kws').innerHTML=KW.map(([g,ks])=>`<div class="kwg"><span>${g}</span>${ks.map(([k,q])=>`<button type="button" data-q="${esc(q)}">${k}</button>`).join('')}</div>`).join('');
+$('#nfKw').innerHTML=KW.flatMap(([,ks])=>ks).filter((_,i)=>[0,3,6,10,14,15,18,22,25].includes(i)).map(([k,q])=>`<button type="button" data-q="${esc(q)}">${k}</button>`).join('');
 $('#topics').innerHTML=TOPICS.map(([ic,t,qs])=>`<div class="tp"><h3><i>${ic}</i>${t}</h3>${qs.map(q=>`<button type="button">${q}</button>`).join('')}</div>`).join('');
 const slots=['09:00 AM','09:15 AM','09:30 AM','09:45 AM','10:00 AM','10:15 AM','10:30 AM','10:45 AM','11:00 AM','11:15 AM','11:30 AM','11:45 AM','12:00 PM','12:15 PM'];
 function renderSlots(extra){$('#slots').innerHTML=slots.map(s=>`<div><span>${s}</span><span style="border:0">${s==='10:00 AM'&&extra?`<div class="ev" id="newEv" style="background:#C1DBEA;color:#17669B;border-color:#17669B">${esc(extra)}</div>`:''}${s==='12:15 PM'?'<div class="ev">Complete store audit</div>':''}</span></div>`).join('')}
@@ -492,9 +644,9 @@ function renderTasks(rows){rows=rows||TASKS;$('#tCount').textContent=`Items 1 - 
   $('#tTable').innerHTML='<tr><th></th><th>Subject</th><th>Start Date</th><th>End Date</th><th>Added By</th><th>Task Status</th><th>Task Type</th><th>Assigned To</th><th>Associated With</th></tr>'+rows.map((t,i)=>`<tr id="tr${i}"><td><input type="checkbox" aria-label="Select"></td><td><button class="lnk" id="tl${i}">${esc(t.s)}</button></td><td>${t.sd}</td><td>${t.ed}</td><td>${t.by}</td><td id="ts${i}">${t.st}</td><td>Default</td><td>${t.as}</td><td>10482</td></tr>`).join('')}
 
 /* ---------- view state ---------- */
-const VIEWS=['vCmd','vRc','vOpt'];
+const VIEWS=['vCmd','vRc','vOpt','vAn','vFso','vLa'];
 function view(v){VIEWS.forEach(x=>$('#'+x).hidden=x!==v);$('#stage').scrollTop=0;
-  ['rlCmd','rlRc','rlOps'].forEach(x=>$('#'+x).classList.toggle('on',(v==='vCmd'&&x==='rlCmd')||((v==='vRc')&&x==='rlRc')))}
+  ['rlCmd','rlRc','rlOps','rlAn'].forEach(x=>$('#'+x).classList.toggle('on',(v==='vCmd'&&x==='rlCmd')||(v==='vRc'&&x==='rlRc')||(['vAn','vFso','vLa'].includes(v)&&x==='rlAn')))}
 const RCT={overview:['Overview','Overview'],tasks:['Tasks','Tasks'],cal:['Calendar','Calendar'],create:['Calendar','Calendar']};
 function rc(sub){view('vRc');['overview','tasks','cal','create'].forEach(x=>$('#rc'+x[0].toUpperCase()+x.slice(1)).hidden=x!==sub);
   $('#rcTitle').textContent=RCT[sub][0];$('#rcCrumb').textContent='⌂ / Resource Center / '+RCT[sub][1];
@@ -503,7 +655,7 @@ function rc(sub){view('vRc');['overview','tasks','cal','create'].forEach(x=>$('#
 const OT={pw:['opPw','Change Password'],su:['opSu','Configure Module Startup'],nt:['opNt','Notifications'],sg:['opSg','My Signatures']};
 function opt(t){view('vOpt');Object.entries(OT).forEach(([k,[id]])=>$('#'+id).hidden=k!==t);$('#oCrumb').textContent=OT[t][1];
   [...$('#otabs').children].forEach(b=>b.classList.toggle('on',b.dataset.o===t))}
-const MODS=['mTask','mDetail','mStatus','mSig'];
+const MODS=['mTask','mDetail','mStatus','mSig','mShow','mLead'];
 function modal(id){MODS.forEach(m=>$('#'+m).hidden=m!==id);$('#dim').classList.toggle('on',!!id)}
 function closeAll(){modal(null);['scopeMenu','srDrop','locMenu','userMenu','gm','fStatusDd','pv','toast'].forEach(x=>$('#'+x).hidden=true);$('#rail').classList.remove('open');$('#assist').classList.remove('open')}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,1600)}
@@ -518,7 +670,7 @@ function renderResults(open){$('#srDrop').innerHTML=RESULTS.map((r,i)=>`<div sty
 function reset(){closeAll();TASKS=baseTasks();renderTasks();renderCC('mine');renderSlots(null);$('#filters').hidden=true;$('#showFilters').textContent='Show Filters';$('#fStatus').textContent='All Selected ▾';
   ['fsNS','fsWIP','sigDef'].forEach(x=>$('#'+x).checked=false);$('#nTask').checked=true;$('#suCmd').checked=true;$('#sigList').textContent='No Signature Available';
   ['tSubject','tDesc','sigTitle','sigBody','cSubj','cDesc','cLoc','hSearchIn','asIn'].forEach(x=>$('#'+x).value='');['tStore','tAssign','tPri','cSched','cVis'].forEach(x=>$('#'+x).selectedIndex=0);$('#tStatus').selectedIndex=0;$('#csStatus').selectedIndex=1;
-  ['cRem','cBusy'].forEach(x=>$('#'+x).checked=false);assistHome();view('vCmd')}
+  ['cRem','cBusy'].forEach(x=>$('#'+x).checked=false);assistHome();if(typeof anReset==='function')anReset();view('vCmd')}
 
 /* ---------- ghost cursor ---------- */
 const cur=$('#cur'),ring=$('#ring'),tip=$('#tip');let target=null;
@@ -619,7 +771,113 @@ const G={
   ['Open the file to <b>preview</b> it',async id=>{await click('#srL0','Open preview',id);show('#srDrop',false);show('#pv');await wait(400,id)}],
   ['Zoom, scroll or <b>download</b>, then close with <b>X</b>',async id=>{await point('#pvDl','Download',id);await click('#pvClose','Close',id);show('#pv',false)}]]}
 };
+
+/* ---------- analytics data & renders ---------- */
+const FUN=[['New Lead',694,'100.00%',16.5],['Initial Call',23,'3.31%',0.5],['Applicant Sent',50,'7.20%',1.2],['Application Received',122,'17.58%',2.9],['FDD Call',34,'4.90%',0.8],['Discovery Day',46,'6.63%',1.1],['Hot Lead',20,'2.88%',0.5],['Closed Lead',42,'6.05%',1.0],['Dead Lead',8,'1.15%',''],['No Show',16,'2.31%',0.4],['Converted',2,'0.29%',0.0]];
+$('#tFunnel').innerHTML='<tr><th>Lead Status</th><th>Total Leads</th><th>Lead %</th></tr>'+FUN.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const AVG=[38,4,6,9,12,38,5,0,0,0,0];
+$('#tAvg').innerHTML='<tr><th>Lead Status</th><th>Avg Days in Status</th></tr>'+FUN.map((r,i)=>`<tr><td>${r[0]}</td><td class="avgc">${AVG[i]}</td></tr>`).join('');
+$('#tNeed').innerHTML='<tr><th>Lead Status</th><th>Total Leads</th><th>Lead to Close</th></tr>'+FUN.filter(r=>r[3]!=='').map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[3]}</td></tr>`).join('');
+const SEG=[['New Lead','#C1DBEA'],['Attempt to Contact','#E07300'],['Qualifying','#134564'],['FDD Sent','#59898B'],['Closed Lead','#0B8F48'],['On Hold','#89A2B2']];
+const SB=[['Emily Carter',[2,0,0,0,0,0]],['Ethan Walker',[0,13,2,0,1,2]],['Michael Brooks',[4,22,4,0,0,3]],['Sarah Mitchell',[2,4,5,1,2,9]],['Daniel Foster',[1,3,6,2,3,4]]];
+function renderSB(byOwner){$('#sbars').innerHTML=(byOwner?SB:SEG.map((s,i)=>[s[0],SEG.map((_,j)=>j===i?[3,26,14,4,11,18][i]:0)])).map(([n,v],k)=>{const t=v.reduce((a,b)=>a+b,0);return `<button class="sbar" id="sb${k}" aria-label="${n}">${v.map((x,j)=>x?`<span style="height:${x*5.2}px;background:${SEG[j][1]}"></span>`:'').reverse().join('')}<em>${n}</em></button>`}).join('');
+  $('#sLgd').innerHTML=SEG.map(s=>`<span><i style="background:${s[1]}"></i>${s[0]}</span>`).join('')}
+const LEADS=[['Attempt to Contact','Michael Brooks','Abigail Morris','5/1/2022',1513],['Attempt to Contact','Michael Brooks','Ethan Coleman','5/12/2022',1498],['Qualifying','Michael Brooks','Madison Perry','4/4/2022',1485],['Attempt to Contact','Michael Brooks','Brandon Cooper','8/10/2022',1484],['Attempt to Contact','Michael Brooks','Logan Simmons','10/26/2022',1471],['Qualifying','Michael Brooks','Victoria Hayes','7/5/2022',1449],['Attempt to Contact','Michael Brooks','Claire Foster','10/24/2022',1385],['New Lead','Michael Brooks','Emma Richardson','1/24/2023',1246],['Attempt to Contact','Michael Brooks','Chloe Anderson','6/25/2025',791],['New Lead','Michael Brooks','Dylan Foster','11/6/2025',229],['Attempt to Contact','Michael Brooks','Jacob Turner','3/16/2026',99]];
+const FUNLEADS=[['New Lead','Sarah Mitchell','Brandon Hayes','3/7/2026',38],['New Lead','Ethan Walker','Madison Pierce','2/10/2026',41],['New Lead','Daniel Foster','Tyler Griffin','10/20/2025',96],['New Lead','Sarah Mitchell','Natalie Walsh','4/17/2026',12],['New Lead','Ethan Walker','Connor Dixon','4/28/2026',8],['New Lead','Daniel Foster','Brooke Simmons','5/31/2026',5],['New Lead','Michael Brooks','Austin Fletcher','8/16/2025',161],['New Lead','Sarah Mitchell','Paige Holloway','4/1/2026',22]];
+let SD={base:'funnel',cols:new Set(),sort:false};
+function renderSD(){const c=SD.cols;const t=$('#sdT');
+  if(SD.base==='funnel'&&!c.has('name')){$('#sdCount').textContent=`${FUN.length} Rows`;t.innerHTML='<tr><th>Lead Status</th><th>Total Leads</th><th>Lead Percentage</th></tr>'+FUN.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');return}
+  if(SD.base==='owner'&&!c.has('name')){$('#sdCount').textContent='12 Rows';t.innerHTML='<tr><th>Lead Status</th><th>Lead Owner</th><th>Lead Count</th></tr>'+[['Attempt to Contact',22],['Qualifying',4],['New Lead',4],['On Hold',3]].map(r=>`<tr><td>${r[0]}</td><td>Michael Brooks</td><td>${r[1]}</td></tr>`).join('');return}
+  let rows=(SD.base==='funnel'?FUNLEADS:SD.base==='kill'?KILLLEADS:LEADS).slice();if(SD.sort)rows.sort((a,b)=>b[4]-a[4]);
+  $('#sdCount').textContent=`${SD.base==='funnel'?1057:SD.base==='kill'?14:96} Rows`;
+  const hd=['Lead Status'].concat(c.has('owner')||SD.base!=='funnel'?['Lead Owner']:[],['Lead Name'],c.has('last')?['Last Update']:[],c.has('days')?[`<button class="lnk" id="sdSort" style="font-weight:600;color:#021A38">${SD.sort?'▾ ':''}Days in Current Status</button>`]:[]);
+  t.innerHTML='<tr>'+hd.map((h,i)=>`<th id="sdh${i}">${h}</th>`).join('')+'</tr>'+rows.map((r,i)=>`<tr><td>${r[0]}</td>${c.has('owner')||SD.base!=='funnel'?`<td>${r[1]}</td>`:''}<td><button class="cnt" id="sdl${i}">${r[2]}</button></td>${c.has('last')?`<td>${r[3]}</td>`:''}${c.has('days')?`<td>${r[4]}</td>`:''}</tr>`).join('')}
+function openShow(base){SD={base,cols:new Set(),sort:false};['aName','aOwner','aLast','aDays'].forEach(x=>$('#'+x).checked=false);$('#sdAttr').hidden=true;renderSD();modal('mShow')}
+function openLead(n,o,s){$('#lrName').textContent=n;$('#lrOwner').textContent=o;$('#lrStatus').textContent=s;modal('mLead')}
+const REASONS=[['Not Interested',28],['No Response',22],['Financing Not Available',17],['Bought A Different Franchise',9],['Territory Unavailable',8],['Other',16]];
+$('#kReasons').innerHTML=REASONS.map(r=>`<div class="hb2"><span>${r[0]}</span><i style="width:${r[1]*3.3}%"></i><b>${r[1]}%</b></div>`).join('')+'<p style="font-size:11.5px;color:#717171;margin:10px 0 0">Any reason with a 15%+ share needs individual diagnosis.</p>';
+const KST=['New Lead','Initial Call','Application Received','Discovery Day'];const KG=[[42,30,18,6],[12,9,4,1],[6,3,5,2],[2,1,3,0]];
+$('#kGrid').innerHTML='<tr><th>Stage</th>'+REASONS.slice(0,4).map(r=>`<th>${r[0]}</th>`).join('')+'</tr>'+KST.map((s,i)=>`<tr><td>${s}</td>${KG[i].map((v,j)=>`<td><button class="cnt" id="kc${i}${j}">${v}</button></td>`).join('')}</tr>`).join('');
+const KILLLEADS=[['Dead Lead','Sarah Mitchell','Owen Price','2/2/2026',0],['Dead Lead','Michael Brooks','Ella Park','1/28/2026',0],['Dead Lead','Ethan Walker','Caleb Murphy','1/19/2026',0],['Dead Lead','Daniel Foster','Zoe Phillips','1/11/2026',0],['Dead Lead','Sarah Mitchell','Grace Bennett','12/30/2025',0]];
+const OWN=[['Emily Carter',6,0,[2,2,0,0,0,1,0]],['Ethan Walker',11,0,[0,0,0,0,0,11,0]],['Michael Brooks',378,0,[282,13,0,5,0,78,0]],['Sarah Mitchell',90,1.11,[59,20,1,2,1,5,1]],['Daniel Foster',3350,1.16,[0,3,0,6,1,3272,39]],['Jessica Reynolds',100,0,[38,19,1,6,2,8,0]],['Olivia Bennett',138,4.35,[16,0,0,0,0,116,6]]];
+const OCOL=['New Lead','Attempt to Contact','Discovery Call set','Qualifying','FDD Sent','Dead Lead','Closed Lead'];
+const sq=v=>Math.max(4,Math.sqrt(v)/Math.sqrt(3350)*112);
+function renderOwn(f){$('#ownChart').innerHTML=OWN.map((o,i)=>`<button class="vb" id="ob${i}" aria-label="${o[0]}"><b class="r">${o[2].toFixed(2)}%</b><small class="n">${o[1].toLocaleString()}</small><span style="height:${sq(o[1])}px;${f!=null&&f!==i?'opacity:.3':''}"></span><em>${o[0]}</em></button>`).join('');
+  const rows=f==null?OWN:[OWN[f]];
+  $('#ownT').innerHTML='<tr><th>Lead Owner</th><th>Total Leads</th>'+OCOL.map(c=>`<th>${c}</th>`).join('')+'<th>Close Rate</th></tr>'+rows.map((o,i)=>`<tr id="or${i}"><td>${o[0]}</td><td>${o[1].toLocaleString()}</td>${o[3].map((v,j)=>`<td>${v?`<button class="cnt" id="oc${i}_${j}">${v.toLocaleString()}</button>`:''}</td>`).join('')}<td id="ocr${i}"><b>${o[2].toFixed(2)}%</b></td></tr>`).join('')+(f==null?'<tr><td><b>Total</b></td><td><b>4,073</b></td><td><b>397</b></td><td><b>57</b></td><td><b>2</b></td><td><b>19</b></td><td><b>4</b></td><td><b>3,491</b></td><td><b>46</b></td><td><b>1.13%</b></td></tr>':'');
+  $('#laFlt').textContent=f==null?'FILTERS (0) | No filter selections':`FILTERS (1) | Lead Owner: ${OWN[f][0]}`}
+const TL=[['Ryan Collins','Ethan Walker','Approved - Pending FA',1,0],['Brandon Hayes','Ethan Walker','Approved - Pending FA',1,0],['Madison Pierce','Ethan Walker','Approved - Pending FA',5,7],['Tyler Griffin','Ethan Walker','Approved - Pending FA',1,7],['Natalie Walsh','Sarah Mitchell','Approved - Pending FA',1,0],['Connor Dixon','Sarah Mitchell','Asset Verification in Process',2,0],['Brooke Simmons','Sarah Mitchell','Asset Verification in Process',1,0],['Paige Holloway','Sarah Mitchell','Asset Verification- Due Diligence',2,0],['Jordan Whitaker','Sarah Mitchell','Asset Verification- Due Diligence',1,4]];
+function renderTl(withLead,only){const extra=only?'':'<th>Qualifying</th><th>Application Received</th><th>FDD Sent</th>';
+  $('#tlT').innerHTML=`<tr>${withLead?'<th>Lead</th>':''}<th>Lead Owner</th><th>Current Status</th><th>Days to Close</th><th>New Lead</th><th>Attempt to Contact</th>${extra}</tr>`+TL.map((r,i)=>`<tr>${withLead?`<td><button class="cnt" id="tll${i}">${r[0]}</button></td>`:''}<td>${r[1]}</td><td>${r[2]}</td><td></td><td>${r[3]||''}</td><td>${r[4]||''}</td>${only?'':`<td>${i%3?'':5}</td><td>${i%4?'':2}</td><td>${i%3?'':3}</td>`}</tr>`).join('')}
+const SRC=[['Internet',2899,0.45],['Social Media',480,0],['Website',170,0],['Referrals',116,0.86],['Search Engine',102,0.98],['Franchise Location',91,0],['Current Franchisee',53,47.17],['Tradeshow',45,0],['Marketing/Ad',32,0]];
+const SDET={all:[['Company Website',2404,0.54],['Facebook Ad',294,0],['Website',125,0],['Google',91,0],['None',53,47.17],['Existing Franchisee',29,10.34]],Internet:[['Company Website',2404,0.54],['PRO Website',125,0],['AB Website',19,0],['Others',8,0],['Franchiseopportunities.com',1,0]]};
+const sq2=(v,m)=>Math.max(4,Math.sqrt(v)/Math.sqrt(m)*112);
+function vbars(el,rows,pre,sel){el.innerHTML=rows.map((o,i)=>`<button class="vb" id="${pre}${i}" aria-label="${o[0]}" title="${o[0]}: ${o[1]} leads, ${o[2]}% close rate"><b class="r">${o[2]?o[2].toFixed(2)+'%':''}</b><small class="n">${o[1].toLocaleString()}</small><span style="height:${sq2(o[1],rows[0][1])}px;${sel!=null&&sel!==i?'opacity:.35':''}"></span><em>${o[0]}</em></button>`).join('')}
+function renderSrc(sel){vbars($('#srcChart'),SRC,'sc',sel);vbars($('#srcDet'),sel==null?SDET.all:SDET.Internet,'sd');$('#srcDetLbl').textContent=sel==null?'all sources':'Internet';
+  const R=[['Internet','',342,107,10,1,1,223,0,'0.00%'],['','Franchiseopportunities.com',1,'','','','','','','0.00%'],['','Others',8,'','','','',7,'','0.00%'],['','Company Website',2404,58,16,'',7,2304,13,'0.54%'],['','PRO Website',125,72,13,'',3,34,'','0.00%'],['','AB Website',19,4,1,'','',14,'','0.00%']];
+  $('#srcT').innerHTML='<tr><th>Lead Source</th><th>Lead Source Detail</th><th>Total Leads</th><th>New Lead</th><th>Attempt to Contact</th><th>Discovery Call set</th><th>Qualifying</th><th>Dead Lead</th><th>Closed Lead</th><th id="srcCR">Close Rate</th></tr>'+R.map((r,i)=>`<tr id="srr${i}">${r.map((v,j)=>`<td${j===9?` id="src${i}"`:''}>${j===9?`<b>${v}</b>`:v}</td>`).join('')}</tr>`).join('')}
+function la(m){view('vLa');['ov','own','tl','src'].forEach(x=>$('#la'+x[0].toUpperCase()+x.slice(1)).hidden=x!==m);[...$('#vm').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('#laPage').textContent={ov:'Overview',own:'Owner Performance',tl:'Activity Timeline | Status Duration',src:'Lead Sources | Source Performance'}[m]}
+function fso(p){view('vFso');$('#fsoMain').hidden=p!=='main';$('#fsoKill').hidden=p!=='kill';$('#fsoPage').textContent=p==='main'?'Performance By Status':'Killed Leads by Reason'}
+function anReset(){renderSB(false);$('#fsoView').value='Lead Status';renderOwn(null);renderTl(false,false);$('#tlCols').value='Lead Owner';$('#tlSt').textContent='(All) ▾';['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=true);document.querySelectorAll('.tlo').forEach(x=>x.checked=true);renderSrc(null);la('ov');fso('main');['fnMenu','fnExp','tocMenu','tlStDd','sdAttr'].forEach(x=>$('#'+x).hidden=true)}
+const toAn=[['Open <b>Analytics</b> from the Control Panel',async id=>{await click('#rlAn','Analytics',id);view('vAn');await wait(300,id)}]];
+const toFso=[...toAn,['Open the <b>Franchise Sales Optimization</b> dashboard',async id=>{await click('#dFso','Franchise Sales Optimization',id);fso('main');await wait(300,id)}]];
+const toLa=[...toAn,['Open the <b>Lead Activity</b> dashboard',async id=>{await click('#dLa','Lead Activity',id);la('ov');await wait(300,id)}]];
+const addAttr=async(id,list)=>{await click('#sdAdd','Add Data',id);$('#sdAttr').hidden=false;for(const [k,l] of list){await click('#'+k+'L',l,id);$('#'+k).checked=true}await click('#sdOk','OK',id);$('#sdAttr').hidden=true;list.forEach(([k])=>SD.cols.add({aName:'name',aOwner:'owner',aLast:'last',aDays:'days'}[k]));renderSD();await wait(300,id)};
+Object.assign(G,{
+ drill:{intro:'Every Analytics widget can show the individual leads behind its numbers. This is the <b>drill-down</b> mechanic:',steps:[...toFso,
+  ['Open the widget menu <b>⋮</b> on the Sales Funnel',async id=>{await click('#fnBtn','Widget menu',id);show('#fnMenu')}],
+  ['Choose <b>Show Data</b>',async id=>{await click('#fnShow','Show Data',id);show('#fnMenu',false);openShow('funnel');await wait(300,id)}],
+  ['Click <b>Add Data</b> and add <b>Lead Name</b>',id=>addAttr(id,[['aName','Lead Name']])],
+  ['Now you see the individual leads behind the number',id=>point('#sdT','Each row is a lead',id)],
+  ['Click a lead name to open its record',async id=>{await click('#sdl0','Open the lead',id);openLead('Brandon Hayes','Sarah Mitchell','New Lead');await wait(500,id)}],
+  ['Back on the widget, use <b>⋮ › Export</b> to download Excel or CSV',async id=>{modal(null);await click('#fnBtn','Widget menu',id);show('#fnMenu');await click('#fnExport','Export',id);show('#fnExp');await point('#fnExcel','Excel, PDF or Data',id);show('#fnExp',false);show('#fnMenu',false)}]]},
+ followup:{intro:'To spot stalled deals, find the leads that haven’t been updated in a long time and who owns them:',steps:[...toFso,
+  ['Set <b>View by</b> to <b>Lead Owner</b>',async id=>{await pick('#fsoView','Lead Owner','View by',id);renderSB(true);await wait(300,id)}],
+  ['Click an owner’s bar in <b>Leads By Status</b>',async id=>{await click('#sb2','Michael Brooks',id);openShow('owner');await wait(300,id)}],
+  ['<b>Add Data</b>: Lead Name, Last Update and Days in Current Status',id=>addAttr(id,[['aName','Lead Name'],['aLast','Last Update'],['aDays','Days in Current Status']])],
+  ['Sort by <b>Days in Current Status</b> to put the most stalled leads first',async id=>{await click('#sdSort','Sort descending',id);SD.sort=true;renderSD();await wait(300,id)}],
+  ['Check <b>Last Update</b>: these leads need follow-up now',id=>point('#sdh3','Oldest updates first',id)],
+  ['Confirm the <b>Lead Owner</b> to know who should act',id=>point('#sdh1','Who owns each stalled lead',id)]]},
+ owner:{intro:'The <b>Owner Performance</b> tab is each rep’s report card. Use it for team reviews and one-on-one coaching:',steps:[...toLa,
+  ['Choose the <b>Owner Performance</b> view',async id=>{await click('#vmOwn','Owner Performance',id);la('own');await wait(300,id)}],
+  ['Compare <b>total leads and close rate</b> by owner',id=>point('#ownChart','Volume vs. close rate',id)],
+  ['Read <b>Current Status Distribution</b>: where each rep’s leads are now',id=>point('#ownT','Status counts per owner',id)],
+  ['Select a rep’s bar to filter the whole view to that owner',async id=>{await click('#ob2','Michael Brooks',id);renderOwn(2);await wait(300,id)}],
+  ['Click any count to see the specific leads',async id=>{await click('#oc0_0','282 leads in New Lead',id);openShow('owner');SD.cols.add('name');SD.cols.add('last');renderSD();await wait(400,id)}],
+  ['Check the rep’s <b>Close Rate</b> at the end of the row',async id=>{modal(null);await point('#ocr0','Close rate',id)}]]},
+ timeline:{intro:'<b>Activity Timeline</b> shows how long each lead has been in every status:',steps:[...toLa,
+  ['Choose the <b>Activity Timeline</b> view',async id=>{await click('#vmTl','Activity Timeline',id);la('tl');await wait(300,id)}],
+  ['Open <b>Status Duration</b>',id=>click('#tlDur','Status Duration',id)],
+  ['Add <b>Lead</b> to the columns',async id=>{await pick('#tlCols','Lead, Lead Owner','Select Columns To Display',id);renderTl(true,false);await wait(300,id)}],
+  ['Filter the statuses you want to review',async id=>{await click('#tlSt','Select Lead Status',id);show('#tlStDd');await click('#tlAllL','Clear (All)',id);['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=false);document.querySelectorAll('.tlo').forEach(x=>x.checked=false);await click('#tlNL','New Lead',id);$('#tlNew').checked=true;await click('#tlAC','Attempt to Contact',id);$('#tlAtt').checked=true}],
+  ['Click <b>OK</b>',async id=>{await click('#tlOk','OK',id);show('#tlStDd',false);$('#tlSt').textContent='New Lead, Attempt to Co… ▾';renderTl(true,true);await wait(300,id)}],
+  ['Read the <b>days in each status</b> per lead',id=>point('#tlT','Days spent in each status',id)],
+  ['Click a lead to open its record and activity history',async id=>{await click('#tll2','Open the lead',id);openLead('Madison Pierce','Ethan Walker','Approved - Pending FA');await point('#lrAct','Activity History',id)}]]},
+ source:{intro:'<b>Source Performance</b> compares every lead source by volume and close rate, so you invest in what converts:',steps:[...toLa,
+  ['Choose the <b>Source Performance</b> view',async id=>{await click('#vmSrc','Source Performance',id);la('src');await wait(300,id)}],
+  ['Compare <b>lead volume</b> (bars) with <b>close rate</b> (orange)',id=>point('#srcChart','Volume is not conversion',id)],
+  ['A small source can convert best',id=>point('#sc6','Current Franchisee: 53 leads, 47.17%',id)],
+  ['Click a high-volume source to drill into it',async id=>{await click('#sc0','Internet',id);renderSrc(0);await wait(300,id)}],
+  ['See which <b>source details</b> drive that channel',id=>point('#srcDet','Company Website, PRO Website…',id)],
+  ['Check <b>where those leads are now</b> by status',id=>point('#srcT','Current Status Distribution',id)],
+  ['Compare the <b>Close Rate</b> of each source detail',id=>point('#src3','Company Website: 0.54%',id)]]},
+ kill:{intro:'Killed leads tell you why deals die. Use the FSO <b>Killed Leads</b> pages:',steps:[...toFso,
+  ['Open the <b>Table of Contents</b>',async id=>{await click('#fsoToc','Table of Contents',id);show('#tocMenu')}],
+  ['Choose <b>Killed Leads by Reason</b>',async id=>{await click('#tocReason','Killed Leads by Reason',id);show('#tocMenu',false);fso('kill');await wait(300,id)}],
+  ['Review the top reasons: any reason at <b>15%+</b> needs a closer look',id=>point('#kReasons','Top kill reasons',id)],
+  ['Cross-check <b>stage and reason</b> in the grid',id=>point('#kGrid','Where in the funnel they die',id)],
+  ['Click a count to see the specific leads',async id=>{await click('#kc00','42 leads',id);openShow('kill');SD.cols.add('name');renderSD();await point('#sdT','Exportable to Excel or CSV',id)}]]}
+});
+
 const RULES=[
+ ['drill',/drill|show data|behind (a|the|this|that|any) ?(number|metric|chart|widget|total)|underlying|individual leads|export|exportar|\bcsv\b|excel|desglos|detalle de/],
+ ['kill',/kill|dead lead|lost leads|why .*(die|dying|lost)|kill reason|perdid|pierde|muert|descartad/],
+ ['followup',/stall|stuck|follow.?up|not (been )?(contacted|worked|updated)|last update|no activity|estancad|seguimiento|sin contactar/],
+ ['timeline',/timeline|how long|days in (each |a |every )?status|status (duration|history)|time in (the )?pipeline|cu[aá]nto tiempo/],
+ ['source',/\bsources?\b|channel|ad spend|\broi\b|marketing (performance|channel)|fuente|canal/],
+ ['owner',/owner performance|\breps?\b|sales rep|coach|report card|by owner|per owner|team performance|vendedor|desempe/],
+ ['drill',/analytic|dashboard|\bfso\b|report|metric|funnel|an[aá]litica|tablero/],
  ['sig',/signature|firma/],['notif',/notif|email alert|reminder emails?|stop (getting|receiving)|alertas|correos|emails? (i|we) (get|receive)/],['startup',/startup|start-?up|landing|start page|home ?page|default (page|module)|opens? first|when i (log|sign) in|p[aá]gina (de )?inicio|al (iniciar|entrar)/],
  ['createTask',/((create|add|assign|new|log|make|give|send|crear|asign|nueva|agregar|dar).*(task|tarea))|((task|tarea|to-?do).*(create|assign|crear|asign))|((give|send|assign|asign).*to-?do)/],
  ['viewTasks',/task|tarea|to-?do/],['cal',/calendar|meeting|appointment|\bevent|schedule|calendario|reuni[oó]n|cita|evento/],
@@ -630,7 +888,7 @@ function intent(q){q=q.toLowerCase();for(const [k,r] of RULES)if(r.test(q))retur
 /* ---------- flow ---------- */
 const log=$('#log');
 function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
-function notFound(q){$('#nfQ').textContent=q;$('#nfSup').hidden=true;$('#nfw').hidden=false;$('#nfRetry').focus()}
+function notFound(q){$('#nfQ').textContent=q;$('#nfSupport').href='mailto:helpdesk@franconnect.com?subject='+encodeURIComponent('Help request: '+q)+'&body='+encodeURIComponent('Hi Support team,\n\nI could not find a guide for this question:\n\n"'+q+'"\n\nCould you help me?\n\nThanks!');$('#nfw').hidden=false;$('#nfRetry').focus()}
 function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').hidden=false;cur.hidden=false}
 function goHome(){run++;paused=false;instant=false;G0=null;updPlayer();hide();reset();$('#app').hidden=true;$('#dock').hidden=true;cur.hidden=true;$('#landing').hidden=false;log.innerHTML='';$('#landQ').value='';$('#landQ').focus()}
 let G0=null;
@@ -672,15 +930,17 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.t
 $('#spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;speed=+b.dataset.s;$('#spd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
 $('#hHome').addEventListener('click',goHome);$('#hLogo').addEventListener('click',goHome);
 $('#nfRetry').addEventListener('click',()=>{$('#nfw').hidden=true;(!$('#landing').hidden?$('#landQ'):$('#q')).focus()});
-$('#nfSupport').addEventListener('click',()=>{$('#nfSup').hidden=false});
+$('#kws').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.q)});
+$('#nfKw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#nfw').hidden=true;ask(b.dataset.q)}});
 $('#nfw').addEventListener('click',e=>{if(e.target.id==='nfw')$('#nfw').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#nfw').hidden=true});
 addEventListener('resize',()=>{if(!target)hide()});
+$('#rlAn').addEventListener('click',()=>{if(!target)view('vAn')});
 $('#pPlay').addEventListener('click',()=>{if(!G0)return;if(G0.done){playFrom(0);return}paused=!paused;updPlayer()});
 $('#pRestart').addEventListener('click',()=>{if(G0)playFrom(0)});
 const barStep=e=>{const r=$('#pBar').getBoundingClientRect();const n=G[G0.k].steps.length;const f=Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width));return {j:Math.floor(f*n),x:e.clientX-r.left,w:r.width}};
 $('#pBar').addEventListener('click',e=>{if(G0)playFrom(barStep(e).j)});
-$('#pBar').addEventListener('mousemove',e=>{if(!G0)return;const {j,x,w}=barStep(e);const t=$('#pHover');t.textContent=`Step ${j+1}: `+strip(G[G0.k].steps[j][0]);t.style.left=Math.max(70,Math.min(w-70,x))+'px'});
+$('#pBar').addEventListener('mousemove',e=>{if(!G0)return;const {j,x,w}=barStep(e);const t=$('#pHover');t.textContent=`Step ${j+1}: `+strip(G[G0.k].steps[j][0]);t.style.left=Math.max(110,Math.min(w-110,x))+'px'});
 $('#pBar').addEventListener('keydown',e=>{if(!G0)return;const n=G[G0.k].steps.length;if(e.key==='ArrowRight'){e.preventDefault();playFrom(Math.min(n-1,G0.i+1))}if(e.key==='ArrowLeft'){e.preventDefault();playFrom(Math.max(0,G0.i-1))}});
 $('#pPrev').addEventListener('click',()=>{if(!G0)return;const n=G[G0.k].steps.length;playFrom(G0.done?n-1:Math.max(0,G0.i-1))});
 $('#pNext').addEventListener('click',()=>{if(!G0||G0.done)return;playFrom(Math.min(G[G0.k].steps.length-1,G0.i+1))});
