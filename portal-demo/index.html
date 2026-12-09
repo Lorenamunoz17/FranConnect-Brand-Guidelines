@@ -322,6 +322,8 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 
 <style>
 .anh{background:#fff;margin:-18px -18px 18px;padding:16px 24px 12px;border-bottom:1px solid #E7E6E4}
+.anh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.stores{display:flex;gap:12px}.store{display:flex;align-items:center;gap:7px;background:#000;color:#fff;border:1px solid #A6A6A6;border-radius:7px;padding:5px 12px 5px 9px;font-size:16px;font-weight:600;line-height:1.05;letter-spacing:-.2px;cursor:pointer;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}.store small{display:block;font-size:9px;font-weight:500;letter-spacing:.2px}
+@media(max-width:700px){.stores{display:none}}
 .anh h1{margin:0;font-size:24px;letter-spacing:2px;font-weight:700;color:#021A38}
 .ang{display:grid;grid-template-columns:240px minmax(0,1fr);gap:26px;align-items:start}
 .anside{padding:18px 0 14px}.anside h3{margin:0 18px 10px;font-size:15px;color:#021A38}
@@ -402,7 +404,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 @media(max-width:900px){.w3,.kgrid,.ang{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="vAn" hidden>
-  <div class="anh"><div><h1>ANALYTICS</h1><div class="crumb">⌂ / Analytics</div></div></div>
+  <div class="anh"><div><h1>ANALYTICS</h1><div class="crumb">⌂ / Analytics</div></div><div class="stores"><a class="store" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#fff" d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="store" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#00D7FE" d="M3.6 2.3 13.5 12l-9.9 9.7c-.4-.2-.6-.7-.6-1.2V3.5c0-.5.2-.9.6-1.2z"/><path fill="#FFCE00" d="m17 8.6 3.4 1.9c1 .6 1 2.4 0 3L17 15.4 13.5 12z"/><path fill="#FF3A44" d="M17 15.4 5.1 22.2c-.6.3-1.1.2-1.5-.5L13.5 12z"/><path fill="#00F076" d="M3.6 2.3c.4-.6 1-.8 1.5-.5L17 8.6 13.5 12z"/></svg><span><small>GET IT ON</small>Google Play</span></a></div></div>
   <div class="ang"><aside class="box anside"><h3>Search</h3><label class="ansr"><input id="anSearch" placeholder="Search by dashboard name" aria-label="Search by dashboard name"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#021A38" stroke-width="2.4"/><path d="M15 15l6 6" stroke="#021A38" stroke-width="2.6"/></svg></label><hr><h3>Dashboard Categories</h3><div id="anCats"></div></aside>
     <div><div class="anbar"><div class="antabs" id="anTabs"><button class="on" data-t="all">All</button><button data-t="fav">Favorites</button><button data-t="new">New</button><button data-t="sub">My Subscriptions</button></div><button class="anseq" id="anSeq">Change Sequence</button></div>
     <div class="dgrid" id="dgrid"></div><p class="anempty" id="anEmpty" hidden>No dashboards match your search.</p></div></div>
@@ -589,6 +591,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
   <div class="pv" id="pv" hidden><header><span>New Owner Checklist</span><span>1 / 5</span><span style="display:flex;gap:16px"><b id="pvDl">⤓</b><b id="pvClose">✕</b></span></header>
     <div class="pg"><div><h2 style="color:#021A38;margin-top:0">New Owner Checklist</h2><p>Opening a new business is a large task. When the process is divided into small steps it becomes very manageable. This checklist outlines the steps for starting your new franchise.</p><h3>Immediately after initial owner training</h3><p>☐ Apply for a preparer identification number.<br>☐ Complete the application requirements for your state.<br>☐ Apply for any required state, city or local business licenses at least 30 days before opening.</p><h3>Complete in October</h3><p>☐ Participate in scheduled new owner calls.<br>☐ Complete lease negotiations and submit leases to your operations team.</p></div></div></div>
   <div class="toast" id="toast" hidden>Saved successfully</div>
+  <div class="cap" id="cap" hidden aria-live="polite"></div>
   <div class="pzone" id="player" hidden>
     <div class="pmini">
       <div class="pctl">
@@ -606,6 +609,13 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 </div>
 
 <style>
+.dock{position:relative;transition:height .3s}
+.dock.min{height:0}.dock.min>*:not(.dtog){visibility:hidden}
+.dtog{position:absolute;right:18px;top:-29px;width:38px;height:26px;border:1px solid #CFCDC9;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;color:#021A38;display:grid;place-items:center;cursor:pointer;z-index:25;box-shadow:0 -3px 8px #0000000f}
+.dtog:hover{color:#E07300}.dtog svg{transition:transform .3s}.dock.min .dtog svg{transform:rotate(180deg)}
+.cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(760px,calc(100% - 40px));background:#021A38e6;color:#fff;font-size:15px;line-height:1.4;padding:9px 18px;border-radius:8px;text-align:center;z-index:18;pointer-events:none;transition:bottom .25s;box-shadow:0 4px 14px #0003}
+.cap b{color:#FFB066}.cap small{display:block;font-size:11px;opacity:.75;margin-bottom:2px;letter-spacing:.5px}
+.wrap:hover .cap{bottom:96px}
 .dock{flex:none;height:min(250px,36vh);background:#fff;border-top:3px solid var(--orange);display:flex;flex-direction:column;box-shadow:0 -4px 14px #0000000f}
 .dh{display:flex;align-items:center;gap:10px;padding:6px 16px 0;font-size:12px;color:var(--mute)}
 .dh button{border:1px solid var(--line);background:#fff;border-radius:6px;height:30px;padding:0 10px;font-size:12px;color:var(--navy)}
@@ -625,6 +635,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 @media(max-width:700px){.spd{display:none}}
 </style>
 <section class="dock" id="dock" hidden>
+  <button type="button" class="dtog" id="dTog" aria-label="Hide chat" title="Hide chat" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="dh"><span>Guided demo · sample data</span></div>
   <div class="log" id="log"></div>
   <form class="dform" id="f"><input id="q" placeholder="Ask another question…" autocomplete="off" aria-label="Your question"><button>Show me</button>
@@ -1039,6 +1050,7 @@ const GT={nav:'Move between the main areas',startup:'Change your startup page',s
 
 /* ---------- flow ---------- */
 const log=$('#log');
+$('#dTog').addEventListener('click',()=>{const d=$('#dock');const m=d.classList.toggle('min');$('#dTog').setAttribute('aria-expanded',String(!m));$('#dTog').title=$('#dTog').ariaLabel=m?'Show chat':'Hide chat';updCap();setTimeout(()=>dispatchEvent(new Event('resize')),320)});
 function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
 function notFound(q){$('#nfQ').textContent=q;const sg=suggest(q);$('#nfDym').hidden=!sg.length;$('#nfDymL').innerHTML=sg.map(k=>`<button type="button" data-k="${k}">${GT[k]} →</button>`).join('');$('#nfT').textContent=sg.length?'Did you mean one of these?':'We don’t have a guide for this yet';$('#nfKwT').hidden=$('#nfKw').hidden=!!sg.length;$('#nfThx').hidden=!!sg.length;$('#nfSupport').href='mailto:helpdesk@franconnect.com?subject='+encodeURIComponent('Help request: '+q)+'&body='+encodeURIComponent('Hi Support team,\n\nI could not find a guide for this question:\n\n"'+q+'"\n\nCould you help me?\n\nThanks!');$('#nfw').hidden=false;$('#nfRetry').focus()}
 function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').hidden=false;cur.hidden=false}
@@ -1046,7 +1058,8 @@ function goHome(){run++;paused=false;instant=false;G0=null;updPlayer();hide();re
 let G0=null;
 const strip=h=>h.replace(/<[^>]+>/g,'');
 const IC={pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-function updPlayer(){const p=$('#player');if(!G0){p.hidden=true;return}p.hidden=false;const n=G[G0.k].steps.length;
+function updCap(){const c=$('#cap');const on=$('#dock').classList.contains('min')&&G0&&!G0.done&&G[G0.k]&&G0.i<G[G0.k].steps.length;c.hidden=!on;if(on){const n=G[G0.k].steps.length;c.innerHTML=`<small>STEP ${G0.i+1} OF ${n}</small>${G[G0.k].steps[G0.i][0]}`}}
+function updPlayer(){setTimeout(updCap,0);const p=$('#player');if(!G0){p.hidden=true;return}p.hidden=false;const n=G[G0.k].steps.length;
   const st=G0.done?'again':paused?'play':'pause';$('#pPlay').innerHTML=IC[st];
   $('#pPlay').setAttribute('aria-label',{again:'Play again',play:'Play',pause:'Pause'}[st]);$('#pPlay').title={again:'Play again',play:'Play',pause:'Pause'}[st];
   $('#pInfo').textContent=G0.done?`Finished · ${n} steps`:`Step ${G0.i+1} of ${n}${paused?' · paused':''}`;
