@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guided Lead Demo</title>
+<meta name="claude:search" content="Interactive guided product demo of a franchise sales CRM. The visitor types a question in a chat dock at the bottom and an animated cursor performs the steps on a mock lead record: closing a lead, marking it dead, moving it to an opening project, or checking compliance documents. Similar to an in-app walkthrough or digital adoption tour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: shipped SaaS product, calm and exact; the bot is a patient trainer.
+   IDEA: an in-app guided tour — the CRM itself is the picture, a ghost cursor acts it out.
+   PICTURE: the lead record fills the top; the chat dock sits under it like a console.
+   COLOUR and TYPE: cobalt #1240e0 chrome, white panels, pale #eef2ff zones; status colours from the pipeline. Inter.
+   LAYOUT: app frame (rail + header + record) over a fixed-height chat dock; stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2ff,#0a0d18);--panel:light-dark(#fff,#121829);--ink:light-dark(#141a2e,#e6e9f5);--mute:light-dark(#5d6680,#98a0b8);--line:light-dark(#dfe4f2,#252d45);--blue:#1240e0;--teal:#11a3a8;--orange:#e8820c;--green:#2e9e48;--red:#d0302f;--soft:light-dark(#eef2ff,#182040)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700}
+.logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:block;transform:skewX(-12deg)}
+.search{flex:1;max-width:380px;height:32px;border:1px solid var(--line);border-radius:6px;padding:0 10px;display:flex;align-items:center;color:var(--mute);font-size:13px}
+.who{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.who b{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:12px}
+.shell{flex:1;display:flex;overflow:hidden}
+.rail{width:52px;background:#0f2a5c;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:10px;gap:14px}
+.rail span{width:20px;height:20px;border-radius:5px;background:#ffffff26}
+.rail span.on{background:#fff}
+.stage{flex:1;overflow:auto;position:relative;padding:16px 18px 24px}
+@media(max-width:600px){.rail{display:none}.search{display:none}.stage{padding:12px}}
+</style>
+<header class="top">
+  <div class="logo"><i></i>LeadDesk</div>
+  <div class="search">Search leads, stores…</div>
+  <div class="who">Corporate Admin <b>CA</b></div>
+</header>
+<div class="shell">
+<nav class="rail" aria-hidden="true"><span></span><span class="on"></span><span></span><span></span><span></span><span></span></nav>
+<main class="stage" id="stage">
+
+<style>
+.view[hidden]{display:none}
+.h1{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.h1 h1{font-size:22px;margin:0;letter-spacing:.01em}
+.crumb{font-size:12px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:200px minmax(0,1fr) 220px;gap:14px}
+@media(max-width:1000px){.grid{grid-template-columns:180px minmax(0,1fr)}.side{display:none}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.lbl{font-size:12px;color:var(--mute);margin-bottom:4px}
+.acts{display:flex;gap:8px;margin:6px 0 14px;position:relative}
+.acts button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--soft);display:grid;place-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:5px;padding:5px 10px;color:#fff;font-weight:600;font-size:12px;background:var(--orange)}
+.menu{position:absolute;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px #0003;padding:4px;min-width:190px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:5px;font-size:13px}
+.menu button:hover,.menu button.hot{background:var(--soft)}
+.tabs{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+.tabs button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:5px;color:var(--blue);font-size:13px}
+.tabs button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.pipe{display:flex;overflow-x:auto;gap:2px;padding-bottom:6px;scrollbar-width:thin}
+.pipe div{flex:none;padding:8px 18px 8px 22px;font-size:12px;font-weight:600;background:var(--soft);color:var(--mute);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);white-space:nowrap}
+.pipe div.done{background:light-dark(#d4f1f2,#123a3d);color:var(--teal)}
+.pipe div.cur{background:var(--orange);color:#fff}
+.pipe div.cur.g{background:var(--green)}.pipe div.cur.r{background:var(--red)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-top:6px}
+.fields b{display:block;font-weight:600;font-size:13px}
+.sec{font-size:12px;font-weight:700;color:var(--mute);margin:18px 0 8px;text-transform:none}
+.meter{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.meter i{display:block;height:100%;width:6%;background:var(--teal)}
+.map{height:110px;border-radius:8px;background:repeating-linear-gradient(45deg,var(--soft) 0 10px,transparent 10px 20px),var(--panel);border:1px solid var(--line);display:grid;place-items:center;color:var(--red);font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}th{font-size:12px;color:var(--mute);font-weight:600}
+td a{color:var(--blue)}
+.yes{color:var(--green);font-weight:700}
+</style>
+<section class="view" id="vLead">
+  <div class="h1"><div><h1>Monica Houston</h1><div class="crumb">Sales / Lead Summary</div></div><div class="crumb">Sample data</div></div>
+  <div class="grid">
+    <aside class="card">
+      <div class="lbl">Lead Details</div>
+      <div class="acts">
+        <button aria-label="Call">☏</button><button aria-label="Email">✉</button>
+        <button id="moreBtn" aria-label="More actions">⋯</button>
+        <div class="menu" id="moreMenu" hidden style="top:40px;left:0">
+          <button>Add To Group</button><button>Mail Merge</button><button>Move to Info Mgr (Active Location)</button>
+          <button id="mOpener">Move to Opener (In Development)</button><button>Add Another Lead</button><button>View Detailed History</button>
+        </div>
+      </div>
+      <div class="lbl">Lead Status</div>
+      <div style="position:relative">
+        <button class="badge" id="statusBtn"><span id="statusTxt">FDD Call</span> ▾</button>
+        <div class="menu" id="statusMenu" hidden style="top:32px;left:0"></div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button data-t="primary" class="on">Primary Info</button><button data-t="activity">Activity History</button>
+        <button data-t="compliance" id="tCompliance">Compliance</button><button data-t="documents" id="tDocs">Documents</button>
+        <button data-t="x">Qualification Details</button><button data-t="x">Discovery Day</button>
+      </div>
+    </aside>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="card" id="pipeCard"><div class="lbl">Lead Status</div><div class="pipe" id="pipe"></div></div>
+      <div class="card" id="panel"></div>
+    </div>
+    <aside class="side" style="display:flex;flex-direction:column;gap:14px">
+      <div class="card"><div class="lbl">Address</div><div class="map">●</div><div class="crumb" style="margin-top:6px">Jamaica, New York 11433</div></div>
+      <div class="card"><div class="lbl">Heat Index</div><div style="font-size:26px;font-weight:700">3%</div><div class="meter"><i></i></div><div class="crumb" style="margin-top:6px">Lead score 2 of 55</div></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.steps{display:flex;gap:2px;margin-bottom:14px;overflow-x:auto}
+.steps div{flex:1 0 150px;padding:9px 20px;font-size:13px;font-weight:600;background:var(--soft);color:var(--mute);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%,12px 50%)}
+.steps div.on{background:var(--blue);color:#fff}.steps div.past{background:light-dark(#d6dfff,#1c2a5c);color:var(--blue)}
+.info{background:var(--blue);color:#fff;border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+@media(max-width:640px){.form,.fields{grid-template-columns:minmax(0,1fr)}}
+.f label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.f input,.f select{width:100%;height:38px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:0 10px;font-size:15px}
+.bar{display:flex;justify-content:space-between;margin-top:16px}
+.btn{height:38px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:13px}
+.btn.go{background:var(--green);border-color:var(--green);color:#fff}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.chk input{width:18px;height:18px}
+</style>
+<section class="view" id="vOpener" hidden>
+  <div class="h1"><div><h1>Move Lead to Opener</h1><div class="crumb">Sales / Lead Summary / Move Lead to Opener</div></div></div>
+  <div class="steps" id="oSteps"><div class="on">Add Unit Details</div><div>Add Owner Details</div><div>Add User Account</div></div>
+  <div class="card">
+    <div class="info"><b>Steps to add a Location</b><br>1. Enter the Location information (Mandatory) · 2. Associate Segment (Optional) · 3. Associate User (Optional)</div>
+    <div class="sec">Store Details</div>
+    <div class="form">
+      <div class="f"><label>Type *</label><select><option>Franchise</option></select></div>
+      <div class="f"><label>Lifecycle Stage *</label><select id="oStage"><option>Select</option><option>Agreement Signed</option><option>In Development</option><option>Leasing</option><option>Construction</option></select></div>
+      <div class="f"><label>Store ID *</label><input id="oId"></div>
+      <div class="f"><label>Store Name</label><input id="oName"></div>
+      <div class="f"><label>Region *</label><select id="oRegion"><option>Select</option><option>East Region</option><option>West Region</option></select></div>
+      <div class="f"><label>Expected Opening Date *</label><input id="oDate" placeholder="mm/dd/yyyy"></div>
+    </div>
+    <div class="sec">Opening Templates</div>
+    <label class="chk"><input type="checkbox" id="oTpl"> Task Project Template — list of opening task items</label>
+    <label class="chk"><input type="checkbox"> Equipment Project Template</label>
+    <label class="chk"><input type="checkbox"> Document Project Template</label>
+    <div class="bar"><button class="btn">Cancel</button><button class="btn go" id="oSave">Save &amp; Next</button></div>
+  </div>
+</section>
+
+<style>
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-20px 0 40px #0002;padding:18px;z-index:8;display:flex;flex-direction:column;gap:12px;transform:translateX(105%);transition:transform .35s}
+.drawer.open{transform:none}
+.drawer h2{font-size:15px;margin:0}
+.dim{position:absolute;inset:0;background:#0b123066;z-index:7;opacity:0;pointer-events:none;transition:opacity .3s}.dim.on{opacity:1}
+.ok{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) scale(.9);width:min(360px,90%);background:var(--panel);border-radius:10px;overflow:hidden;z-index:9;box-shadow:0 20px 50px #0004;opacity:0;pointer-events:none;transition:.25s}
+.ok.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+.ok header{background:var(--green);color:#fff;padding:14px;font-weight:700;text-align:center}
+.ok header i{display:block;font-style:normal;font-size:34px;line-height:1.1}
+.ok p{padding:14px;margin:0}.ok .bar{padding:0 14px 14px;justify-content:flex-end}
+</style>
+<div class="dim" id="dim"></div>
+<div class="drawer" id="drawer"></div>
+<div class="ok" id="okBox"><header><i>✓</i>Status change confirmation</header><p>The status of the selected lead has been updated successfully.</p><div class="bar"><button class="btn" id="okBtn">OK</button></div></div>
+</main>
+</div>
+
+<style>
+.dock{flex:none;height:min(260px,38vh);background:var(--panel);border-top:2px solid var(--blue);display:flex;flex-direction:column}
+.log{flex:1;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:min(620px,92%);padding:9px 12px;border-radius:10px;font-size:14px}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff}
+.msg.b{align-self:flex-start;background:var(--soft)}
+.msg ol{margin:6px 0 0;padding-left:20px}.msg li{color:var(--mute)}.msg li.now{color:var(--ink);font-weight:600}.msg li.done{color:var(--green)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
+.chips button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:13px;min-height:34px}
+.chips button:hover{border-color:var(--blue);color:var(--blue)}
+form{display:flex;gap:8px;padding:0 16px 12px;align-items:center}
+form input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:16px;background:var(--bg)}
+form button{height:44px;padding:0 18px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600}
+.spd{font-size:12px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.spd button{height:30px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font-size:12px;font-weight:500}
+.spd button.on{border-color:var(--blue);color:var(--blue)}
+.dots i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mute);margin:0 2px;animation:b 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.2}}
+</style>
+<section class="dock">
+  <div class="log" id="log"></div>
+  <div class="chips" id="chips">
+    <button>How do I close a lead?</button><button>How do I mark a lead as dead?</button>
+    <button>How do I move a lead to Opener?</button><button>Where are the FDD documents?</button>
+  </div>
+  <form id="f"><input id="q" placeholder="Ask how to do something in the CRM…" autocomplete="off"><button>Send</button>
+    <div class="spd" id="spd">Speed <button data-s="0.6">slow</button><button data-s="1" class="on">normal</button><button data-s="1.8">fast</button></div></form>
+</section>
+
+<style>
+#cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;transition:transform .6s cubic-bezier(.4,.1,.2,1);transform:translate(50vw,60vh)}
+#cur svg{width:22px;height:22px;filter:drop-shadow(0 2px 3px #0005)}
+#cur.down svg{transform:scale(.8)}
+#cur::after{content:"";position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:2px solid var(--orange);opacity:0}
+#cur.down::after{animation:pulse .45s}
+@keyframes pulse{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+.ring{position:fixed;z-index:49;border:2px solid var(--orange);border-radius:7px;pointer-events:none;transition:all .4s;opacity:0;box-shadow:0 0 0 4px #e8820c33}
+.tip{position:fixed;z-index:51;background:#141a2e;color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .25s;max-width:260px}
+</style>
+<div id="cur"><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7 2-3 7z" fill="#fff" stroke="#141a2e" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+<div class="ring" id="ring"></div>
+<div class="tip" id="tip"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const STAGES=['New Lead','Initial Call','Applicant Sent','Application Received','FDD Call','FDD Signed','Discovery Day','Hot Lead','Closed Lead','Dead Lead'];
+const COLORS={'Closed Lead':'var(--green)','Dead Lead':'var(--red)'};
+let status='FDD Call',tab='primary',speed=1,run=0;
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderPipe(){
+  const i=STAGES.indexOf(status);
+  $('#pipe').innerHTML=STAGES.map((s,k)=>`<div class="${k<i&&s!=='Dead Lead'&&!(status==='Dead Lead'&&k>3)?'done':''} ${k===i?'cur'+(s==='Closed Lead'?' g':s==='Dead Lead'?' r':''):''}">${s}</div>`).join('');
+  $('#statusTxt').textContent=status;$('#statusBtn').style.background=COLORS[status]||'var(--orange)';
+  const c=$('#pipe .cur');if(c)$('#pipe').scrollLeft=c.offsetLeft-$('#pipe').offsetLeft-120;
+  $('#statusMenu').innerHTML=STAGES.map(s=>`<button data-s="${s}">${s}</button>`).join('');
+}
+const PANELS={
+  primary:()=>`<div class="lbl">Contact Information</div><div class="fields">
+   <div><span class="crumb">First Name</span><b>Monica</b></div><div><span class="crumb">Last Name</span><b>Houston</b></div>
+   <div><span class="crumb">Inquiry Date</span><b>Apr 09, 2021</b></div><div><span class="crumb">City</span><b>Jamaica</b></div>
+   <div><span class="crumb">State</span><b>New York</b></div><div><span class="crumb">Zip</span><b>11433</b></div>
+   <div><span class="crumb">Preferred Contact</span><b>Email</b></div><div><span class="crumb">Lead Owner</span><b>Corporate Admin</b></div></div>`,
+  activity:()=>`<div class="lbl">Activity History</div><table><tr><th>Date</th><th>Activity</th></tr><tr><td>Apr 18</td><td>FDD sent</td></tr><tr><td>Apr 12</td><td>Initial call</td></tr></table>`,
+  compliance:()=>`<div class="lbl">Compliance</div><div class="sec">Contract Signing Details</div><div class="fields">
+   <div><span class="crumb">Contract Received Signed</span><b>—</b></div><div id="fddRow"><span class="crumb">FDD Receipt Signed</span><b class="yes">Yes</b></div>
+   <div><span class="crumb">License Agreement Signed</span><b>—</b></div><div><span class="crumb">Promissory Note Signed</span><b>—</b></div>
+   <div><span class="crumb">Guarantee Signed</span><b>—</b></div><div><span class="crumb">Proof of Control over Real Estate</span><b>—</b></div></div>
+   <div class="sec">Initial Franchise Fee</div><div class="fields"><div><span class="crumb">Amount ($)</span><b>—</b></div><div><span class="crumb">Date</span><b>—</b></div></div>`,
+  documents:()=>`<div class="lbl">Documents</div><table id="docTable"><tr><th>Title</th><th>File</th><th>Uploaded by</th></tr>
+   <tr id="docRow"><td>FDD Receipt</td><td><a>fddReceipt.pdf</a></td><td>Monica Houston</td></tr>
+   <tr><td>Copy of FDD &amp; Receipt</td><td><a>fddCompleteCopy.pdf</a></td><td>Monica Houston</td></tr>
+   <tr><td>All States FDD 2020</td><td><a>sample_disclosure.pdf</a></td><td>Corporate Admin</td></tr></table>`,
+  x:()=>`<div class="lbl">No data in this demo</div>`
+};
+function setTab(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#panel').innerHTML=PANELS[t]()}
+function view(v){$('#vLead').hidden=v!=='lead';$('#vOpener').hidden=v!=='opener';$('#stage').scrollTop=0}
+function drawer(html){const d=$('#drawer');if(!html){d.classList.remove('open');$('#dim').classList.remove('on');return}d.innerHTML=html;d.classList.add('open');$('#dim').classList.add('on')}
+const CLOSE_FORM=`<h2>Change Lead Status → Closed Lead</h2>
+ <div class="f"><label>Reason</label><select><option>Select</option></select></div>
+ <div class="f"><label>Franchise Awarded</label><b>Yes</b></div>
+ <div class="f"><label>Franchise Awarded Date *</label><input id="dDate"></div>
+ <div class="f"><label># of Locations *</label><input id="dLoc" value=""></div>
+ <div class="f"><label>Date to Open</label><input id="dOpen"></div>
+ <div class="bar" style="margin-top:auto"><button class="btn" data-close>Close</button><button class="btn go" id="dChange">Change</button></div>`;
+const DEAD_FORM=`<h2>Change Lead Status → Dead Lead</h2>
+ <div class="f"><label>Reason *</label><select id="dReason"><option>Select</option><option>Bought A Different Franchise</option><option>Deferred Decision</option><option>Financing Not Available</option><option>No Response</option><option>Not Interested</option></select></div>
+ <div class="f"><label>Remarks</label><input id="dRem"></div>
+ <div class="bar" style="margin-top:auto"><button class="btn" data-close>Close</button><button class="btn go" id="dChange">Change</button></div>`;
+function reset(){status='FDD Call';renderPipe();setTab('primary');view('lead');drawer(null);$('#okBox').classList.remove('on');
+  ['#statusMenu','#moreMenu'].forEach(s=>$(s).hidden=true);['#oId','#oName','#oDate'].forEach(s=>$(s).value='');
+  $('#oStage').selectedIndex=0;$('#oRegion').selectedIndex=0;$('#oTpl').checked=false;
+  [...$('#oSteps').children].forEach((d,i)=>d.className=i?'':'on')}
+
+/* ---------- ghost cursor ---------- */
+const cur=$('#cur'),ring=$('#ring'),tip=$('#tip');
+const wait=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id!==run?rej('stop'):res(),ms/speed));
+async function point(sel,label,id){
+  const el=typeof sel==='string'?$(sel):sel;if(!el)return;
+  el.scrollIntoView({block:'nearest',inline:'nearest'});await wait(120,id);
+  const r=el.getBoundingClientRect();
+  cur.style.transform=`translate(${r.left+r.width/2}px,${r.top+r.height/2}px)`;
+  Object.assign(ring.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px',opacity:1});
+  tip.textContent=label||'';tip.style.opacity=label?1:0;
+  const tx=Math.min(innerWidth-270,Math.max(8,r.left));const ty=r.top>60?r.top-36:r.bottom+10;
+  tip.style.left=tx+'px';tip.style.top=ty+'px';
+  await wait(750,id);
+}
+async function click(sel,label,id){await point(sel,label,id);cur.classList.add('down');await wait(260,id);cur.classList.remove('down')}
+async function type(sel,text,label,id){await click(sel,label,id);const el=$(sel);el.value='';for(const ch of text){el.value+=ch;await wait(45,id)}await wait(200,id)}
+async function pick(sel,val,label,id){await click(sel,label,id);$(sel).value=val;await wait(300,id)}
+function hide(){ring.style.opacity=0;tip.style.opacity=0}
+
+/* ---------- scenarios ---------- */
+const S={
+ close:{intro:'To close a lead (franchise awarded), change its status to <b>Closed Lead</b> and fill in the award details. Let me show you:',steps:[
+  ['Open the <b>Lead Status</b> dropdown',async id=>{await click('#statusBtn','Click the current status',id);$('#statusMenu').hidden=false}],
+  ['Choose <b>Closed Lead</b>',async id=>{await click('#statusMenu [data-s="Closed Lead"]','Select Closed Lead',id);$('#statusMenu').hidden=true;drawer(CLOSE_FORM);await wait(450,id)}],
+  ['Enter the <b>Franchise Awarded Date</b>',async id=>type('#dDate','Apr 20, 2026','Award date (required)',id)],
+  ['Enter the <b># of locations</b>',async id=>type('#dLoc','1','Number of units',id)],
+  ['Click <b>Change</b> and confirm',async id=>{await click('#dChange','Save the change',id);drawer(null);$('#okBox').classList.add('on');await click('#okBtn','Confirmation',id);$('#okBox').classList.remove('on');status='Closed Lead';renderPipe()}],
+  ['Check the pipeline: the lead is now <b>Closed</b>',async id=>{await point('#pipeCard','Status updated',id)}]]},
+ dead:{intro:'To discard a lead, move it to <b>Dead Lead</b>; the system requires a reason. Like this:',steps:[
+  ['Open the <b>Lead Status</b> dropdown',async id=>{await click('#statusBtn','Click the current status',id);$('#statusMenu').hidden=false}],
+  ['Choose <b>Dead Lead</b>',async id=>{await click('#statusMenu [data-s="Dead Lead"]','Select Dead Lead',id);$('#statusMenu').hidden=true;drawer(DEAD_FORM);await wait(450,id)}],
+  ['Select the <b>reason</b>',async id=>pick('#dReason','No Response','Reason is required',id)],
+  ['Add a remark (optional)',async id=>type('#dRem','No response after 3 attempts','Remarks',id)],
+  ['Click <b>Change</b> and confirm',async id=>{await click('#dChange','Save',id);drawer(null);$('#okBox').classList.add('on');await click('#okBtn','Confirmation',id);$('#okBox').classList.remove('on');status='Dead Lead';renderPipe()}],
+  ['The pipeline shows the lead as <b>Killed</b>',async id=>point('#pipeCard','Status updated',id)]]},
+ opener:{intro:'A closed lead becomes a store in development with <b>Move to Opener</b>. Starting from a lead already in Closed Lead:',pre:()=>{status='Closed Lead';renderPipe()},steps:[
+  ['Open the <b>⋯ More actions</b> menu',async id=>{await click('#moreBtn','More actions',id);$('#moreMenu').hidden=false}],
+  ['Choose <b>Move to Opener</b>',async id=>{await click('#mOpener','Move to Opener (In Development)',id);$('#moreMenu').hidden=true;view('opener');await wait(400,id)}],
+  ['Confirm <b>Lifecycle Stage</b> = In Development',async id=>pick('#oStage','In Development','Lifecycle stage',id)],
+  ['Enter the <b>Store ID</b> and name',async id=>{await type('#oId','108','Store ID (required)',id);await type('#oName','Adwink Mall','Store Name',id)}],
+  ['Set the <b>Region</b> and expected opening date',async id=>{await pick('#oRegion','East Region','Region',id);await type('#oDate','10/14/2026','Expected Opening Date',id)}],
+  ['Include the opening task template',async id=>{await click('#oTpl','Opening Templates',id);$('#oTpl').checked=true}],
+  ['Click <b>Save &amp; Next</b> to continue with owner details',async id=>{await click('#oSave','Save and continue',id);const c=$('#oSteps').children;c[0].className='past';c[1].className='on';await point('#oSteps','Next: Add Owner Details',id)}]]},
+ docs:{intro:'Legal tracking lives in the lead’s <b>Compliance</b> and <b>Documents</b> tabs:',steps:[
+  ['Open the <b>Compliance</b> tab',async id=>{await click('#tCompliance','Compliance',id);setTab('compliance');await wait(300,id)}],
+  ['Check <b>FDD Receipt Signed</b>',async id=>point('#fddRow','FDD receipt signed: Yes',id)],
+  ['Open the <b>Documents</b> tab',async id=>{await click('#tDocs','Documents',id);setTab('documents');await wait(300,id)}],
+  ['Here are the uploaded FDD files',async id=>point('#docRow','fddReceipt.pdf',id)]]}
+};
+function intent(q){q=q.toLowerCase();
+  if(/opener|apertur|abrir|tienda|store|ubicaci|location|unit|develop|desarrollo|new store/.test(q))return'opener';
+  if(/dead|muert|perd|descart|kill|lost|lose|discard|reject|not interest|no interes|rechaz|eliminar/.test(q))return'dead';
+  if(/document|complian|fdd|contrat|archivo|firm|legal|file|sign/.test(q))return'docs';
+  if(/cerr|cierr|clos|gan|win|won|convert|award|otorg|vend/.test(q))return'close';
+  return null}
+
+/* ---------- chat ---------- */
+const log=$('#log');
+function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
+async function ask(text){
+  const id=++run;hide();say(esc(text),'u');
+  const typing=say('<span class="dots"><i></i><i></i><i></i></span>');
+  try{await wait(700,id)}catch{return}
+  typing.remove();
+  const k=intent(text);
+  if(!k){say('I don’t have that guide in this demo yet. I can show you how to: <b>close a lead</b>, <b>mark it as dead</b>, <b>move it to Opener</b> or <b>view documents and compliance</b>.');return}
+  const sc=S[k];reset();sc.pre&&sc.pre();
+  const m=say(sc.intro+'<ol>'+sc.steps.map(s=>`<li>${s[0]}</li>`).join('')+'</ol>');
+  const lis=m.querySelectorAll('li');
+  try{
+    await wait(500,id);
+    for(let i=0;i<sc.steps.length;i++){lis[i].className='now';log.scrollTop=log.scrollHeight;await sc.steps[i][1](id);lis[i].className='done'}
+    await wait(600,id);hide();say('Done ✓ Want me to repeat it or show you something else?');
+  }catch(e){/* replaced by a newer question */}
+}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(!v)return;$('#q').value='';ask(v)});
+$('#chips').addEventListener('click',e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)});
+$('#spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();speed=+b.dataset.s;$('#spd').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!run_active())setTab(b.dataset.t)});
+function run_active(){return ring.style.opacity==='1'}
+addEventListener('resize',hide);
+reset();
+say('Hi 👋 I’m your CRM guide. Ask me how to do something and I’ll do it on screen, step by step.');
+}
+</script>
+</body>
+</html>
