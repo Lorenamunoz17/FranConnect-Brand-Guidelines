@@ -70,7 +70,8 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="dd" id="locMenu" hidden style="top:38px;left:0"><button>All</button><button id="locOne">10482</button><button>Test Location</button></div></div>
   <button class="home" id="hHome"><svg class="i" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></button>
   <button class="hb box" id="hAssist"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>AI Assist</span></button>
-  <button class="hb" id="hBell" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></button>
+  <div style="position:relative"><button class="hb" id="hBell" aria-label="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></button>
+    <div class="dd" id="bellMenu" hidden style="top:40px;right:-60px;min-width:250px;padding:0"><div style="display:flex;justify-content:space-between;padding:10px 14px;font-weight:600;border-bottom:1px solid #E7E6E4">Notifications <span>⚙</span></div><div style="padding:18px;text-align:center;color:#717171;font-size:12.5px">No Recent Notifications.</div><div style="text-align:center;padding:8px;border-top:1px solid #E7E6E4;color:#17669B;font-size:12.5px">View All</div></div></div>
   <div style="position:relative"><button class="me" id="hUser"><b>JM</b><span>Jordan Miles<br><small style="color:var(--mute)">Franchise User ▾</small></span></button>
     <div class="dd" id="userMenu" hidden style="top:44px;right:0"><button>Search</button><button id="umOptions">Options</button><button>Sign Out</button></div></div>
 </header>
@@ -171,30 +172,47 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .st button{height:30px;border:0;border-radius:3px;background:var(--blue);color:#fff;font-weight:600;font-size:11px;padding:0 12px;text-transform:uppercase}
 .docs a{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);color:var(--link);font-size:12px}
 .docs a::before{content:"";width:12px;height:14px;border:2px solid var(--link);border-radius:2px;flex:none}
+.ccw{display:grid;grid-template-columns:230px minmax(0,1fr)}
+.mini2{padding:12px;font-size:11.5px;text-align:center;border-right:1px solid #E7E6E4}.mini2 b{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.mini2 div{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 0}.mini2 .t{font-weight:700}.mini2 .s{color:#17669B;font-weight:700}
+.cct{display:grid;grid-template-columns:1fr 1fr}.cct button{border:0;background:none;padding:10px;font-weight:600;font-size:12px;text-transform:uppercase;color:#717171;border-bottom:2px solid #E7E6E4}.cct button.on{color:#17669B;border-color:#17669B}.cct b{background:#717171;color:#fff;font-size:10px;padding:2px 6px;margin-left:6px;border-radius:2px}
+#ccCal th{background:#F9F9F9;text-transform:uppercase;font-size:11px;color:#717171}
+.nf3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:16px}.nf3>div>b{display:block;font-size:13px}.nf3 a{display:block;color:#17669B;font-size:12px;margin:4px 0}.nf3 p{font-size:12px;color:#717171;margin:6px 0}
+.lk{display:grid;grid-template-columns:repeat(3,1fr)}.lk a{padding:14px 8px;text-align:center;color:#17669B;font-size:12px;border-right:1px solid #E7E6E4}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:11px;color:#717171;border-top:1px solid #E7E6E4;margin-top:28px;padding-top:10px}.foot svg{height:18px;width:auto}
+@media(max-width:700px){.ccw,.nf3{grid-template-columns:minmax(0,1fr)}.mini2{border:0}}
 .mt{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden}
 .mt button{border:0;background:#fff;padding:8px 20px;font-weight:600;color:#717171;font-size:12px}.mt button.on{background:var(--soft);color:var(--blue)}
 .badge{display:inline-block;color:#fff;font-weight:700;font-size:10px;padding:3px 6px;border-radius:2px;text-transform:uppercase}
 @media(max-width:700px){.stories{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="view" id="vCmd">
-  <div class="ph"><div><h1>Welcome!</h1><div class="crumb">⌂ / Command Center</div></div><button class="obtn" style="margin-bottom:8px">Settings</button></div>
+  <div class="ph"><div><h1>Welcome! <span style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#17669B;color:#fff;font-size:11px;vertical-align:middle">✓</span></h1><div class="crumb">⌂ / Command Center</div></div><button class="obtn" style="margin-bottom:8px">Settings</button></div>
   <div class="cc">
     <div>
-      <div class="sh">Top Stories</div>
-      <div class="box stories">
+      <div class="sh"><span>📌 Top Stories</span></div>
+      <div class="box"><div class="stories">
         <div class="st"><i style="background:#AC3446">SEASON<br>KICKOFF</i><div><h4>Season Kickoff Webinar</h4><p>The plan is in place. Join us Friday, December 4 from 1:00–5:00 pm ET.</p><button>Read more</button></div></div>
         <div class="st"><i style="background:#17669B">TUESDAY<br>TIPS</i><div><h4>Tuesday Tips Are Back!</h4><p>Weekly tips return December 1 and run every Tuesday at 3:00 p.m. ET.</p><button>Read more</button></div></div>
         <div class="st"><i style="background:#021A38">REGIONAL<br>MEETINGS</i><div><h4>Regional Meeting Registration Open</h4><p>Your last chance to connect with fellow franchisees before the season begins.</p><button>Read more</button></div></div>
-        <div class="st"><i style="background:#0B8F48">NEW<br>TRAINING</i><div><h4>Holiday Training Now Available</h4><p>Get ready for the November launch with the new training in eLearning.</p><button>Read more</button></div></div>
-      </div>
-      <div class="sh" style="margin-top:20px">Calendar <span class="mt"><button class="on" id="calMine">Mine</button><button id="calTeam">Team</button></span></div>
-      <div class="box" style="padding:6px 0" id="ccCal"></div>
+        <div class="st"><i style="background:#59898B">NEW<br>TRAINING</i><div><h4>Holiday Training Now Available</h4><p>Get ready for the November launch with the new training in eLearning.</p><button>Read more</button></div></div>
+      </div><div style="text-align:center;padding:0 0 12px;color:#B8B8B8;letter-spacing:4px">● ● ●</div></div>
+      <div class="sh" style="margin-top:20px"><span>▦ Calendar</span> <span class="mt"><button class="on" id="calMine">Mine</button><button id="calTeam">Team</button></span></div>
+      <div class="box ccw"><div class="mini2" id="ccMini"></div><div style="min-width:0"><div class="cct"><button class="on">Tasks <b id="ccCount">1</b></button><button>Events</button></div><div id="ccCal" style="overflow-x:auto"></div><div style="text-align:right;padding:8px 10px"><a style="color:#17669B;font-size:12px">View All</a></div></div></div>
+      <div class="sh" style="margin-top:20px"><span>▤ News Feed</span></div>
+      <div class="box nf3"><div><b>When Are Moving Expenses Tax Deductible?</b><a>Company Blog</a><p>Discover when you can save on moving expenses. Learn the criteria, special cases, and more.</p><a>Read More</a></div><div><b>What Is AGI?</b><a>Company Blog</a><p>In simplest terms, adjusted gross income is the starting point to determine your income taxes.</p><a>Read More</a></div><div><b>How To Fill Out Your Federal W-4 Form</b><a>Company Blog</a><p>Master the W-4 with a step-by-step tutorial and get expert tips.</p><a>Read More</a></div>
+        <div style="grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:#717171;border-top:1px solid #E7E6E4;padding-top:8px"><span>Showing <b>1 - 3</b> of <b>138</b> ‹ ›</span><a style="color:#17669B">View All</a></div></div>
     </div>
-    <aside><div class="sh">Library Documents</div>
-      <div class="box docs"><div style="text-align:center;padding:10px;color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)">RECENTLY UPLOADED</div>
-        <a>How do I raise my review score?</a><a>Season 2026 Agenda</a><a>Franchisee Product Guide</a><a>Preparer Product Guide</a><a>Preseason Loan Comparison</a><a>2027 Client Forms Combined</a></div></aside>
+    <aside><div class="sh"><span>📁 Library Documents</span></div>
+      <div class="box docs"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px;color:#17669B;font-weight:600;border-bottom:2px solid #17669B"><span style="color:#717171">‹</span>RECENTLY UPLOADED<span style="color:#717171">›</span></div>
+        <a>How do I raise my review score?</a><a>Season 2026 Agenda</a><a>Franchisee Product Guide</a><a>Preparer Product Guide</a><a>Preseason Loan Comparison</a><a>2027 Client Forms Combined</a></div>
+      <div class="sh" style="margin-top:20px"><span>🔗 Links</span><span style="color:#17669B">☰ ▦</span></div>
+      <div class="box lk"><a>Report Central</a><a>System Availability</a><a>Manager Grids &amp; Dashboards</a></div>
+      <div class="sh" style="margin-top:20px"><span>Reports</span></div>
+      <div class="box" style="padding:22px;text-align:center;color:#021A38;font-weight:700;font-size:13px"><div style="font-size:34px;color:#B8B8B8">🗎</div>No Report link found!</div>
+    </aside>
   </div>
 </section>
+
 
 <style>
 .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -223,7 +241,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
       <span style="position:relative"><button class="grid9" id="rcGrid" aria-label="More apps"><svg class="i" viewBox="0 0 24 24" style="stroke-width:3"><path d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01"/></svg></button>
       <div class="gm" id="gm" hidden><button><i>?</i>News</button><button id="gmTasks"><i>✓</i>Tasks</button><button><i>∞</i>Related Links</button></div></span></div></div>
 
-  <div id="rcOverview">
+  <div id="rcOverview"><div style="text-align:right;margin:-4px 0 10px"><button class="obtn">Settings</button></div>
     <div class="cc"><div><div class="sh">Categories</div><div class="box cats" id="cats"></div></div>
       <aside><div class="sh">Library Documents</div><div class="box docs"><div style="text-align:center;padding:10px;color:var(--blue);font-weight:600;border-bottom:2px solid var(--blue)">RECENTLY UPLOADED</div><a>Tax School Errata</a><a>Connect App User Guide</a><a>Field Communications Newsletter</a><a>Season 2026 Agenda</a><a>Franchisee Product Guide</a></div></aside></div>
   </div>
@@ -234,10 +252,10 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
       <div class="fld"><label>Category :</label><select><option>Resource Center</option></select></div>
       <div class="fld"><label>Task Status :</label><div class="ms"><button id="fStatus">All Selected ▾</button>
         <div class="dd" id="fStatusDd" hidden style="top:32px;left:0;min-width:200px"><label><input type="checkbox" id="fsNS"> Not Started</label><label><input type="checkbox" id="fsWIP"> Work In Progress</label><label><input type="checkbox"> Completed</label><label><input type="checkbox"> Waiting For Someone</label><label><input type="checkbox"> Deferred</label></div></div></div>
-      <div class="fld"><label>Subject :</label><input></div><div class="fld"><label>Priority :</label><select><option>Select</option></select></div>
+      <div class="fld"><label>Subject :</label><input></div><div class="fld"><label>To Date :</label><input placeholder="mm/dd/yyyy"></div><div class="fld"><label>From Date :</label><input placeholder="mm/dd/yyyy"></div><div class="fld"><label>Priority :</label><select><option>Select</option><option>High</option><option>Medium</option><option>Low</option></select></div><div class="fld"><label>Reminder :</label><select><option>Select</option></select></div><div class="fld"><label>Task Type :</label><select><option>All Selected</option></select></div><div class="fld"><label>View :</label><select><option>Select</option></select></div><div></div>
       <div style="display:flex;gap:6px"><button class="lbtn" id="fSearch">Search</button><button class="lbtn">Save View</button></div>
     </div>
-    <div class="box"><div style="display:flex;justify-content:space-between;padding:10px;font-weight:600">TASKS <span style="font-weight:400;color:var(--mute)" id="tCount"></span></div>
+    <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;padding:10px;font-weight:600;flex-wrap:wrap;gap:8px"><span>TASKS <span class="badge" style="background:#0B8F48;font-size:11px;text-transform:none;font-weight:600;padding:3px 8px">Actions</span></span><span style="font-weight:400;font-size:12px"><span id="tCount"></span> &nbsp; View Per Page <select style="height:24px;border:1px solid #CFCDC9;font-size:12px" aria-label="View per page"><option>20</option></select></span></div>
       <div style="overflow-x:auto"><table id="tTable"></table></div>
       <div style="padding:10px;display:flex;gap:6px"><button class="lbtn">Change Status</button><button class="lbtn">Print</button><button class="lbtn">Export As Excel</button></div></div>
   </div>
@@ -302,6 +320,12 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .dcard .th{height:96px;background:#F9F9F9;border-top:4px solid #E07300;display:flex;align-items:flex-end;gap:5px;padding:10px 14px}
 .dcard .th i{flex:1;background:#17669B;border-radius:2px 2px 0 0}.dcard .th i:nth-child(even){background:#89A2B2}
 .dcard b{display:block;padding:10px 12px 2px;font-size:13px;color:#021A38}.dcard small{display:block;padding:0 12px 10px;color:#717171}
+.tbar{background:#fff;box-shadow:0 1px 3px #00000014;margin-bottom:12px}.tbar .row{display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid #E7E6E4}.tbar .row b{flex:1;text-align:center;font-weight:500;font-size:14px;color:#021A38}.tbar .ic{border:0;background:none;width:30px;height:30px;border-radius:4px;color:#717171;font-size:14px}.tbar .ic:hover{background:#E6EBEF}.tbar .fl{padding:6px 12px;font-size:11.5px;color:#717171}
+.closeb{height:34px;border:1px solid #E7E6E4;background:#fff;border-radius:3px;padding:0 16px;color:#17669B;font-weight:600;font-size:12px;margin-bottom:8px}
+.bhead{background:#17669B;color:#fff;font-weight:600;font-size:12.5px;padding:6px 10px}.bsel{padding:10px}
+.gv{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.gv button{border:0;padding:9px;font-size:12.5px;background:#F9F9F9;color:#021A38}.gv button.on{background:#17669B;color:#fff}
+.ctabs{display:flex;gap:2px;overflow-x:auto;margin-top:2px}.ctabs button{flex:1 0 auto;border:0;background:#F9F9F9;padding:10px 14px;font-weight:600;font-size:13px;color:#021A38}.ctabs button.on{background:#fff;box-shadow:inset 0 -2px 0 #17669B}
+.dmenu{background:#021A38!important;border:0!important}.dmenu button{color:#fff!important;font-size:12px!important}.dmenu button:hover{background:#ffffff1f!important}
 .dbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px}
 .dbar .flt{color:#717171;font-size:11.5px}
 .w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -337,10 +361,13 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .sel2 label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
 .sel2 select,.sel2 .msb{height:30px;border:1px solid #CFCDC9;background:#fff;border-radius:2px;font-size:12px;width:100%;max-width:240px;text-align:left;padding:0 8px}
 .dt td,.dt th{font-size:11.5px;padding:6px 8px;white-space:nowrap}
-.dt th{background:#F9F9F9}
+.dt th{background:#F9F9F9}.dt th[rowspan]{vertical-align:bottom}.dt th[colspan]{text-align:center;border-bottom:1px solid #CFCDC9}
 .dt .cnt{color:#17669B;cursor:pointer;border:0;background:none;padding:0;font-size:11.5px;font-weight:600}
 .dt tr.hl td{background:#FFE2C7}
 .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}
+.lrg{display:grid;grid-template-columns:210px minmax(0,1fr) 190px;gap:12px;padding:12px 18px}.lri{width:32px;height:32px;border-radius:50%;background:#E6EBEF;color:#17669B;display:grid;place-items:center;font-size:12px}.lrt b{display:block;padding:8px 12px;font-weight:500;color:#17669B;font-size:12.5px}.lrt b.on{background:#CFCDC9;color:#fff}
+.lra{display:flex;gap:10px;border:1px solid #E7E6E4;border-radius:4px;padding:10px;margin:8px 0;font-size:12.5px}.lra i{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:700}.lra small{display:block;color:#717171}
+@media(max-width:800px){.lrg{grid-template-columns:minmax(0,1fr)}}
 .hb2{display:grid;grid-template-columns:170px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:12px;margin:6px 0}
 .hb2 i{display:block;height:14px;background:#AC3446;border-radius:2px}
 @media(max-width:900px){.w3,.kgrid,.ang{grid-template-columns:minmax(0,1fr)}}
@@ -359,20 +386,25 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 </section>
 
 <section class="view" id="vFso" hidden>
-  <div class="ph"><div><h1>Franchise Sales Optimization</h1><div class="crumb">⌂ / Analytics / Franchise Sales Optimization</div></div>
-    <span style="position:relative;margin-bottom:8px"><button class="obtn" id="fsoToc">☰ Table of Contents</button><div class="dd" id="tocMenu" hidden style="right:0;top:38px;min-width:220px"><button>Performance By Status</button><button>Killed Leads by Stage</button><button id="tocReason">Killed Leads by Reason</button></div></span></div>
-  <div class="box dbar"><span>Franchise Sales Optimization | <b id="fsoPage">Performance By Status</b></span><span class="flt">FILTERS (1) | Status Change Date: Last 90 days</span></div>
+  <div class="ph"><div><h1>Franchise Sales Optimization</h1><div class="crumb">⌂ / Command Center / Franchise Sales Optimization</div></div><button class="closeb" id="fsoClose">CLOSE</button></div>
+  <div class="tbar"><div class="row"><span style="position:relative"><button class="ic" id="fsoToc" title="Table of Contents" aria-label="Table of Contents">☰</button><div class="dd" id="tocMenu" hidden style="left:0;top:34px;min-width:230px"><div style="padding:6px 14px;font-size:11px;font-weight:700;color:#717171">TABLE OF CONTENTS</div><button>Performance By Status</button><button>Killed Leads by Stage</button><button id="tocReason">Killed Leads by Reason</button></div></span><button class="ic" aria-label="Bookmark">🔖</button><button class="ic" aria-label="Reset">⟲</button><button class="ic" aria-label="Undo">↶</button><button class="ic" aria-label="Redo">↷</button>
+    <b>Franchise Sales Optimization | <span id="fsoPage">Performance By Status</span> | Overview</b><button class="ic" aria-label="Filters">⛉</button><button class="ic" aria-label="Share">⇪</button></div>
+    <div class="fl">FILTERS (1) &nbsp;|&nbsp; Status Change Date: Last 90 days</div></div>
   <div id="fsoMain">
+    <div class="box" style="padding:14px 16px;margin-bottom:14px;display:flex;justify-content:space-between;max-width:320px;font-size:15px"><span>Lead Count</span><b>734</b></div>
     <div class="w3">
-      <div class="box wdg" id="wFunnel"><div class="wh">Sales Funnel <button class="dots3" id="fnBtn" aria-label="Widget menu">⋮</button>
-        <div class="dd" id="fnMenu" hidden style="right:0;top:28px"><button id="fnShow">Show Data</button><button id="fnExport">Export ▸</button><button>Alert</button></div>
-        <div class="dd" id="fnExp" hidden style="right:172px;top:62px;min-width:110px"><button id="fnExcel">Excel</button><button>PDF</button><button>Data</button></div></div><table id="tFunnel"></table></div>
+      <div class="box wdg" id="wFunnel"><div class="wh">Sales Funnel <span><button class="dots3" aria-label="Expand">⤢</button><button class="dots3" id="fnBtn" aria-label="Widget menu">⋮</button></span>
+        <div class="dd dmenu" id="fnMenu" hidden style="right:0;top:30px;min-width:150px"><button id="fnShow">Show Data</button><button id="fnExport">Export ▸</button><button>Alert</button></div>
+        <div class="dd dmenu" id="fnExp" hidden style="right:152px;top:62px;min-width:110px"><button id="fnExcel">Excel</button><button>PDF</button><button>Data</button></div></div><table id="tFunnel"></table></div>
       <div class="box wdg"><div class="wh">Average Days Per Status</div><table id="tAvg"></table></div>
       <div class="box wdg"><div class="wh">Leads Needed to Close a Lead</div><table id="tNeed"></table></div>
     </div>
     <div class="box" style="margin-top:14px;padding:12px" id="fsoBy">
-      <div class="mgrid"><div class="fld"><label>Filter By Status Category :</label><select><option>(All)</option></select></div><div class="fld"><label>View by :</label><select id="fsoView"><option>Lead Status</option><option>Lead Owner</option></select></div></div>
-      <div class="wh" style="margin-top:14px">Leads By Status <small>click a bar to see its leads</small></div><div class="sbars" id="sbars"></div><div class="lgd" id="sLgd"></div></div>
+      <div class="mgrid" style="gap:12px"><div><div class="bhead">Filter By Lead Status Category</div><div class="bsel"><select style="height:30px;border:1px solid #CFCDC9;min-width:160px"><option>(All)</option></select></div></div><div><div class="bhead">Filter By Lead Status</div><div class="bsel"><select style="height:30px;border:1px solid #CFCDC9;min-width:160px"><option>(All)</option></select></div></div></div>
+      <div class="bhead" style="margin-top:6px">View by</div><div class="bsel"><select id="fsoView" style="height:30px;border:1px solid #CFCDC9;min-width:160px" aria-label="View by"><option>Lead Status</option><option>Lead Owner</option></select></div>
+      <div class="wh" style="margin-top:10px">Leads By Status <small>click a bar to see its leads</small></div><div class="sbars" id="sbars"></div><div class="lgd" id="sLgd"></div>
+      <div class="gv"><button class="on">Graph View</button><button>Grid View</button></div>
+      <div class="ctabs"><button class="on">Leads By Status</button><button>Leads By Lead Source</button><button>Leads By Lead Source Detail</button><button>Leads Closed by Deal Type</button></div></div>
   </div>
   <div id="fsoKill" hidden>
     <div class="kgrid">
@@ -383,22 +415,26 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 </section>
 
 <section class="view" id="vLa" hidden>
-  <div class="ph"><div><h1>Lead Activity</h1><div class="crumb">⌂ / Analytics / Lead Activity</div></div></div>
-  <div class="box dbar"><span>Lead Activity | <b id="laPage">Overview</b></span><span class="flt" id="laFlt">FILTERS (0) | No filter selections</span></div>
+  <div class="ph"><div><h1>Lead Activity</h1><div class="crumb">⌂ / Command Center / Lead Activity</div></div><button class="closeb" id="laClose">CLOSE</button></div>
+  <div class="tbar"><div class="row"><button class="ic" aria-label="Table of Contents">☰</button><button class="ic" aria-label="Bookmark">🔖</button><button class="ic" aria-label="Reset">⟲</button><button class="ic" aria-label="Undo">↶</button><button class="ic" aria-label="Redo">↷</button>
+    <b>Lead Activity | <span id="laPage">Overview | Dashboard Overview</span></b><button class="ic" aria-label="Filters">⛉</button><button class="ic" aria-label="Share">⇪</button></div>
+    <div class="fl" id="laFlt">FILTERS (0) &nbsp;|&nbsp; No filter selections</div></div>
   <div class="vm" id="vm"><span>View Mode:</span><button data-m="ov" class="on">Overview</button><button>Pipeline Analysis</button><button data-m="src" id="vmSrc">Source Performance</button><button data-m="own" id="vmOwn">Owner Performance</button><button data-m="tl" id="vmTl">Activity Timeline</button></div>
   <div id="laOv"><div class="kpis"><div class="kpi"><small>Total Leads</small><b>4,073</b></div><div class="kpi"><small>Pre-Qualified Leads</small><b>520</b></div><div class="kpi"><small>Qualified Leads</small><b>16</b></div><div class="kpi"><small>Closed Leads</small><b>46</b></div><div class="kpi"><small>Close Rate</small><b>1.13%</b></div><div class="kpi"><small>Avg Days to Close</small><b>201</b></div></div></div>
   <div id="laOwn" hidden>
     <div class="box wdg"><div class="wh">Total Leads &amp; Close Rate by Owner <small>select a bar to filter to that owner</small></div><div class="vbars" id="ownChart"></div><div class="lgd"><span><i style="background:#17669B"></i>Total Leads</span><span><i style="background:#E07300"></i>Close Rate</span></div></div>
     <div class="stabs"><button class="on">Current Status Distribution</button><button>Status Change Progression</button></div>
-    <div class="box" style="overflow-x:auto"><table class="dt" id="ownT"></table></div>
+    <div class="sel2"><div><label>Select Columns to Display</label><select><option>Lead Owner</option></select></div><div><label>Select Lead Status to Display</label><select><option>(All)</option></select></div></div>
+    <div class="box" id="ownDrill" hidden style="margin-bottom:10px;position:relative;border:1px solid #AC3446"><button class="dots3" style="position:absolute;right:4px;top:2px" id="odClose" aria-label="Close">✕</button><div style="overflow-x:auto"><table class="dt" id="odT"></table></div></div>
+    <div class="box" style="overflow-x:auto"><div style="padding:10px 10px 0;font-size:12px;font-weight:700">CURRENT STATUS DISTRIBUTION (WHERE LEADS ARE NOW)</div><table class="dt" id="ownT"></table></div>
   </div>
   <div id="laTl" hidden>
-    <div class="stabs" style="margin-top:0"><button id="tlHist">Status History</button><button class="on" id="tlDur">Status Duration</button></div>
+    <div class="stabs" style="margin-top:0"><button class="on" id="tlHist">Status History</button><button id="tlDur">Status Duration</button></div>
     <div class="sel2"><div><label>Select Columns To Display</label><select id="tlCols"><option>Lead Owner</option><option>Lead, Lead Owner</option></select></div><div><label>Select Metrics To Display</label><select><option></option></select></div>
       <div style="position:relative"><label>Select Lead Status to Display</label><button class="msb" id="tlSt">(All) ▾</button>
         <div class="dd" id="tlStDd" hidden style="top:52px;left:0;min-width:220px"><label id="tlAllL"><input type="checkbox" id="tlAll" checked> (All)</label><label id="tlNL"><input type="checkbox" id="tlNew" checked> New Lead</label><label id="tlAC"><input type="checkbox" id="tlAtt" checked> Attempt to Contact</label><label><input type="checkbox" class="tlo" checked> Discovery Call set</label><label><input type="checkbox" class="tlo" checked> Qualifying</label><label><input type="checkbox" class="tlo" checked> FDD Sent</label>
           <div style="display:flex;gap:6px;padding:8px 14px"><button class="lbtn" id="tlOk">OK</button><button class="lbtn">Cancel</button></div></div></div></div>
-    <div class="box" style="overflow-x:auto"><table class="dt" id="tlT"></table></div>
+    <div class="box" style="overflow-x:auto"><div style="padding:10px 10px 0;font-size:12px;font-weight:700">ACTIVITY TIMELINE – STATUS DURATION</div><table class="dt" id="tlT"></table></div>
   </div>
   <div id="laSrc" hidden>
     <div class="kpis"><div class="kpi"><small>Total Sources</small><b>18</b></div><div class="kpi"><small>Avg Leads per Source</small><b>226</b></div></div>
@@ -407,6 +443,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
     <div class="box" style="margin-top:12px;overflow-x:auto"><div class="wh" style="padding:10px 10px 0;font-size:13px">CURRENT STATUS DISTRIBUTION (WHERE LEADS ARE NOW)</div><table class="dt" id="srcT"></table></div>
   </div>
 </section>
+    <div class="foot"><span>© 2004–2026, FranConnect LLC. All rights reserved.</span><span style="display:flex;align-items:center;gap:6px">Powered by <svg role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 295.56 70.63" width="295.56" height="70.63"><path fill="#E07300" d="M72.65 36.71L72.65 26.7C72.65 23.3 70.63 20.23 67.51 18.88L23.7 0L23.7 0.17C24.19 8.28 29.45 15.63 37.65 19.63L72.65 36.71"/><path fill="#CFCDC9" d="M47.39 26.8L18.92 43.16L0 33.93L20.5 23.59C28.56 19.52 38.73 20.33 45.78 25.6L47.39 26.8"/><path fill="#717171" d="M25.26 43.83L53.73 27.47L72.65 36.71L52.15 47.05C44.09 51.12 33.92 50.31 26.87 45.04L25.26 43.83"/><path fill="#134564" d="M0 33.93L0 41.86C0 46.52 2.77 50.73 7.05 52.58L48.95 70.64L48.94 70.47C48.46 62.35 43.2 55.01 35 51.01L0 33.93"/><path fill="#134564" d="M86.47 54.39L86.47 37.68L84.7 37.4C84.31 37.32 84.01 37.19 83.77 37C83.54 36.8 83.43 36.53 83.43 36.17L83.43 34.16L86.47 34.16L86.47 32.65C86.47 31.48 86.64 30.44 87 29.51C87.35 28.58 87.85 27.79 88.51 27.14C89.16 26.49 89.96 26 90.9 25.65C91.84 25.31 92.91 25.14 94.08 25.14C95.03 25.14 95.9 25.26 96.71 25.51L96.61 27.98C96.6 28.16 96.54 28.31 96.45 28.43C96.36 28.54 96.24 28.62 96.08 28.68C95.93 28.74 95.75 28.78 95.56 28.8C95.36 28.82 95.14 28.83 94.92 28.83C94.34 28.83 93.82 28.9 93.36 29.02C92.9 29.15 92.51 29.37 92.19 29.68C91.88 29.99 91.63 30.4 91.47 30.91C91.3 31.42 91.22 32.06 91.22 32.81L91.22 34.16L96.53 34.16L96.53 37.66L91.38 37.66L91.38 54.39L86.47 54.39"/><path fill="#134564" d="M103.93 37.52C104.56 36.3 105.32 35.34 106.19 34.65C107.07 33.95 108.1 33.6 109.3 33.6C110.24 33.6 110.99 33.81 111.56 34.22L111.25 37.9C111.18 38.14 111.08 38.31 110.96 38.41C110.83 38.51 110.66 38.56 110.45 38.56C110.25 38.56 109.96 38.52 109.57 38.46C109.17 38.39 108.79 38.36 108.42 38.36C107.88 38.36 107.39 38.44 106.97 38.6C106.55 38.76 106.17 38.98 105.83 39.28C105.49 39.58 105.19 39.94 104.93 40.37C104.67 40.79 104.43 41.28 104.21 41.82L104.21 54.39L99.29 54.39L99.29 33.98L102.18 33.98C102.68 33.98 103.03 34.07 103.23 34.25C103.43 34.43 103.56 34.75 103.63 35.22L103.93 37.52"/><path fill="#134564" d="M124.65 45.68C123.23 45.74 122.04 45.86 121.07 46.04C120.1 46.22 119.33 46.45 118.74 46.73C118.16 47.01 117.74 47.33 117.49 47.7C117.24 48.08 117.11 48.48 117.11 48.92C117.11 49.78 117.37 50.4 117.88 50.77C118.39 51.14 119.05 51.32 119.88 51.32C120.88 51.32 121.75 51.14 122.49 50.78C123.23 50.41 123.95 49.86 124.65 49.12L124.65 45.68M113.39 36.83C115.74 34.68 118.56 33.61 121.87 33.61C123.06 33.61 124.12 33.8 125.07 34.19C126.01 34.58 126.8 35.13 127.45 35.82C128.1 36.52 128.6 37.35 128.93 38.32C129.27 39.29 129.44 40.35 129.44 41.5L129.44 54.39L127.21 54.39C126.75 54.39 126.39 54.32 126.14 54.18C125.89 54.04 125.69 53.76 125.54 53.33L125.11 51.86C124.59 52.32 124.08 52.73 123.6 53.08C123.1 53.44 122.59 53.73 122.06 53.97C121.53 54.21 120.97 54.39 120.36 54.52C119.76 54.64 119.09 54.7 118.37 54.7C117.5 54.7 116.71 54.59 115.98 54.36C115.25 54.12 114.62 53.78 114.09 53.31C113.56 52.85 113.15 52.27 112.86 51.58C112.56 50.89 112.42 50.09 112.42 49.18C112.42 48.66 112.5 48.15 112.68 47.63C112.85 47.13 113.13 46.64 113.52 46.17C113.91 45.71 114.42 45.27 115.04 44.86C115.67 44.45 116.43 44.09 117.34 43.79C118.25 43.48 119.31 43.23 120.51 43.04C121.72 42.85 123.1 42.73 124.65 42.69L124.65 41.5C124.65 40.14 124.36 39.12 123.77 38.47C123.19 37.81 122.35 37.48 121.25 37.48C120.45 37.48 119.79 37.58 119.27 37.76C118.75 37.95 118.29 38.16 117.89 38.39C117.49 38.62 117.13 38.83 116.8 39.01C116.48 39.2 116.12 39.29 115.72 39.29C115.38 39.29 115.08 39.2 114.85 39.03C114.61 38.85 114.41 38.64 114.27 38.4L113.39 36.83"/><path fill="#134564" d="M138.65 36.49C139.06 36.08 139.49 35.7 139.95 35.34C140.41 34.99 140.89 34.7 141.4 34.45C141.91 34.2 142.46 34.01 143.04 33.87C143.62 33.73 144.26 33.67 144.95 33.67C146.06 33.67 147.05 33.85 147.91 34.23C148.77 34.61 149.49 35.14 150.07 35.82C150.65 36.51 151.08 37.32 151.38 38.27C151.68 39.22 151.83 40.26 151.83 41.4L151.83 54.39L146.92 54.39L146.92 41.4C146.92 40.16 146.63 39.19 146.06 38.51C145.49 37.82 144.62 37.48 143.46 37.48C142.61 37.48 141.81 37.68 141.07 38.06C140.33 38.44 139.63 38.97 138.97 39.63L138.97 54.39L134.05 54.39L134.05 33.98L137.06 33.98C137.69 33.98 138.11 34.28 138.31 34.88L138.65 36.49"/><path fill="#717171" d="M171.1 38.3C170.95 38.48 170.81 38.63 170.67 38.74C170.53 38.84 170.33 38.9 170.06 38.9C169.81 38.9 169.57 38.82 169.33 38.67C169.09 38.51 168.81 38.34 168.47 38.15C168.14 37.96 167.75 37.79 167.29 37.63C166.83 37.48 166.27 37.4 165.59 37.4C164.73 37.4 163.97 37.56 163.32 37.87C162.68 38.18 162.13 38.63 161.7 39.21C161.27 39.8 160.95 40.5 160.74 41.33C160.53 42.16 160.42 43.1 160.42 44.15C160.42 45.23 160.54 46.2 160.77 47.05C161 47.9 161.34 48.61 161.77 49.19C162.21 49.76 162.74 50.2 163.36 50.5C163.99 50.8 164.69 50.95 165.47 50.95C166.25 50.95 166.89 50.85 167.37 50.66C167.86 50.46 168.26 50.25 168.59 50.02C168.93 49.79 169.21 49.58 169.46 49.39C169.7 49.19 169.98 49.1 170.28 49.1C170.68 49.1 170.98 49.25 171.18 49.55L172.59 51.34C172.05 51.98 171.46 52.51 170.82 52.94C170.19 53.38 169.52 53.72 168.84 53.98C168.16 54.24 167.46 54.42 166.73 54.53C166.01 54.63 165.29 54.68 164.58 54.68C163.32 54.68 162.13 54.45 161.02 53.98C159.9 53.51 158.93 52.82 158.1 51.92C157.26 51.02 156.6 49.92 156.12 48.61C155.63 47.3 155.39 45.81 155.39 44.15C155.39 42.65 155.61 41.26 156.04 39.98C156.47 38.7 157.1 37.59 157.94 36.66C158.77 35.72 159.8 34.99 161.04 34.46C162.27 33.93 163.69 33.67 165.29 33.67C166.82 33.67 168.15 33.91 169.3 34.4C170.45 34.89 171.48 35.59 172.39 36.51L171.1 38.3"/><path fill="#717171" d="M184.32 50.91C186.02 50.91 187.28 50.34 188.09 49.2C188.91 48.06 189.31 46.39 189.31 44.19C189.31 41.98 188.91 40.31 188.09 39.15C187.28 38 186.02 37.43 184.32 37.43C182.6 37.43 181.32 38 180.5 39.16C179.67 40.32 179.25 42 179.25 44.19C179.25 46.37 179.67 48.04 180.5 49.19C181.32 50.33 182.6 50.91 184.32 50.91M184.32 33.67C185.83 33.67 187.21 33.91 188.45 34.4C189.69 34.89 190.75 35.59 191.63 36.49C192.51 37.39 193.19 38.49 193.67 39.79C194.15 41.09 194.39 42.54 194.39 44.15C194.39 45.76 194.15 47.22 193.67 48.52C193.19 49.82 192.51 50.93 191.63 51.84C190.75 52.76 189.69 53.46 188.45 53.95C187.21 54.44 185.83 54.69 184.32 54.69C182.8 54.69 181.41 54.44 180.17 53.95C178.92 53.46 177.86 52.76 176.98 51.84C176.1 50.93 175.41 49.82 174.93 48.52C174.44 47.22 174.2 45.76 174.2 44.15C174.2 42.54 174.44 41.09 174.93 39.79C175.41 38.49 176.1 37.39 176.98 36.49C177.86 35.59 178.92 34.89 180.17 34.4C181.41 33.91 182.8 33.67 184.32 33.67"/><path fill="#717171" d="M202.74 36.49C203.15 36.08 203.58 35.7 204.04 35.34C204.5 34.99 204.98 34.7 205.49 34.45C206 34.2 206.55 34.01 207.13 33.87C207.72 33.73 208.35 33.67 209.04 33.67C210.16 33.67 211.14 33.85 212 34.23C212.87 34.61 213.58 35.14 214.16 35.82C214.74 36.51 215.18 37.32 215.47 38.27C215.77 39.22 215.92 40.26 215.92 41.4L215.92 54.39L211.01 54.39L211.01 41.4C211.01 40.16 210.73 39.19 210.16 38.51C209.58 37.82 208.72 37.48 207.55 37.48C206.7 37.48 205.91 37.68 205.16 38.06C204.42 38.44 203.72 38.97 203.06 39.63L203.06 54.39L198.14 54.39L198.14 33.98L201.15 33.98C201.78 33.98 202.2 34.28 202.4 34.88L202.74 36.49"/><path fill="#717171" d="M225.17 36.49C225.58 36.08 226.01 35.7 226.47 35.34C226.93 34.99 227.41 34.7 227.92 34.45C228.43 34.2 228.98 34.01 229.56 33.87C230.15 33.73 230.78 33.67 231.47 33.67C232.59 33.67 233.57 33.85 234.44 34.23C235.3 34.61 236.02 35.14 236.59 35.82C237.17 36.51 237.61 37.32 237.9 38.27C238.2 39.22 238.35 40.26 238.35 41.4L238.35 54.39L233.44 54.39L233.44 41.4C233.44 40.16 233.16 39.19 232.59 38.51C232.02 37.82 231.15 37.48 229.98 37.48C229.13 37.48 228.34 37.68 227.6 38.06C226.85 38.44 226.15 38.97 225.49 39.63L225.49 54.39L220.57 54.39L220.57 33.98L223.58 33.98C224.22 33.98 224.63 34.28 224.83 34.88L225.17 36.49"/><path fill="#717171" d="M256.15 41.84C256.15 41.2 256.06 40.6 255.88 40.04C255.7 39.47 255.43 38.98 255.08 38.56C254.72 38.13 254.26 37.8 253.71 37.55C253.16 37.31 252.52 37.19 251.79 37.19C250.38 37.19 249.26 37.59 248.44 38.4C247.63 39.21 247.11 40.35 246.88 41.84L256.15 41.84M246.78 44.8C246.86 45.85 247.05 46.75 247.34 47.52C247.63 48.28 248.02 48.91 248.49 49.4C248.97 49.9 249.54 50.27 250.19 50.52C250.85 50.76 251.58 50.89 252.37 50.89C253.17 50.89 253.85 50.79 254.43 50.61C255.01 50.42 255.51 50.22 255.94 49.99C256.37 49.77 256.75 49.56 257.07 49.38C257.4 49.19 257.71 49.1 258.02 49.1C258.43 49.1 258.73 49.25 258.93 49.55L260.34 51.34C259.8 51.98 259.19 52.51 258.51 52.94C257.84 53.38 257.13 53.72 256.4 53.98C255.66 54.24 254.91 54.42 254.15 54.53C253.39 54.63 252.65 54.68 251.93 54.68C250.51 54.68 249.2 54.45 247.98 53.98C246.76 53.51 245.7 52.81 244.79 51.89C243.89 50.97 243.18 49.83 242.67 48.47C242.15 47.11 241.89 45.54 241.89 43.75C241.89 42.35 242.12 41.05 242.57 39.82C243.02 38.59 243.66 37.53 244.51 36.62C245.35 35.71 246.38 34.99 247.59 34.46C248.8 33.93 250.17 33.67 251.7 33.67C252.98 33.67 254.17 33.87 255.25 34.28C256.34 34.69 257.28 35.29 258.06 36.08C258.84 36.87 259.45 37.84 259.9 38.98C260.34 40.13 260.56 41.44 260.56 42.91C260.56 43.65 260.48 44.16 260.33 44.41C260.17 44.67 259.86 44.8 259.41 44.8L246.78 44.8"/><path fill="#717171" d="M278.86 38.3C278.71 38.48 278.57 38.63 278.43 38.74C278.29 38.84 278.09 38.9 277.82 38.9C277.57 38.9 277.33 38.82 277.09 38.67C276.85 38.51 276.56 38.34 276.23 38.15C275.9 37.96 275.51 37.79 275.05 37.63C274.59 37.48 274.03 37.4 273.35 37.4C272.49 37.4 271.73 37.56 271.08 37.87C270.43 38.18 269.89 38.63 269.46 39.21C269.03 39.8 268.71 40.5 268.5 41.33C268.28 42.16 268.18 43.1 268.18 44.15C268.18 45.23 268.29 46.2 268.53 47.05C268.76 47.9 269.09 48.61 269.53 49.19C269.97 49.76 270.5 50.2 271.12 50.5C271.75 50.8 272.45 50.95 273.23 50.95C274.01 50.95 274.64 50.85 275.13 50.66C275.61 50.46 276.02 50.25 276.35 50.02C276.68 49.79 276.97 49.58 277.22 49.39C277.46 49.19 277.74 49.1 278.04 49.1C278.44 49.1 278.74 49.25 278.94 49.55L280.35 51.34C279.8 51.98 279.22 52.51 278.58 52.94C277.94 53.38 277.28 53.72 276.6 53.98C275.92 54.24 275.22 54.42 274.49 54.53C273.77 54.63 273.05 54.68 272.34 54.68C271.08 54.68 269.89 54.45 268.78 53.98C267.66 53.51 266.69 52.82 265.85 51.92C265.02 51.02 264.36 49.92 263.88 48.61C263.39 47.3 263.15 45.81 263.15 44.15C263.15 42.65 263.36 41.26 263.79 39.98C264.23 38.7 264.86 37.59 265.69 36.66C266.53 35.72 267.56 34.99 268.79 34.46C270.03 33.93 271.45 33.67 273.05 33.67C274.58 33.67 275.91 33.91 277.06 34.4C278.2 34.89 279.24 35.59 280.15 36.51L278.86 38.3"/><path fill="#717171" d="M290.21 54.7C288.44 54.7 287.07 54.2 286.13 53.2C285.18 52.2 284.71 50.82 284.71 49.06L284.71 37.66L282.62 37.66C282.35 37.66 282.13 37.58 281.94 37.4C281.75 37.23 281.66 36.97 281.66 36.63L281.66 34.68L284.94 34.14L285.98 28.57C286.04 28.31 286.17 28.1 286.36 27.96C286.54 27.81 286.78 27.74 287.07 27.74L289.62 27.74L289.62 34.16L295.07 34.16L295.07 37.66L289.62 37.66L289.62 48.72C289.62 49.35 289.77 49.85 290.08 50.21C290.39 50.57 290.82 50.75 291.37 50.75C291.67 50.75 291.93 50.71 292.13 50.64C292.34 50.57 292.52 50.49 292.67 50.41C292.82 50.33 292.96 50.25 293.08 50.18C293.2 50.11 293.32 50.07 293.44 50.07C293.58 50.07 293.7 50.11 293.79 50.18C293.88 50.25 293.98 50.36 294.09 50.51L295.56 52.89C294.85 53.49 294.02 53.94 293.1 54.25C292.17 54.55 291.21 54.7 290.21 54.7"/></svg></span></div>
   </main>
 
 <style>
@@ -476,6 +513,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
       <div class="fld" style="grid-column:1/-1"><label>Task Description :</label><textarea id="tDesc" style="max-width:520px"></textarea></div>
       <div class="fld" style="grid-column:1/-1" id="tRem"><label>Set Reminder :</label><div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px"><label><input type="radio" name="rm"> No Reminder</label><label><input type="radio" name="rm" checked> 15 Minutes Prior</label><label><input type="radio" name="rm"> Set Time Yourself</label><label><input type="checkbox"> Send Reminder Notification</label></div></div>
     </div>
+    <div id="tAvail" hidden style="margin-top:14px"><div style="color:#17669B;font-size:12.5px;margin-bottom:6px">Availability details of the User(s).</div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;flex-wrap:wrap;gap:6px"><b>‹ Tuesday, November 24, 2026 ›</b><span><i style="display:inline-block;width:12px;height:12px;background:#E6EBEF;border:1px solid #C1DBEA;vertical-align:middle"></i> Not Available</span></div><div style="overflow-x:auto"><table class="dt" id="tAvT"></table></div></div>
     <div class="mfoot"><button class="wbtn">Close</button><button class="wbtn">Create and Add Another</button><button class="bbtn" id="tCreate">Create</button></div>
   </div>
   <div class="mod" id="mDetail" hidden style="width:min(640px,94%)">
@@ -500,19 +538,24 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
   </div>
 
   <div class="mod" id="mShow" hidden style="width:min(760px,94%)">
-    <h2><span>Show Data</span><span style="display:flex;gap:10px;align-items:center;position:relative"><button class="lnk" id="sdAdd" style="font-size:12.5px">⊕ Add Data</button><button class="lnk" id="sdExp" style="font-size:12.5px" aria-label="Export">⇪ ▾</button>
+    <h2 style="justify-content:center;text-transform:none;font-size:15px;position:relative"><span>Show Data</span><span style="display:flex;gap:10px;align-items:center;position:absolute;right:0;top:20px"><button class="lnk" id="sdAdd" style="font-size:12.5px">⊕ Add Data</button><button class="lnk" id="sdExp" style="font-size:12.5px" aria-label="Export">⇪ ▾</button>
       <div class="dd" id="sdAttr" hidden style="right:0;top:26px;min-width:240px"><div style="padding:6px 14px;font-weight:600;font-size:12px">▾ Attributes</div><label id="aNameL"><input type="checkbox" id="aName"> Lead Name</label><label id="aOwnerL"><input type="checkbox" id="aOwner"> Lead Owner</label><label id="aLastL"><input type="checkbox" id="aLast"> Last Update</label><label id="aDaysL"><input type="checkbox" id="aDays"> Days in Current Status</label><label><input type="checkbox"> Lead Source</label><label><input type="checkbox"> Email</label>
         <div style="display:flex;gap:8px;justify-content:flex-end;padding:8px 14px"><button class="lnk">Cancel</button><button class="lbtn" id="sdOk">OK</button></div></div></span></h2>
-    <div style="font-size:12px;color:#717171;margin-bottom:6px" id="sdCount"></div>
+    <div style="font-size:12px;color:#717171;margin:10px 0 6px" id="sdCount"></div>
     <div style="max-height:360px;overflow:auto"><table class="dt" id="sdT"></table></div>
-    <div class="mfoot"><button class="bbtn" id="sdClose">Close</button></div>
+    <div class="mfoot"><button class="bbtn" id="sdClose" style="text-transform:none;height:32px;background:#0093EE">Close</button></div>
   </div>
-  <div class="mod" id="mLead" hidden style="width:min(700px,94%)">
-    <h2><span id="lrName">Lead</span><span>✕</span></h2>
-    <div class="kv" style="margin-bottom:12px"><div><span>Lead Owner:</span> <b id="lrOwner"></b></div><div><span>Current Status:</span> <b id="lrStatus"></b></div></div>
-    <div class="sh">Activity History</div>
-    <div class="box" style="padding:10px 14px;font-size:12.5px" id="lrAct"><div style="border-left:3px solid #17669B;padding:4px 10px;margin:6px 0"><b>Email</b> · consent opted-in <span style="color:#717171">06/12/2026</span></div><div style="border-left:3px solid #59898B;padding:4px 10px;margin:6px 0"><b>Remark added</b> · follow-up call scheduled <span style="color:#717171">05/28/2026</span></div><div style="border-left:3px solid #E07300;padding:4px 10px;margin:6px 0"><b>Status changed</b> · New Lead → Attempt to Contact <span style="color:#717171">05/20/2026</span></div></div>
-    <div class="mfoot"><button class="wbtn">Close</button></div>
+  <div class="mod" id="mLead" hidden style="width:min(980px,96%);padding:0;background:#F9F9F9">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;padding:14px 18px;background:#fff;border-bottom:1px solid #E7E6E4"><div><div style="font-size:19px;font-weight:700;text-transform:uppercase" id="lrName">Lead</div><div class="crumb">⌂ / Sales / Lead Summary</div></div><div class="tabs"><button class="on">Activity History</button><button>More ▾</button></div></div>
+    <div class="lrg"><aside class="box"><div style="display:flex;gap:8px;padding:12px"><span class="lri">☏</span><span class="lri">▤</span><span class="lri">✉</span><span class="lri">•••</span></div><div style="padding:0 12px 6px;font-size:11.5px;color:#717171">Lead Owner: <b id="lrOwner" style="color:#021A38"></b><br>Status: <b id="lrStatus" style="color:#021A38"></b></div><div class="lrt"><b class="on">Activity History</b><b>Personal Profile</b><b>Discovery Call</b><b>Co-Applicants</b><b>Compliance</b><b>Documents</b><b>Real Estate</b><b>Decision Day Visit</b></div></aside>
+      <div class="box" id="lrAct" style="padding:12px 14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>› ACTIVITIES</b><span style="border:1px solid #CFCDC9;padding:4px 8px;font-size:11.5px;color:#717171">Search By Subject ⌕</span></div>
+        <div class="ctabs" style="margin:0 0 10px"><button class="on">All</button><button>Remarks</button><button>Consent History</button><button>Emails</button><button>Calls</button><button>SMS</button></div>
+        <div style="font-weight:700;margin:6px 0">Earlier</div>
+        <div class="lra"><i style="background:#17669B">E</i><div><b>Email</b> · Change consent: opted-in to email parsing<small>06/12/2026 12:01 PM</small></div></div>
+        <div class="lra"><i style="background:#59898B">WS</i><div><b>Web Site User</b> · Added a remark<small>06/12/2026 12:01 PM</small></div></div>
+        <div class="lra"><i style="background:#E07300">S</i><div><b>Status changed</b> · New Lead → Attempt to Contact<small>05/20/2026 09:14 AM</small></div></div></div>
+      <aside class="box" style="padding:12px;font-size:12px"><div style="font-size:22px;font-weight:700">0</div><div style="color:#717171;margin-bottom:12px">Phone Calls</div><b>› EMAIL CAMPAIGNS</b><div style="color:#717171;margin-top:6px">Status-Driven Campaign: --<br>Total Emails Sent: 0<br>Last Email Read: None</div></aside></div>
+    <div class="mfoot" style="padding:0 18px 14px"><button class="wbtn">Close</button></div>
   </div>
   <aside class="assist" id="assist">
     <header><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg><span id="asTitle" style="margin:0">AI Assist</span><span><b id="asFull" title="Full screen">⤢</b><b id="asClose">✕</b></span></header>
@@ -574,6 +617,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .nf p{margin:0 0 10px;color:#717171;font-size:14px}
 .nf q{display:block;font-style:italic;color:#021A38;background:#F9F9F9;border-radius:8px;padding:8px 10px;margin:0 0 12px}
 .nf .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.dym{display:grid;gap:6px;margin:6px 0 4px}.dym button{border:1px solid #C1DBEA;background:#E6EBEF;border-radius:8px;padding:10px 12px;text-align:left;font-weight:600;color:#021A38;font-size:13.5px}.dym button:hover{border-color:#E07300;color:#E07300}
 .nfkw-t{font-size:13px;font-weight:600;color:#021A38;margin:4px 0 8px}.nfkw{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .nf .row a{height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;text-decoration:none}
 .nf .row button{height:42px;padding:0 18px;border-radius:8px;font-weight:600;font-size:14px}
@@ -583,8 +627,9 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 <div class="nfw" id="nfw" hidden role="dialog" aria-modal="true" aria-labelledby="nfT">
   <div class="nf"><i>?</i><h2 id="nfT">We don’t have a guide for this yet</h2>
     <q id="nfQ"></q>
-    <p>Thanks for asking! We’re adding new guides all the time, and your question helps us decide what comes next.</p>
-    <div class="nfkw-t">Maybe one of these topics is what you need:</div><div class="nfkw" id="nfKw"></div>
+    <p id="nfThx">Thanks for asking! We’re adding new guides all the time, and your question helps us decide what comes next.</p>
+    <div id="nfDym" hidden><p>We think one of these guides may answer it:</p><div class="dym" id="nfDymL"></div></div>
+    <div class="nfkw-t" id="nfKwT">Maybe one of these topics is what you need:</div><div class="nfkw" id="nfKw"></div>
     <p style="margin-top:12px">Still stuck? Our Support team will be glad to help: <b>helpdesk@franconnect.com</b></p>
     <div class="row"><a class="p2" id="nfSupport" href="mailto:helpdesk@franconnect.com">✉ Contact Support</a><button class="p1" id="nfRetry">Try another question</button></div></div>
 </div>
@@ -635,13 +680,15 @@ const slots=['09:00 AM','09:15 AM','09:30 AM','09:45 AM','10:00 AM','10:15 AM','
 function renderSlots(extra){$('#slots').innerHTML=slots.map(s=>`<div><span>${s}</span><span style="border:0">${s==='10:00 AM'&&extra?`<div class="ev" id="newEv" style="background:#C1DBEA;color:#17669B;border-color:#17669B">${esc(extra)}</div>`:''}${s==='12:15 PM'?'<div class="ev">Complete store audit</div>':''}</span></div>`).join('')}
 const month=(name,start,days,hi)=>`<b>${name}</b><div>${['S','M','T','W','T','F','S'].map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat(start)}${Array.from({length:days},(_,i)=>`<span class="${hi.includes(i+1)?'h':''}">${i+1}</span>`).join('')}</div>`;
 $('#mini').innerHTML=month('NOVEMBER 2026',0,30,[2,3,5,9,10,12,16,18,24])+'<div style="height:10px"></div>'+month('DECEMBER 2026',2,31,[1,2,3,8,11,15,16,17,21]);
-const CC={mine:[['Complete store audit','WORK IN PROGRESS','#17669B','Medium','Resource Center']],team:[['Monitor performance & adjust','NOT STARTED','#AC3446','High','Playbook'],['Create a strong client experience','NOT STARTED','#AC3446','High','Playbook'],['Know your opportunity & set goals','NOT STARTED','#AC3446','High','Playbook'],['Complete store audit','WORK IN PROGRESS','#17669B','Medium','Resource Center']]};
-function renderCC(w){$('#calMine').classList.toggle('on',w==='mine');$('#calTeam').classList.toggle('on',w==='team');
-  $('#ccCal').innerHTML=`<table><tr><th>Subject</th><th>Status</th><th>Priority</th><th>Associated To</th></tr>${CC[w].map(r=>`<tr><td><a>${r[0]}</a></td><td><span class="badge" style="background:${r[2]}">${r[1]}</span></td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</table>`}
+const CC={mine:[['Complete store audit','Work In Progress','#134564','Medium','Jordan Miles','The Hub']],team:[['Monitor Performance & Adjust','NOT STARTED','#AC3446','HIGH','Unassigned','Playbook'],['Create a Strong Experience & Earn the Return','NOT STARTED','#AC3446','HIGH','Unassigned','Playbook'],['Know Your Opportunity & Set Your Goals','NOT STARTED','#AC3446','HIGH','Unassigned','Playbook'],['Prepare Your Team','NOT STARTED','#AC3446','HIGH','Unassigned','Playbook'],['Plan Your Marketing','NOT STARTED','#AC3446','HIGH','Unassigned','Playbook'],['Complete store audit','Work In Progress','#134564','Medium','Jordan Miles','The Hub']]};
+$('#ccMini').innerHTML='<b><span>‹</span>NOV 2026 ▾<span>›</span></b><div>'+['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<span>${d}</span>`).join('')+Array.from({length:30},(_,i)=>`<span class="${i===23?'t':i===24?'s':''}">${i+1}</span>`).join('')+'</div>';
+function renderCC(w){$('#calMine').classList.toggle('on',w==='mine');$('#calTeam').classList.toggle('on',w==='team');$('#ccCount').textContent=CC[w].length;
+  $('#ccCal').innerHTML=`<table><tr><th>Subject</th><th>Status</th><th>Priority</th>${w==='team'?'<th>Assigned To</th>':''}<th>Associated To</th></tr>${CC[w].map(r=>`<tr><td><a>${esc(r[0])}</a></td><td><span class="badge" style="background:${r[2]}">${r[1]}</span></td><td>${r[3]}</td>${w==='team'?`<td>${r[4]}</td>`:''}<td>${r[5]}</td></tr>`).join('')}</table>`}
+
 let TASKS=[];
 function baseTasks(){return [{s:'Complete store audit',sd:'11/25/2026 10:30 AM',ed:'11/25/2026 02:30 PM',by:'Jordan Miles',st:'Work In Progress',as:'Jordan Miles'},{s:'Test task',sd:'11/18/2026 07:15 PM',ed:'11/18/2026 08:15 PM',by:'Jordan Miles',st:'Completed',as:'Jordan Miles'},{s:'Meet with building inspector',sd:'09/29/2026 10:00 AM',ed:'09/29/2026 11:00 AM',by:'Casey Ruiz',st:'Completed',as:'Jordan Miles'}]}
 function renderTasks(rows){rows=rows||TASKS;$('#tCount').textContent=`Items 1 - ${rows.length} of ${rows.length}`;
-  $('#tTable').innerHTML='<tr><th></th><th>Subject</th><th>Start Date</th><th>End Date</th><th>Added By</th><th>Task Status</th><th>Task Type</th><th>Assigned To</th><th>Associated With</th></tr>'+rows.map((t,i)=>`<tr id="tr${i}"><td><input type="checkbox" aria-label="Select"></td><td><button class="lnk" id="tl${i}">${esc(t.s)}</button></td><td>${t.sd}</td><td>${t.ed}</td><td>${t.by}</td><td id="ts${i}">${t.st}</td><td>Default</td><td>${t.as}</td><td>10482</td></tr>`).join('')}
+  $('#tTable').innerHTML='<tr><th></th><th>Subject</th><th>Start Date</th><th>End Date</th><th>Added By</th><th>Task Status</th><th>Task Type</th><th>Assigned To</th><th>Associated With</th><th>Phone</th><th>Action</th></tr>'+rows.map((t,i)=>`<tr id="tr${i}"><td><input type="checkbox" aria-label="Select"></td><td><button class="lnk" id="tl${i}">${esc(t.s)}</button></td><td>${t.sd}</td><td>${t.ed}</td><td>${t.by}</td><td id="ts${i}">${t.st}</td><td>Default</td><td>${t.as}</td><td>10482</td><td>5852251040</td><td style="color:#717171">⚙▾</td></tr>`).join('')}
 
 /* ---------- view state ---------- */
 const VIEWS=['vCmd','vRc','vOpt','vAn','vFso','vLa'];
@@ -657,7 +704,7 @@ function opt(t){view('vOpt');Object.entries(OT).forEach(([k,[id]])=>$('#'+id).hi
   [...$('#otabs').children].forEach(b=>b.classList.toggle('on',b.dataset.o===t))}
 const MODS=['mTask','mDetail','mStatus','mSig','mShow','mLead'];
 function modal(id){MODS.forEach(m=>$('#'+m).hidden=m!==id);$('#dim').classList.toggle('on',!!id)}
-function closeAll(){modal(null);['scopeMenu','srDrop','locMenu','userMenu','gm','fStatusDd','pv','toast'].forEach(x=>$('#'+x).hidden=true);$('#rail').classList.remove('open');$('#assist').classList.remove('open')}
+function closeAll(){modal(null);['bellMenu','scopeMenu','srDrop','locMenu','userMenu','gm','fStatusDd','pv','toast'].forEach(x=>$('#'+x).hidden=true);$('#rail').classList.remove('open');$('#assist').classList.remove('open')}
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;setTimeout(()=>e.hidden=true,1600)}
 function assistHome(){$('#asTitle').textContent='AI Assist';$('#asBar').hidden=true;
   $('#asBody').innerHTML=`<div class="bot"><svg class="i" viewBox="0 0 24 24" style="width:34px;height:34px"><rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg></div><h3 style="text-align:center;font-size:17px;margin:6px 0 18px">Hello! I’m your AI Assistant. How can I assist you today?</h3>
@@ -669,7 +716,7 @@ function renderResults(open){$('#srDrop').innerHTML=RESULTS.map((r,i)=>`<div sty
 
 function reset(){closeAll();TASKS=baseTasks();renderTasks();renderCC('mine');renderSlots(null);$('#filters').hidden=true;$('#showFilters').textContent='Show Filters';$('#fStatus').textContent='All Selected ▾';
   ['fsNS','fsWIP','sigDef'].forEach(x=>$('#'+x).checked=false);$('#nTask').checked=true;$('#suCmd').checked=true;$('#sigList').textContent='No Signature Available';
-  ['tSubject','tDesc','sigTitle','sigBody','cSubj','cDesc','cLoc','hSearchIn','asIn'].forEach(x=>$('#'+x).value='');['tStore','tAssign','tPri','cSched','cVis'].forEach(x=>$('#'+x).selectedIndex=0);$('#tStatus').selectedIndex=0;$('#csStatus').selectedIndex=1;
+  $('#tAvail').hidden=true;['tSubject','tDesc','sigTitle','sigBody','cSubj','cDesc','cLoc','hSearchIn','asIn'].forEach(x=>$('#'+x).value='');['tStore','tAssign','tPri','cSched','cVis'].forEach(x=>$('#'+x).selectedIndex=0);$('#tStatus').selectedIndex=0;$('#csStatus').selectedIndex=1;
   ['cRem','cBusy'].forEach(x=>$('#'+x).checked=false);assistHome();if(typeof anReset==='function')anReset();view('vCmd')}
 
 /* ---------- ghost cursor ---------- */
@@ -707,7 +754,8 @@ const G={
   ['Click an area to open it',async id=>{await click('#rlRc','Open Resource Center',id);$('#rail').classList.remove('open');rc('overview');await wait(400,id)}],
   ['Use <b>Universal Search</b> from any page',id=>point('#hSearch','Search across the portal',id)],
   ['Switch between <b>one or all locations</b>',async id=>{await click('#hLoc','Location selector',id);show('#locMenu');await point('#locOne','Pick a location',id);show('#locMenu',false)}],
-  ['Get help with <b>AI Assist</b> and check <b>alerts</b>',async id=>{await point('#hAssist','AI Assist',id);await point('#hBell','Notifications',id)}],
+  ['Get help with <b>AI Assist</b>',id=>point('#hAssist','AI Assist: franchise and platform help',id)],
+  ['Check your <b>alerts</b> with the bell icon',async id=>{await click('#hBell','Notifications',id);show('#bellMenu');await point('#bellMenu','Recent notifications',id);show('#bellMenu',false)}],
   ['Open your name for <b>User Options</b>',id=>point('#hUser','Profile, password, startup page, notifications, signature',id)]]},
  startup:{intro:'You can choose which area opens first when you sign in. Here’s how:',steps:[...toOptions,
   ['Open <b>Configure Module Startup</b>',async id=>{await click('#otStartup','Configure Module Startup',id);opt('su');await wait(300,id)}],
@@ -727,7 +775,7 @@ const G={
  createTask:{intro:'Tasks help you assign responsibilities and keep follow-ups on track. Here’s how to create one:',steps:[...toTasks,
   ['Click <b>Add Task</b>',async id=>{await click('#addTask','Add Task',id);modal('mTask');await wait(300,id)}],
   ['Select the <b>Store ID</b> (location)',id=>pick('#tStore','10482','Store ID',id)],
-  ['Choose who it’s <b>Assigned To</b>',id=>pick('#tAssign','Casey Ruiz','You or another user at that location',id)],
+  ['Choose who it’s <b>Assigned To</b>',async id=>{await pick('#tAssign','Casey Ruiz','You or another user at that location',id);$('#tAvT').innerHTML='<tr><th>Users</th>'+['9:00 am','10:00 am','11:00 am','12:00 pm','1:00 pm','2:00 pm','3:00 pm','4:00 pm','5:00 pm'].map(h=>`<th>${h}</th>`).join('')+'</tr><tr><td>Casey Ruiz</td>'+'<td></td>'.repeat(9)+'</tr>';show('#tAvail')}],
   ['Set the <b>Status</b>',id=>pick('#tStatus','Not Started','Status',id)],
   ['Write a clear, actionable <b>Subject</b>',id=>type('#tSubject','Call back new client about appointment','Subject (required)',id)],
   ['Add <b>Priority</b> and a <b>Description</b>',async id=>{await pick('#tPri','Medium','Priority',id);await type('#tDesc','Confirm time and documents needed.','Description',id)}],
@@ -804,22 +852,22 @@ const OCOL=['New Lead','Attempt to Contact','Discovery Call set','Qualifying','F
 const sq=v=>Math.max(4,Math.sqrt(v)/Math.sqrt(3350)*112);
 function renderOwn(f){$('#ownChart').innerHTML=OWN.map((o,i)=>`<button class="vb" id="ob${i}" aria-label="${o[0]}"><b class="r">${o[2].toFixed(2)}%</b><small class="n">${o[1].toLocaleString()}</small><span style="height:${sq(o[1])}px;${f!=null&&f!==i?'opacity:.3':''}"></span><em>${o[0]}</em></button>`).join('');
   const rows=f==null?OWN:[OWN[f]];
-  $('#ownT').innerHTML='<tr><th>Lead Owner</th><th>Total Leads</th>'+OCOL.map(c=>`<th>${c}</th>`).join('')+'<th>Close Rate</th></tr>'+rows.map((o,i)=>`<tr id="or${i}"><td>${o[0]}</td><td>${o[1].toLocaleString()}</td>${o[3].map((v,j)=>`<td>${v?`<button class="cnt" id="oc${i}_${j}">${v.toLocaleString()}</button>`:''}</td>`).join('')}<td id="ocr${i}"><b>${o[2].toFixed(2)}%</b></td></tr>`).join('')+(f==null?'<tr><td><b>Total</b></td><td><b>4,073</b></td><td><b>397</b></td><td><b>57</b></td><td><b>2</b></td><td><b>19</b></td><td><b>4</b></td><td><b>3,491</b></td><td><b>46</b></td><td><b>1.13%</b></td></tr>':'');
-  $('#laFlt').textContent=f==null?'FILTERS (0) | No filter selections':`FILTERS (1) | Lead Owner: ${OWN[f][0]}`}
+  $('#ownT').innerHTML='<tr><th rowspan="2">Lead Owner</th><th rowspan="2">Total Leads</th><th colspan="'+OCOL.length+'">CURRENT STATUS (LEAD COUNT)</th><th rowspan="2">Close Rate</th></tr><tr>'+OCOL.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map((o,i)=>`<tr id="or${i}"><td>${o[0]}</td><td>${o[1].toLocaleString()}</td>${o[3].map((v,j)=>`<td>${v?`<button class="cnt" id="oc${i}_${j}">${v.toLocaleString()}</button>`:''}</td>`).join('')}<td id="ocr${i}"><b>${o[2].toFixed(2)}%</b></td></tr>`).join('')+(f==null?'<tr><td><b>Total</b></td><td><b>4,073</b></td><td><b>397</b></td><td><b>57</b></td><td><b>2</b></td><td><b>19</b></td><td><b>4</b></td><td><b>3,491</b></td><td><b>46</b></td><td><b>1.13%</b></td></tr>':'');
+  $('#laFlt').textContent=f==null?'FILTERS (0)  |  No filter selections':`FILTERS (1)  |  Lead Owner: ${OWN[f][0]}`}
 const TL=[['Ryan Collins','Ethan Walker','Approved - Pending FA',1,0],['Brandon Hayes','Ethan Walker','Approved - Pending FA',1,0],['Madison Pierce','Ethan Walker','Approved - Pending FA',5,7],['Tyler Griffin','Ethan Walker','Approved - Pending FA',1,7],['Natalie Walsh','Sarah Mitchell','Approved - Pending FA',1,0],['Connor Dixon','Sarah Mitchell','Asset Verification in Process',2,0],['Brooke Simmons','Sarah Mitchell','Asset Verification in Process',1,0],['Paige Holloway','Sarah Mitchell','Asset Verification- Due Diligence',2,0],['Jordan Whitaker','Sarah Mitchell','Asset Verification- Due Diligence',1,4]];
 function renderTl(withLead,only){const extra=only?'':'<th>Qualifying</th><th>Application Received</th><th>FDD Sent</th>';
-  $('#tlT').innerHTML=`<tr>${withLead?'<th>Lead</th>':''}<th>Lead Owner</th><th>Current Status</th><th>Days to Close</th><th>New Lead</th><th>Attempt to Contact</th>${extra}</tr>`+TL.map((r,i)=>`<tr>${withLead?`<td><button class="cnt" id="tll${i}">${r[0]}</button></td>`:''}<td>${r[1]}</td><td>${r[2]}</td><td></td><td>${r[3]||''}</td><td>${r[4]||''}</td>${only?'':`<td>${i%3?'':5}</td><td>${i%4?'':2}</td><td>${i%3?'':3}</td>`}</tr>`).join('')}
+  $('#tlT').innerHTML=`<tr>${withLead?'<th rowspan="2">Lead</th>':''}<th rowspan="2">Lead Owner</th><th rowspan="2">Current Status</th><th rowspan="2">Days to Close</th><th colspan="${only?2:5}">Days In Status</th></tr><tr><th>New Lead</th><th>Attempt to Contact</th>${extra}</tr>`+TL.map((r,i)=>`<tr>${withLead?`<td><button class="cnt" id="tll${i}">${r[0]}</button></td>`:''}<td>${r[1]}</td><td>${r[2]}</td><td></td><td>${r[3]||''}</td><td>${r[4]||''}</td>${only?'':`<td>${i%3?'':5}</td><td>${i%4?'':2}</td><td>${i%3?'':3}</td>`}</tr>`).join('')}
 const SRC=[['Internet',2899,0.45],['Social Media',480,0],['Website',170,0],['Referrals',116,0.86],['Search Engine',102,0.98],['Franchise Location',91,0],['Current Franchisee',53,47.17],['Tradeshow',45,0],['Marketing/Ad',32,0]];
 const SDET={all:[['Company Website',2404,0.54],['Facebook Ad',294,0],['Website',125,0],['Google',91,0],['None',53,47.17],['Existing Franchisee',29,10.34]],Internet:[['Company Website',2404,0.54],['PRO Website',125,0],['AB Website',19,0],['Others',8,0],['Franchiseopportunities.com',1,0]]};
 const sq2=(v,m)=>Math.max(4,Math.sqrt(v)/Math.sqrt(m)*112);
 function vbars(el,rows,pre,sel){el.innerHTML=rows.map((o,i)=>`<button class="vb" id="${pre}${i}" aria-label="${o[0]}" title="${o[0]}: ${o[1]} leads, ${o[2]}% close rate"><b class="r">${o[2]?o[2].toFixed(2)+'%':''}</b><small class="n">${o[1].toLocaleString()}</small><span style="height:${sq2(o[1],rows[0][1])}px;${sel!=null&&sel!==i?'opacity:.35':''}"></span><em>${o[0]}</em></button>`).join('')}
 function renderSrc(sel){vbars($('#srcChart'),SRC,'sc',sel);vbars($('#srcDet'),sel==null?SDET.all:SDET.Internet,'sd');$('#srcDetLbl').textContent=sel==null?'all sources':'Internet';
   const R=[['Internet','',342,107,10,1,1,223,0,'0.00%'],['','Franchiseopportunities.com',1,'','','','','','','0.00%'],['','Others',8,'','','','',7,'','0.00%'],['','Company Website',2404,58,16,'',7,2304,13,'0.54%'],['','PRO Website',125,72,13,'',3,34,'','0.00%'],['','AB Website',19,4,1,'','',14,'','0.00%']];
-  $('#srcT').innerHTML='<tr><th>Lead Source</th><th>Lead Source Detail</th><th>Total Leads</th><th>New Lead</th><th>Attempt to Contact</th><th>Discovery Call set</th><th>Qualifying</th><th>Dead Lead</th><th>Closed Lead</th><th id="srcCR">Close Rate</th></tr>'+R.map((r,i)=>`<tr id="srr${i}">${r.map((v,j)=>`<td${j===9?` id="src${i}"`:''}>${j===9?`<b>${v}</b>`:v}</td>`).join('')}</tr>`).join('')}
+  $('#srcT').innerHTML='<tr><th rowspan="2">Lead Source</th><th rowspan="2">Lead Source Detail</th><th rowspan="2">Total Leads</th><th colspan="6">CURRENT STATUS (LEAD COUNT)</th><th rowspan="2" id="srcCR">Close Rate</th></tr><tr><th>New Lead</th><th>Attempt to Contact</th><th>Discovery Call set</th><th>Qualifying</th><th>Dead Lead</th><th>Closed Lead</th></tr>'+R.map((r,i)=>`<tr id="srr${i}">${r.map((v,j)=>`<td${j===9?` id="src${i}"`:''}>${j===9?`<b>${v}</b>`:v}</td>`).join('')}</tr>`).join('')}
 function la(m){view('vLa');['ov','own','tl','src'].forEach(x=>$('#la'+x[0].toUpperCase()+x.slice(1)).hidden=x!==m);[...$('#vm').querySelectorAll('button')].forEach(b=>b.classList.toggle('on',b.dataset.m===m));
-  $('#laPage').textContent={ov:'Overview',own:'Owner Performance',tl:'Activity Timeline | Status Duration',src:'Lead Sources | Source Performance'}[m]}
+  $('#laPage').textContent={ov:'Overview | Dashboard Overview',own:'Owner Performance | Overview',tl:'Activity Timeline | Status Duration',src:'Lead Sources | Source Performance'}[m]}
 function fso(p){view('vFso');$('#fsoMain').hidden=p!=='main';$('#fsoKill').hidden=p!=='kill';$('#fsoPage').textContent=p==='main'?'Performance By Status':'Killed Leads by Reason'}
-function anReset(){renderSB(false);$('#fsoView').value='Lead Status';renderOwn(null);renderTl(false,false);$('#tlCols').value='Lead Owner';$('#tlSt').textContent='(All) ▾';['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=true);document.querySelectorAll('.tlo').forEach(x=>x.checked=true);renderSrc(null);la('ov');fso('main');['fnMenu','fnExp','tocMenu','tlStDd','sdAttr'].forEach(x=>$('#'+x).hidden=true)}
+function anReset(){renderSB(false);$('#ownDrill').hidden=true;$('#fsoView').value='Lead Status';renderOwn(null);renderTl(false,false);$('#tlCols').value='Lead Owner';$('#tlHist').classList.add('on');$('#tlDur').classList.remove('on');$('#tlSt').textContent='(All) ▾';['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=true);document.querySelectorAll('.tlo').forEach(x=>x.checked=true);renderSrc(null);la('ov');fso('main');['fnMenu','fnExp','tocMenu','tlStDd','sdAttr'].forEach(x=>$('#'+x).hidden=true)}
 const toAn=[['Open <b>Analytics</b> from the Control Panel',async id=>{await click('#rlAn','Analytics',id);view('vAn');await wait(300,id)}]];
 const toFso=[...toAn,['Open the <b>Franchise Sales Optimization</b> dashboard',async id=>{await click('#dFso','Franchise Sales Optimization',id);fso('main');await wait(300,id)}]];
 const toLa=[...toAn,['Open the <b>Lead Activity</b> dashboard',async id=>{await click('#dLa','Lead Activity',id);la('ov');await wait(300,id)}]];
@@ -844,11 +892,11 @@ Object.assign(G,{
   ['Compare <b>total leads and close rate</b> by owner',id=>point('#ownChart','Volume vs. close rate',id)],
   ['Read <b>Current Status Distribution</b>: where each rep’s leads are now',id=>point('#ownT','Status counts per owner',id)],
   ['Select a rep’s bar to filter the whole view to that owner',async id=>{await click('#ob2','Michael Brooks',id);renderOwn(2);await wait(300,id)}],
-  ['Click any count to see the specific leads',async id=>{await click('#oc0_0','282 leads in New Lead',id);openShow('owner');SD.cols.add('name');SD.cols.add('last');renderSD();await wait(400,id)}],
-  ['Check the rep’s <b>Close Rate</b> at the end of the row',async id=>{modal(null);await point('#ocr0','Close rate',id)}]]},
+  ['Click any count to see the specific leads',async id=>{await click('#oc0_0','282 leads in New Lead',id);$('#odT').innerHTML='<tr><th>Lead</th><th>Division</th><th>Lead Owner</th><th>Email</th><th>Lead Source</th><th>Lead Source Detail</th></tr>'+[['Ashley Parker','Import','None'],['Ryan Collins','Candidate Coach','None'],['Lauren Hughes','Import','None'],['Nathan Reed','FranDev','None'],['Megan Sullivan','Candidate Coach','None'],['Tyler Bennett','Search Engine','Google']].map(r=>`<tr><td><a style="color:#17669B;font-weight:600">${r[0]}</a></td><td>No Division Assigned</td><td>Michael Brooks</td><td>${r[0].toLowerCase().replace(' ','.')}@example.com</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');show('#ownDrill');await point('#ownDrill','The leads behind that count',id)}],
+  ['Check the rep’s <b>Close Rate</b> at the end of the row',async id=>{show('#ownDrill',false);await point('#ocr0','Close rate',id)}]]},
  timeline:{intro:'<b>Activity Timeline</b> shows how long each lead has been in every status:',steps:[...toLa,
   ['Choose the <b>Activity Timeline</b> view',async id=>{await click('#vmTl','Activity Timeline',id);la('tl');await wait(300,id)}],
-  ['Open <b>Status Duration</b>',id=>click('#tlDur','Status Duration',id)],
+  ['Open <b>Status Duration</b>',async id=>{await click('#tlDur','Status Duration',id);$('#tlDur').classList.add('on');$('#tlHist').classList.remove('on')}],
   ['Add <b>Lead</b> to the columns',async id=>{await pick('#tlCols','Lead, Lead Owner','Select Columns To Display',id);renderTl(true,false);await wait(300,id)}],
   ['Filter the statuses you want to review',async id=>{await click('#tlSt','Select Lead Status',id);show('#tlStDd');await click('#tlAllL','Clear (All)',id);['tlAll','tlNew','tlAtt'].forEach(x=>$('#'+x).checked=false);document.querySelectorAll('.tlo').forEach(x=>x.checked=false);await click('#tlNL','New Lead',id);$('#tlNew').checked=true;await click('#tlAC','Attempt to Contact',id);$('#tlAtt').checked=true}],
   ['Click <b>OK</b>',async id=>{await click('#tlOk','OK',id);show('#tlStDd',false);$('#tlSt').textContent='New Lead, Attempt to Co… ▾';renderTl(true,true);await wait(300,id)}],
@@ -870,25 +918,65 @@ Object.assign(G,{
   ['Click a count to see the specific leads',async id=>{await click('#kc00','42 leads',id);openShow('kill');SD.cols.add('name');renderSD();await point('#sdT','Exportable to Excel or CSV',id)}]]}
 });
 
-const RULES=[
- ['drill',/drill|show data|behind (a|the|this|that|any) ?(number|metric|chart|widget|total)|underlying|individual leads|export|exportar|\bcsv\b|excel|desglos|detalle de/],
- ['kill',/kill|dead lead|lost leads|why .*(die|dying|lost)|kill reason|perdid|pierde|muert|descartad/],
- ['followup',/stall|stuck|follow.?up|not (been )?(contacted|worked|updated)|last update|no activity|estancad|seguimiento|sin contactar/],
- ['timeline',/timeline|how long|days in (each |a |every )?status|status (duration|history)|time in (the )?pipeline|cu[aá]nto tiempo/],
- ['source',/\bsources?\b|channel|ad spend|\broi\b|marketing (performance|channel)|fuente|canal/],
- ['owner',/owner performance|\breps?\b|sales rep|coach|report card|by owner|per owner|team performance|vendedor|desempe/],
- ['drill',/analytic|dashboard|\bfso\b|report|metric|funnel|an[aá]litica|tablero/],
- ['sig',/signature|firma/],['notif',/notif|email alert|reminder emails?|stop (getting|receiving)|alertas|correos|emails? (i|we) (get|receive)/],['startup',/startup|start-?up|landing|start page|home ?page|default (page|module)|opens? first|when i (log|sign) in|p[aá]gina (de )?inicio|al (iniciar|entrar)/],
- ['createTask',/((create|add|assign|new|log|make|give|send|crear|asign|nueva|agregar|dar).*(task|tarea))|((task|tarea|to-?do).*(create|assign|crear|asign))|((give|send|assign|asign).*to-?do)/],
- ['viewTasks',/task|tarea|to-?do/],['cal',/calendar|meeting|appointment|\bevent|schedule|calendario|reuni[oó]n|cita|evento/],
- ['assist',/assist|\bai\b|chat ?bot|asistente|virtual|\bia\b/],['search',/search|find .*(document|resource|file|checklist|guide)|document|resource|recurso|archivo|busc/],
- ['nav',/navigat|move between|main areas|control panel|get around|areas|menu|naveg|location selector|switch location|[aá]reas/]];
-function intent(q){q=q.toLowerCase();for(const [k,r] of RULES)if(r.test(q))return k;return null}
+/* ---------- question matcher: weighted synonyms EN/ES, light stemming, typo tolerance ---------- */
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’'`]/g,'').replace(/[^a-z0-9ñ\s-]/g,' ').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const stem=w=>{if(w.length<=3)return w;
+  for(const [suf,rep] of [['ings',''],['ing',''],['ies','y'],['ied','y'],['ed',''],['es',''],['s',''],['aciones','ar'],['acion','ar'],['ando','ar'],['iendo','er'],['ados','ar'],['adas','ar'],['ado','ar'],['ada','ar']])
+    if(w.endsWith(suf)&&w.length-suf.length>=3)return w.slice(0,-suf.length)+rep;return w};
+const STOP=new Set('how do does did i we you can could would should where what which who when why is are am the a an to my our me in on of for at it this that with from by be get see show use using want need help please there any some all one way find tell know like just or and if as about into up out then than so its your their them us able lead leads platform portal prospect prospecto candidate candidato franchisee franquiciado como donde que cual cuales quien cuando por porque es son el la los las un una unos unas mi mis tu su sus de del en para con al lo se puedo puede hago hacer ver quiero necesito ayuda favor hay algun alguna esto eso este esta me te nos y o si a'.split(' '));
+const KB={
+ nav:{p:['control panel','main areas','move between','get around','side menu','left menu','top bar','top ribbon','location selector','switch location','change location','select location','quick links','platform overview','find my way','new to the platform','first time','three areas','main sections','how is the portal organized','side bar','left side','resource area','different store','other store','pick a store','para que sirve','cada seccion','where do i start','where to start','me muevo','moverme por','como me muevo','check alerts','check my alerts','where are my notifications','bell icon','command center','resource center','go to operations','the menu','where is the menu','basics of the platform','otra tienda','panel de control','menu lateral','areas principales','cambiar de ubicacion','seleccionar ubicacion','barra superior','primera vez'],
+  w:{section:2,seccion:2,organized:2,organize:2,organizado:2,muevo:2.5,mover:2,navigate:3,navigation:3,navegar:3,navego:3,navega:3,navegacion:3,menu:1.5,sidebar:2.5,area:1.5,panel:1.5,location:1.5,ubicacion:2,tienda:1.5,store:0.8,around:1,tour:2,recorrido:2,layout:1.5,orient:2,bell:1.5,campana:1.5,overview:1,ribbon:2,command:1,center:0.5,operations:1.5,operacion:1.5,interface:1.5,interfaz:1.5,basic:1,basico:1,lost:0.5,perdido:0.5}},
+ startup:{p:['after logging in','after i log in','which page','que pagina','se abra primero','abra primero','abre primero','load when','loads first','when i sign in','al entrar','startup page','start up page','start page','landing page','default page','default module','opens first','open first','first page','home page','homepage','when i log in','when i sign in','after login','pagina de inicio','pagina inicial','al iniciar sesion','al entrar','modulo predeterminado','pagina principal'],
+  w:{primero:1.5,first:1.2,startup:3,startpage:3,landing:2.5,default:1.5,predeterminar:2,inicio:1.5,login:1.5,homepage:2.5}},
+ sig:{p:['contact info','contact information','bottom of every email','bottom of my email','end of my emails','al final de mis correos','email signature','e mail signature','sign my emails','sign off','firma de correo','firma del correo','firma de email'],w:{footer:2.5,signature:3,firma:3,signoff:2}},
+ notif:{p:['emailing me','stop the emails','stop sending','turn off notifications','turn on notifications','turn off alerts','turn on alerts','email alerts','stop emails','stop getting','stop receiving','reminder emails','too many emails','unsubscribe','dejar de recibir','correos de aviso','alertas por correo','desactivar notificaciones'],
+  w:{emailing:2,apago:2,apagar:2,notification:3,notificar:3,notificacion:3,notify:2.5,unsubscribe:3,mute:2.5,silenciar:2.5,avisos:2,aviso:2,alert:1.2,alerta:1.2,emails:1,correos:1,spam:2}},
+ createTask:{p:['create a task','create task','new task','add a task','add task','assign a task','assign task','log a task','to do','todo','delegate','follow up task','reminder task','dejo una tarea','dejarle una tarea','hand off','job to','make a task','task for','something to do','give someone','poner una tarea','ponerle una tarea','crear tarea','crear una tarea','nueva tarea','asignar tarea','asignar una tarea','agregar tarea','agregar una tarea','delegar'],
+  w:{encargo:3,encargar:3,encomendar:3,asignarle:2.5,handoff:3,remind:2.2,recordar:1.8,recordatorio:1.8,coworker:1.5,colleague:1.5,teammate:1.5,companero:1.5,ponerle:1.5,task:1.2,tarea:1.2,assign:2.5,asignar:2.5,asigno:2.5,asigna:2.5,create:1.2,crear:1.2,creo:1.2,add:1,agregar:1,new:0.6,nueva:0.6,delegate:3,delegar:3,responsibility:2,responsable:2,give:0.8,dar:0.5}},
+ viewTasks:{p:['work in progress','working on','in progress','lo que esta pendiente','close out my','still open','on my plate','close out','to do list','cerrar una tarea','termino una tarea','complete a task','complete task','mark complete','mark as complete','mark as done','finish a task','close a task','task status','filter tasks','filter my tasks','my tasks','team tasks','completed tasks','open tasks','pending tasks','overdue tasks','find a task','see my tasks','view tasks','change status','update a task','task list','marcar como completada','completar tarea','completar una tarea','tareas pendientes','mis tareas','filtrar tareas','ver tareas','tareas completadas','cambiar estado'],
+  w:{plate:2,termino:2,task:1.6,tarea:1.6,complete:2,completed:2,completar:2,completada:2,done:2,finish:2,terminar:2,terminada:2,filter:1.5,filtrar:1.5,pending:1.5,pendiente:1.5,overdue:2,vencida:2,status:0.6,estado:0.6,mine:1,team:0.6,update:0.8,actualizar:0.8,process:1,list:0.6}},
+ cal:{p:['todo el dia','reserve time','set up a call','schedule a call','book a call','training session','next week','show me as busy','all day','block time','block my time','book a meeting','set up a meeting','schedule a meeting','add an event','create an event','on the calendar','agendar una cita','agendar una reunion','crear un evento','crear una reunion'],
+  w:{programo:2.5,programar:2.5,junta:3,webinar:2.5,call:1.2,session:1.5,monday:1.5,tuesday:1.5,wednesday:1.5,thursday:1.5,friday:1.5,lunes:1.5,martes:1.5,miercoles:1.5,jueves:1.5,viernes:1.5,bloquear:2,bloqueo:2,calendar:3,calendario:3,meeting:3,meet:1.5,reunion:3,appointment:3,cita:3,event:3,evento:3,schedule:2.2,agendar:3,agenda:2,book:1.5,reservar:1.5,invite:2,invitar:2,attendee:2,participante:2,recurring:2,recurrente:2,busy:1.5,ocupado:1.5}},
+ search:{p:['marketing materials','press release','where can i get','where do i get','donde encuentro','donde estan los','universal search','search bar','search for','look for','look up','find a document','find a file','find documents','find resources','find a resource','find a checklist','find a playbook','copy the link','copy link','buscar un documento','buscar documentos','buscar un archivo','barra de busqueda','buscador'],
+  w:{material:2,template:2,plantilla:2,form:1.5,formulario:1.5,brochure:2,flyer:1.5,search:2.6,buscar:2.6,busco:2.6,busca:2.6,document:2.2,documento:2.2,file:1.2,archivo:2.2,resource:2.2,recurso:2.2,library:1.6,biblioteca:1.6,checklist:2,playbook:2,manual:2,guide:1,guia:1,pdf:2,download:1.6,descargar:1.6,preview:1.6,folder:1.8,carpeta:1.8,keyword:1.5}},
+ assist:{p:['ai assist','link assist','virtual assistant','ask ai','ask the ai','chat bot','asistente virtual','inteligencia artificial','preguntarle a la ia'],
+  w:{assist:2.6,assistant:2.6,asistente:2.6,ai:2.6,ia:2.6,chatbot:3,bot:2,frannie:3,chat:1.4,gpt:2}},
+ drill:{p:['make up this number','which leads make','this number','names behind','records behind','behind a chart','behind the chart','behind a percentage','behind the percentage','quienes son','who are the','show data','drill down','behind the number','behind a number','behind the numbers','behind this number','underlying data','raw data','add data','lead name','individual leads','export to excel','export data','export the','download the data','ver los datos','detras del numero','datos detras'],
+  w:{behind:2,record:1.5,percentage:1,chart:1.2,grafico:1.2,drill:3,export:2.6,exportar:2.6,excel:2,csv:2.6,spreadsheet:2,hoja:1,dashboard:1.2,tablero:1.2,analytic:1.2,analitica:1.2,analisis:1,report:1.6,reporte:1.6,informe:1.6,metric:1.2,metrica:1.2,number:1,numero:1,widget:2,funnel:1.6,embudo:1.6,fso:2.5,desglosar:3,desglose:3,detalle:1,underlying:2}},
+ followup:{p:['waiting for a call','call first','should call','nobody call','nobody called','did nobody','went quiet','gone quiet','not moving','no se han actualizado','sin actualizar','no han avanzado','call back','calling back','not calling','nobody has touched','no one has touched','sin actividad','llevan mucho','mucho tiempo sin','follow up','foll up','not been updated','not updated','long time','not contacted','not been contacted','havent been contacted','no activity','last update','last updated','last contacted','going cold','need attention','needs attention','sitting too long','stuck leads','stalled leads','stalled deals','sin seguimiento','sin contactar','leads estancados','leads atascados','requieren atencion','no han sido contactados'],
+  w:{waiting:2,quiet:2,actualizado:1.5,touch:2,touched:2.5,month:0.8,follow:2,stall:3,stalled:3,stuck:3,followup:3,seguimiento:3,estancar:3,estancado:3,atascar:3,atascado:3,idle:2.5,cold:1.6,frio:1.6,inactive:2.5,inactivo:2.5,neglect:2.5,oldest:1.6,untouched:2.5,forgotten:2,olvidado:2,abandon:2,abandonado:2,prioritize:1.5,priorizar:1.5}},
+ owner:{p:['sales team','leads assigned','most leads','one rep','reps pipeline','compare my salespeople','compare my reps','closes the most','sells the most','is doing','doing with','vende mas','vende menos','quien de mi equipo','which rep','which reps','owner performance','rep performance','sales rep','sales reps','report card','by owner','per owner','each owner','team performance','each rep','one on one','compare reps','compare owners','desempeno de vendedores','desempeno del equipo','por vendedor','por asesor','cada vendedor'],
+  w:{evaluate:2,evaluar:2,salespeople:2.6,underperform:2.5,comparo:1.5,comparar:1.5,owner:2,rep:2.6,salesperson:2.6,seller:2,coach:3,coaching:3,vendedor:2.6,asesor:2,ejecutivo:1.5,team:1,equipo:1,performance:1.6,desempeno:1.6,rendimiento:1.6,leaderboard:3,ranking:2,accountability:2,productivity:2,productividad:2}},
+ timeline:{p:['take to close','days to close','cuanto tarda','en cerrarse','status changes','history of status','se demoran','how much time','spend in','spent in','cuantos dias','que tanto tiempo','activity timeline','how long','days in status','days in each status','time in status','time in each status','status duration','status history','time in the pipeline','time spent','cuanto tiempo','dias en cada estado','dias en el estado','historial de estados','tiempo en cada estado'],
+  w:{tarda:2.5,demoran:2.5,demora:2.5,tardan:2.5,avanzar:1.5,etapa:1.5,stage:1,timeline:3,duration:2.6,duracion:2.6,history:1.4,historial:2,days:1.4,dias:1.4,velocity:2,velocidad:2,aging:2.5,antiguedad:2.5,tiempo:1.4,long:1}},
+ source:{p:['social media','redes sociales','worth the money','is it worth','trade show','trade shows','worth it','vale la pena','invertir en','spend money','lead source','lead sources','marketing channel','ad spend','cost per lead','source performance','where leads come from','leads come from','come from','close rate','where do leads come from','where our leads come from','best channel','close rate by source','fuente de leads','fuentes de leads','origen de los leads','de donde vienen'],
+  w:{money:1,trade:1.5,invertir:2,source:3,fuente:3,origen:2.5,channel:2.6,canal:2.6,marketing:2,roi:3,campaign:2,campana:2,budget:2,presupuesto:2,inversion:2,invest:2,conversion:1.5,convert:1.5,convierte:1.5,convierten:1.5,internet:1,referral:2,referido:2,website:1,facebook:1.5,google:1,advertising:2,publicidad:2,tradeshow:2}},
+ kill:{p:['stop responding','stopped responding','no responden','perdemos prospectos','killed leads','dead leads','lost leads','why leads die','why do leads die','why are leads','kill reason','kill reasons','drop out','drop off','leads perdidos','leads muertos','por que se pierden','razones de perdida','leads descartados'],
+  w:{unresponsive:2,responding:1.5,perdemos:2.4,kill:3,killed:3,dead:3,lost:2.4,lose:2.4,losing:2.4,die:2.4,dying:2.4,reason:1.5,razon:1.5,churn:2,drop:1.5,dropout:2,perder:2.4,pierden:2.4,pierde:2.4,perdido:2.4,muerto:3,descartar:2.4,descartado:2.4,rejected:1.5}}
+};
+/* compile */
+const KC={};for(const [k,v] of Object.entries(KB)){const m=new Map();for(const [t,x] of Object.entries(v.w)){const st=stem(norm(t));m.set(st,Math.max(x,m.get(st)||0))}KC[k]={p:v.p.map(norm),w:m}}
+const VOCAB=[...new Set(Object.values(KC).flatMap(v=>[...v.w.keys()]))].filter(t=>t.length>=4);
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}return d[a.length][b.length]}
+const ALIAS={descargo:'download',descarga:'download',tsk:'task',tsks:'task',dril:'drill',mett:'meet',kil:'kill',kiled:'kill',calender:'calendar',notifcation:'notification',signture:'signature',serch:'search',seach:'search',asistent:'assistant',timline:'timeline',stalld:'stall'};
+function fix(t){if(ALIAS[t])return stem(ALIAS[t]);if(t.length<5)return t;for(const v of Object.values(KC))if(v.w.has(t))return t;let best=t,bd=9;for(const v of VOCAB){if(v.length<5)continue;const d=lev(t,v);if(d<bd){bd=d;best=v}}return bd<=(t.length>=8?2:1)?best:t}
+function scoreAll(q){const n=' '+norm(q)+' ';const toks=n.trim().split(' ').filter(t=>t&&!STOP.has(t)).map(t=>fix(stem(t)));const sc={};
+  for(const [k,v] of Object.entries(KC)){let s=0;const used=new Set();
+    for(const ph of v.p)if(n.includes(' '+ph+' ')){s+=3;ph.split(' ').forEach(w=>used.add(stem(w)))}
+    for(const t of toks)if(!used.has(t)&&v.w.has(t))s+=v.w.get(t);
+    sc[k]=s}
+  return sc}
+function intent(q){const sc=scoreAll(q);let bk=null,bs=0;for(const [k,s] of Object.entries(sc))if(s>bs||(s===bs&&s>0&&bk==='nav')){bs=s;bk=k}return bs>=1.5?bk:null}
+function suggest(q){const sc=scoreAll(q);return Object.entries(sc).filter(([,v])=>v>=0.6).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k])=>k)}
+
+
+const GT={nav:'Move between the main areas',startup:'Change your startup page',sig:'Add an email signature',notif:'Turn notifications on or off',createTask:'Create and assign a task',viewTasks:'Filter and complete tasks',cal:'Create a calendar meeting, appointment or event',search:'Find documents with Universal Search',assist:'Ask AI Assist a question',drill:'See the leads behind a number (Show Data)',followup:'Find stalled leads that need follow-up',owner:'Review a sales rep’s performance',timeline:'See how long leads stay in each status',source:'Compare lead sources and close rates',kill:'Understand why leads are killed'};
 
 /* ---------- flow ---------- */
 const log=$('#log');
 function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
-function notFound(q){$('#nfQ').textContent=q;$('#nfSupport').href='mailto:helpdesk@franconnect.com?subject='+encodeURIComponent('Help request: '+q)+'&body='+encodeURIComponent('Hi Support team,\n\nI could not find a guide for this question:\n\n"'+q+'"\n\nCould you help me?\n\nThanks!');$('#nfw').hidden=false;$('#nfRetry').focus()}
+function notFound(q){$('#nfQ').textContent=q;const sg=suggest(q);$('#nfDym').hidden=!sg.length;$('#nfDymL').innerHTML=sg.map(k=>`<button type="button" data-k="${k}">${GT[k]} →</button>`).join('');$('#nfT').textContent=sg.length?'Did you mean one of these?':'We don’t have a guide for this yet';$('#nfKwT').hidden=$('#nfKw').hidden=!!sg.length;$('#nfThx').hidden=!!sg.length;$('#nfSupport').href='mailto:helpdesk@franconnect.com?subject='+encodeURIComponent('Help request: '+q)+'&body='+encodeURIComponent('Hi Support team,\n\nI could not find a guide for this question:\n\n"'+q+'"\n\nCould you help me?\n\nThanks!');$('#nfw').hidden=false;$('#nfRetry').focus()}
 function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').hidden=false;cur.hidden=false}
 function goHome(){run++;paused=false;instant=false;G0=null;updPlayer();hide();reset();$('#app').hidden=true;$('#dock').hidden=true;cur.hidden=true;$('#landing').hidden=false;log.innerHTML='';$('#landQ').value='';$('#landQ').focus()}
 let G0=null;
@@ -911,8 +999,8 @@ async function playFrom(n){
     if(!G0.said){G0.said=true;say('Done ✓ Use the player to watch it again or jump to any step, or ask another question below.')}
   }catch(e){if(e!=='stop')console.error(e)}finally{if(id===run)instant=false}
 }
-async function ask(text){
-  const k=intent(text);
+async function ask(text,force){
+  const k=force||intent(text);
   if(!k){notFound(text);return}
   const fromLanding=!$('#landing').hidden;const id=++run;hide();paused=false;
   if(fromLanding)openApp();
@@ -931,11 +1019,13 @@ $('#spd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('#hHome').addEventListener('click',goHome);$('#hLogo').addEventListener('click',goHome);
 $('#nfRetry').addEventListener('click',()=>{$('#nfw').hidden=true;(!$('#landing').hidden?$('#landQ'):$('#q')).focus()});
 $('#kws').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.dataset.q)});
+$('#nfDymL').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#nfw').hidden=true;ask($('#nfQ').textContent,b.dataset.k)}});
 $('#nfKw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('#nfw').hidden=true;ask(b.dataset.q)}});
 $('#nfw').addEventListener('click',e=>{if(e.target.id==='nfw')$('#nfw').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#nfw').hidden=true});
 addEventListener('resize',()=>{if(!target)hide()});
 $('#rlAn').addEventListener('click',()=>{if(!target)view('vAn')});
+$('#fsoClose').addEventListener('click',()=>{if(!target)view('vAn')});$('#laClose').addEventListener('click',()=>{if(!target)view('vAn')});
 $('#pPlay').addEventListener('click',()=>{if(!G0)return;if(G0.done){playFrom(0);return}paused=!paused;updPlayer()});
 $('#pRestart').addEventListener('click',()=>{if(G0)playFrom(0)});
 const barStep=e=>{const r=$('#pBar').getBoundingClientRect();const n=G[G0.k].steps.length;const f=Math.max(0,Math.min(.999,(e.clientX-r.left)/r.width));return {j:Math.floor(f*n),x:e.clientX-r.left,w:r.width}};
