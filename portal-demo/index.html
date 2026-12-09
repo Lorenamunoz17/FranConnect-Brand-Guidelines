@@ -12,9 +12,9 @@
 /* VOICE: a shipped portal, reproduced from the training videos, unbranded; the guide is calm and friendly.
    IDEA: an in-app guided tour — the portal itself is the picture, a ghost cursor acts out each answer with orange highlight boxes.
    PICTURE: landing = one large question box with suggested questions; app = white header, navy control panel, page, chat dock.
-   COLOUR and TYPE: white header, navy #0a1f5c rail with yellow #f5c400 icons, blue #1a8fd6 tabs and buttons, orange highlights; Montserrat.
+   COLOUR and TYPE: white header, navy #0a1f5c rail with FranConnect Orange #E07300 icons, blue #1a8fd6 tabs and buttons, orange highlights; Montserrat.
    LAYOUT: header always on top; landing stacks hero, topic cards, how-it-works; app = rail + page + dock; stacks on phones. */
-:root{color-scheme:light;--bg:#f4f5f7;--ink:#2b2f36;--mute:#767b84;--line:#e3e5e9;--navy:#0a1f5c;--yel:#f5c400;--blue:#1a8fd6;--link:#1f7fc4;--btn:#4a7fd4;--orange:#E07300;--soft:#eef4fa}
+:root{color-scheme:light;--bg:#f4f5f7;--ink:#2b2f36;--mute:#767b84;--line:#e3e5e9;--navy:#0a1f5c;--yel:#E07300;--vivid:#FF7F0B;--blue:#1a8fd6;--link:#1f7fc4;--btn:#4a7fd4;--orange:#E07300;--soft:#eef4fa}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Montserrat,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column}
@@ -84,7 +84,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .topics{max-width:1100px;margin:0 auto;padding:10px max(5vw,16px) 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
 .tp{background:#fff;border-radius:10px;box-shadow:0 1px 3px #00000014;padding:16px 18px}
 .tp h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;color:#14203f}
-.tp h3 i{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:var(--navy);font-style:normal}
+.tp h3 i{width:30px;height:30px;border-radius:50%;background:var(--yel);display:grid;place-items:center;color:#fff;font-style:normal}
 .tp button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 0;color:var(--link);font-size:14px;border-top:1px solid var(--line)}
 .tp button:hover{text-decoration:underline}
 .how{max-width:1100px;margin:0 auto 40px;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -108,9 +108,10 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .shell{flex:1;position:relative;overflow:hidden;display:flex}
 .rail{position:absolute;left:0;top:0;bottom:0;width:46px;background:var(--navy);z-index:12;transition:width .25s;overflow:hidden;padding-top:12px}
 .rail.open{width:210px;box-shadow:6px 0 20px #0003}
-.rl{display:flex;align-items:center;gap:12px;padding:6px 7px;border:0;background:none;color:var(--yel);width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
+.rl{display:flex;align-items:center;gap:12px;padding:6px 7px;border:0;background:none;color:#ff9a3c;width:100%;text-align:left;font-weight:600;font-size:13px;text-transform:uppercase;white-space:nowrap}
 .rl i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none}
-.rl.on i{background:var(--yel);color:var(--navy)}
+.rl.on i{background:var(--yel);color:#fff}
+.rl:hover i{background:#ffffff1a}.rl.on:hover i{background:var(--vivid)}
 .rl span{opacity:0;transition:opacity .2s}
 .rail.open .rl span{opacity:1}
 .wrap{flex:1;position:relative;overflow:hidden;display:flex;margin-left:46px}
@@ -128,7 +129,7 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lbtn{height:28px;border:0;border-radius:3px;background:var(--btn);color:#fff;padding:0 10px;font-size:12px}
 .bbtn{height:38px;border:0;border-radius:3px;background:var(--blue);color:#fff;padding:0 22px;font-weight:600;text-transform:uppercase;font-size:13px}
 .wbtn{height:38px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--blue);padding:0 18px;font-weight:600;text-transform:uppercase;font-size:13px}
-.ybtn{height:30px;border:0;border-radius:3px;background:var(--yel);color:#333;padding:0 12px;font-size:12px}
+.ybtn{height:30px;border:0;border-radius:3px;background:var(--yel);color:#fff;padding:0 12px;font-size:12px;font-weight:600}.ybtn:hover{background:var(--vivid)}
 table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:#333}
 td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;text-align:left;font-size:12px}
 .fld{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}
@@ -198,7 +199,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .cal{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:14px}
 .slots div{display:grid;grid-template-columns:80px minmax(0,1fr);border-bottom:1px solid var(--line);height:26px;font-size:11px;color:#555}
 .slots div span{padding:5px 8px;border-right:1px solid var(--line)}
-.ev{background:#dff4f7;color:#15806f;font-size:11.5px;padding:4px 8px;margin:1px 0;border-left:3px solid #2bb3b1}
+.ev{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#dff4f7;color:#15806f;font-size:11.5px;padding:4px 8px;margin:1px 0;border-left:3px solid #2bb3b1}
 .mini{font-size:11px;text-align:center}.mini b{display:block;background:#e9ebee;padding:4px;margin-bottom:4px}
 .mini div{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.mini span{padding:3px 0}.mini .h{background:#dff4d7;border:1px solid #9fd38f}
 .cform{padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
@@ -581,8 +582,8 @@ const G={
   ['Zoom, scroll or <b>download</b>, then close with <b>X</b>',async id=>{await point('#pvDl','Download',id);await click('#pvClose','Close',id);show('#pv',false)}]]}
 };
 const RULES=[
- ['sig',/signature|firma/],['notif',/notif|email alert|alertas por correo|emails? (i|we) (get|receive)/],['startup',/startup|start-?up|landing|start page|home ?page|default (page|module)|p[aá]gina (de )?inicio/],
- ['createTask',/((create|add|assign|new|log|make|crear|asignar|nueva|agregar).*(task|tarea))|((task|tarea).*(create|assign|crear|asignar))/],
+ ['sig',/signature|firma/],['notif',/notif|email alert|reminder emails?|stop (getting|receiving)|alertas|correos|emails? (i|we) (get|receive)/],['startup',/startup|start-?up|landing|start page|home ?page|default (page|module)|opens? first|when i (log|sign) in|p[aá]gina (de )?inicio|al (iniciar|entrar)/],
+ ['createTask',/((create|add|assign|new|log|make|give|send|crear|asign|nueva|agregar|dar).*(task|tarea))|((task|tarea|to-?do).*(create|assign|crear|asign))|((give|send|assign|asign).*to-?do)/],
  ['viewTasks',/task|tarea|to-?do/],['cal',/calendar|meeting|appointment|\bevent|schedule|calendario|reuni[oó]n|cita|evento/],
  ['assist',/assist|\bai\b|chat ?bot|asistente|virtual|\bia\b/],['search',/search|find .*(document|resource|file|checklist|guide)|document|resource|recurso|archivo|busc/],
  ['nav',/navigat|move between|main areas|control panel|get around|areas|menu|naveg|location selector|switch location|[aá]reas/]];
