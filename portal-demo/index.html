@@ -315,21 +315,27 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .pv header{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 16px;background:#021A38;font-size:13px}
 .pv .pg{flex:1;overflow:auto;padding:20px}
 .pv .pg div{background:#fff;max-width:720px;margin:0 auto;padding:30px 40px;min-height:600px}
-.pzone{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:19;width:min(600px,calc(100% - 24px));padding:30px 0 12px;display:flex;flex-direction:column;align-items:center}
-.phandle{height:26px;padding:0 14px;border:0;border-radius:13px 13px 0 0;background:#021A38;color:#C1DBEA;font-size:11px;font-weight:600;box-shadow:0 -2px 10px #0003;position:absolute;bottom:0;transition:opacity .2s}
-.player{width:100%;background:#021A38;color:#fff;border-radius:12px;box-shadow:0 8px 24px #0004;padding:12px 12px 10px;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
-.pzone:hover .player,.pzone.show .player,.pzone:has(:focus-visible) .player{opacity:1;transform:none;pointer-events:auto}
-.pzone:hover .phandle,.pzone.show .phandle,.pzone:has(:focus-visible) .phandle{opacity:0}
-.pbar{position:relative;padding:8px 0;cursor:pointer;margin-bottom:6px}
-.prog{height:4px;background:#134564;border-radius:2px;overflow:hidden;transition:height .15s}.pbar:hover .prog{height:7px}
-.prog i{display:block;height:100%;width:0;background:#E07300;transition:width .3s}
-.ptip{position:absolute;bottom:22px;transform:translateX(-50%);background:#fff;color:#021A38;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 2px 8px #0003}
+.pzone{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:19}
+.pmini{background:linear-gradient(180deg,#134564,#021A38);border:1px solid #ffffff26;border-radius:28px;box-shadow:0 6px 18px #0005;padding:4px;display:flex;flex-direction:column;align-items:center}
+.pexp{width:0;max-height:0;opacity:0;overflow:hidden;transition:width .22s,max-height .22s,opacity .2s}
+.pzone:hover .pexp,.pzone.show .pexp,.pzone:has(:focus-visible) .pexp{width:250px;max-height:70px;opacity:1}
+.pbar{position:relative;padding:10px 6px 6px;cursor:pointer}
+.prog{height:4px;background:#ffffff26;border-radius:2px;overflow:hidden;transition:height .15s}.pbar:hover .prog{height:7px}
+.prog i{display:block;height:100%;width:0;background:#FF7F0B;transition:width .3s}
+.ptip{position:absolute;bottom:24px;transform:translateX(-50%);background:#fff;color:#021A38;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:6px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 2px 8px #0003}
 .pbar:hover .ptip{opacity:1}
-.pc{display:flex;align-items:center;gap:8px}
-.pc button{height:34px;border:0;border-radius:8px;background:#ffffff1a;color:#fff;padding:0 12px;font-weight:600;font-size:12.5px;display:flex;gap:6px;align-items:center}
-.pc button:hover{background:#E07300}
-#pInfo{margin-left:auto;font-size:12px;color:#C1DBEA;white-space:nowrap}
-@media(max-width:600px){.pc button span{display:none}}
+#pInfo{text-align:center;font-size:11px;color:#C1DBEA;white-space:nowrap;padding-bottom:4px}
+.pctl{display:flex;align-items:center;gap:0}
+.pctl button:disabled{opacity:.35!important;cursor:default}
+.pctl button{border:0;display:grid;place-items:center;cursor:pointer;padding:0}
+.pctl svg{width:16px;height:16px}
+.side{width:0;height:34px;opacity:0;overflow:hidden;border-radius:17px;background:#ffffff14;color:#C1DBEA;transition:width .22s,opacity .2s,margin .22s}
+.side:hover{background:#ffffff2b;color:#fff}
+.side.sm svg{width:14px;height:14px}
+.pzone:hover .side,.pzone.show .side,.pzone:has(:focus-visible) .side{width:44px;opacity:1;margin:0 2px}
+.big{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 50% 28%,#FF9A3C 0,#FF7F0B 35%,#E07300 70%,#CA5409 100%);color:#fff;box-shadow:inset 0 1px 0 #ffffff80,0 2px 6px #0004;border:2px solid #ffffff40!important}
+.big svg{width:18px;height:18px}
+.big:hover{filter:brightness(1.08)}
 .toast{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#0B8F48;color:#fff;padding:8px 16px;border-radius:4px;z-index:18;font-weight:600;font-size:12.5px}
 </style>
   <div class="dim" id="dim"></div>
@@ -381,10 +387,14 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
     <div class="pg"><div><h2 style="color:#021A38;margin-top:0">New Owner Checklist</h2><p>Opening a new business is a large task. When the process is divided into small steps it becomes very manageable. This checklist outlines the steps for starting your new franchise.</p><h3>Immediately after initial owner training</h3><p>☐ Apply for a preparer identification number.<br>☐ Complete the application requirements for your state.<br>☐ Apply for any required state, city or local business licenses at least 30 days before opening.</p><h3>Complete in October</h3><p>☐ Participate in scheduled new owner calls.<br>☐ Complete lease negotiations and submit leases to your operations team.</p></div></div></div>
   <div class="toast" id="toast" hidden>Saved successfully</div>
   <div class="pzone" id="player" hidden>
-    <button type="button" class="phandle" id="pHandle" aria-label="Show player controls">▲ Player</button>
-    <div class="player">
-      <div class="pbar" id="pBar" role="slider" aria-label="Jump to a step" tabindex="0"><div class="prog"><i id="pFill"></i></div><span class="ptip" id="pHover"></span></div>
-      <div class="pc"><button type="button" id="pRestart" aria-label="Restart">⏮ <span>Restart</span></button><button type="button" id="pPlay">❚❚ <span>Pause</span></button><span id="pInfo"></span></div>
+    <div class="pmini">
+      <div class="pexp"><div class="pbar" id="pBar" role="slider" aria-label="Jump to a step" tabindex="0"><div class="prog"><i id="pFill"></i></div><span class="ptip" id="pHover"></span></div><div id="pInfo"></div></div>
+      <div class="pctl">
+        <button type="button" class="side sm" id="pRestart" aria-label="Restart" title="Restart"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="side" id="pPrev" aria-label="Previous step" title="Previous step"><svg viewBox="0 0 24 24"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z" fill="currentColor"/></svg></button>
+        <button type="button" class="big" id="pPlay" aria-label="Pause"></button>
+        <button type="button" class="side" id="pNext" aria-label="Next step" title="Next step"><svg viewBox="0 0 24 24"><path d="m3 6 8 6-8 6zM13 6l8 6-8 6z" fill="currentColor"/></svg></button>
+      </div>
     </div>
   </div>
   </div>
@@ -626,12 +636,13 @@ function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').h
 function goHome(){run++;paused=false;instant=false;G0=null;updPlayer();hide();reset();$('#app').hidden=true;$('#dock').hidden=true;cur.hidden=true;$('#landing').hidden=false;log.innerHTML='';$('#landQ').value='';$('#landQ').focus()}
 let G0=null;
 const strip=h=>h.replace(/<[^>]+>/g,'');
+const IC={pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',again:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
 function updPlayer(){const p=$('#player');if(!G0){p.hidden=true;return}p.hidden=false;const n=G[G0.k].steps.length;
-  $('#pPlay').innerHTML=G0.done?'↻ <span>Play again</span>':paused?'▶ <span>Play</span>':'❚❚ <span>Pause</span>';
-  $('#pPlay').setAttribute('aria-label',G0.done?'Play again':paused?'Play':'Pause');
+  const st=G0.done?'again':paused?'play':'pause';$('#pPlay').innerHTML=IC[st];
+  $('#pPlay').setAttribute('aria-label',{again:'Play again',play:'Play',pause:'Pause'}[st]);$('#pPlay').title={again:'Play again',play:'Play',pause:'Pause'}[st];
   $('#pInfo').textContent=G0.done?`Finished · ${n} steps`:`Step ${G0.i+1} of ${n}${paused?' · paused':''}`;
   $('#pFill').style.width=(G0.done?100:G0.i/n*100)+'%';
-}
+  $('#pPrev').disabled=!G0.done&&G0.i===0;$('#pNext').disabled=G0.done||G0.i>=n-1}
 async function playFrom(n){
   const id=++run;paused=false;instant=false;hide();reset();const g=G[G0.k];G0.done=false;G0.i=n;updPlayer();
   G0.lis.forEach((li,j)=>li.className=j<n?'done':'');
@@ -672,7 +683,10 @@ const barStep=e=>{const r=$('#pBar').getBoundingClientRect();const n=G[G0.k].ste
 $('#pBar').addEventListener('click',e=>{if(G0)playFrom(barStep(e).j)});
 $('#pBar').addEventListener('mousemove',e=>{if(!G0)return;const {j,x,w}=barStep(e);const t=$('#pHover');t.textContent=`Step ${j+1}: `+strip(G[G0.k].steps[j][0]);t.style.left=Math.max(70,Math.min(w-70,x))+'px'});
 $('#pBar').addEventListener('keydown',e=>{if(!G0)return;const n=G[G0.k].steps.length;if(e.key==='ArrowRight'){e.preventDefault();playFrom(Math.min(n-1,G0.i+1))}if(e.key==='ArrowLeft'){e.preventDefault();playFrom(Math.max(0,G0.i-1))}});
-$('#pHandle').addEventListener('click',()=>$('#player').classList.toggle('show'));
+$('#pPrev').addEventListener('click',()=>{if(!G0)return;const n=G[G0.k].steps.length;playFrom(G0.done?n-1:Math.max(0,G0.i-1))});
+$('#pNext').addEventListener('click',()=>{if(!G0||G0.done)return;playFrom(Math.min(G[G0.k].steps.length-1,G0.i+1))});
+$('#player').addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!$('#player').classList.contains('show')){e.preventDefault();e.stopPropagation();$('#player').classList.add('show')}},true);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#player'))$('#player').classList.remove('show')});
 reset();
 }
 </script>
