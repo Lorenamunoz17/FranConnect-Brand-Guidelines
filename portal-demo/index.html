@@ -612,6 +612,12 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 .dock{position:relative;transition:height .3s}
 .dock.min{height:0}.dock.min>*:not(.dtog){visibility:hidden}
 .dtog{position:absolute;right:18px;top:-29px;width:38px;height:26px;border:1px solid #CFCDC9;border-bottom:0;border-radius:8px 8px 0 0;background:#fff;color:#021A38;display:grid;place-items:center;cursor:pointer;z-index:25;box-shadow:0 -3px 8px #0000000f}
+.dtog{animation:dpulse 1.8s ease-out infinite;border-color:#E07300;color:#E07300}
+.dtog.seen{animation:none;border-color:#CFCDC9;color:#021A38}
+@keyframes dpulse{0%{box-shadow:0 0 0 0 #E07300aa,0 -3px 8px #0000000f}70%{box-shadow:0 0 0 10px #E0730000,0 -3px 8px #0000000f}100%{box-shadow:0 0 0 0 #E0730000,0 -3px 8px #0000000f}}
+.dtog::after{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#021A38;color:#fff;font:600 11.5px Montserrat,sans-serif;padding:5px 9px;border-radius:5px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dtog:hover::after,.dtog:not(.seen)::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.dtog{animation:none}}
 .dtog:hover{color:#E07300}.dtog svg{transition:transform .3s}.dock.min .dtog svg{transform:rotate(180deg)}
 .cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:min(760px,calc(100% - 40px));background:#021A38e6;color:#fff;font-size:15px;line-height:1.4;padding:9px 18px;border-radius:8px;text-align:center;z-index:18;pointer-events:none;transition:bottom .25s;box-shadow:0 4px 14px #0003}
 .cap b{color:#FFB066}.cap small{display:block;font-size:11px;opacity:.75;margin-bottom:2px;letter-spacing:.5px}
@@ -635,7 +641,7 @@ td a,.lnk{color:var(--link);cursor:pointer;background:none;border:0;padding:0;te
 @media(max-width:700px){.spd{display:none}}
 </style>
 <section class="dock" id="dock" hidden>
-  <button type="button" class="dtog" id="dTog" aria-label="Hide chat" title="Hide chat" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="dtog" id="dTog" aria-label="Hide chat" data-tip="Hide chat for full-screen view + captions" aria-expanded="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="dh"><span>Guided demo · sample data</span></div>
   <div class="log" id="log"></div>
   <form class="dform" id="f"><input id="q" placeholder="Ask another question…" autocomplete="off" aria-label="Your question"><button>Show me</button>
@@ -1050,7 +1056,8 @@ const GT={nav:'Move between the main areas',startup:'Change your startup page',s
 
 /* ---------- flow ---------- */
 const log=$('#log');
-$('#dTog').addEventListener('click',()=>{const d=$('#dock');const m=d.classList.toggle('min');$('#dTog').setAttribute('aria-expanded',String(!m));$('#dTog').title=$('#dTog').ariaLabel=m?'Show chat':'Hide chat';updCap();setTimeout(()=>dispatchEvent(new Event('resize')),320)});
+try{if(localStorage.getItem('fcDtogSeen'))$('#dTog').classList.add('seen'),$('#dTog').dataset.tip='Hide chat'}catch(e){}
+$('#dTog').addEventListener('click',()=>{const d=$('#dock');const m=d.classList.toggle('min');$('#dTog').setAttribute('aria-expanded',String(!m));$('#dTog').classList.add('seen');try{localStorage.setItem('fcDtogSeen','1')}catch(e){}$('#dTog').ariaLabel=m?'Show chat':'Hide chat';$('#dTog').dataset.tip=m?'Show chat':'Hide chat';updCap();setTimeout(()=>dispatchEvent(new Event('resize')),320)});
 function say(html,cls='b'){const m=document.createElement('div');m.className='msg '+cls;m.innerHTML=html;log.append(m);log.scrollTop=log.scrollHeight;return m}
 function notFound(q){$('#nfQ').textContent=q;const sg=suggest(q);$('#nfDym').hidden=!sg.length;$('#nfDymL').innerHTML=sg.map(k=>`<button type="button" data-k="${k}">${GT[k]} →</button>`).join('');$('#nfT').textContent=sg.length?'Did you mean one of these?':'We don’t have a guide for this yet';$('#nfKwT').hidden=$('#nfKw').hidden=!!sg.length;$('#nfThx').hidden=!!sg.length;$('#nfSupport').href='mailto:helpdesk@franconnect.com?subject='+encodeURIComponent('Help request: '+q)+'&body='+encodeURIComponent('Hi Support team,\n\nI could not find a guide for this question:\n\n"'+q+'"\n\nCould you help me?\n\nThanks!');$('#nfw').hidden=false;$('#nfRetry').focus()}
 function openApp(){$('#landing').hidden=true;$('#app').hidden=false;$('#dock').hidden=false;cur.hidden=false}
