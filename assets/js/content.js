@@ -65,7 +65,7 @@ FC.chapters = [
       { id: 'consistency', num: '4.2', title: 'Icon Consistency & Usage', artboard: 19,
         lead: 'Maintain a consistent icon style to ensure clarity and visual cohesion across brand materials.' },
       { id: 'library', num: '4.3', title: 'Icon Library',
-        lead: 'The full set of illustrated icons for the Engage portal. Search by name or topic, filter by category and download any icon as SVG or PNG.' }
+        lead: 'Every FranConnect icon in one place: Style 1 outline icons and Style 2 illustrated icons for the Engage portal. Search by name or topic, filter by style or category, and download any icon as SVG or PNG.' }
     ]
   },
   {

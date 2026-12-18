@@ -98,7 +98,7 @@
         </ol>
         <div class="downloads" data-a="up" style="--i:8">
           <div><h2 class="h-sm">Official brand assets</h2><p class="muted">Vector logos and icons extracted from the master Illustrator file.</p></div>
-          <div class="chips"><a class="chip chip--solid" href="downloads/franconnect-logo-pack.zip" download>${I.dl}Logo pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-icon-pack.zip" download>${I.dl}Icon pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-engage-icons.zip" download>${I.dl}Engage icon library (.zip)</a><a class="chip chip--solid" href="downloads/poppins-font.zip" download>${I.dl}Poppins font (.zip)</a><a class="chip chip--solid" href="downloads/montserrat-font.zip" download>${I.dl}Montserrat font (.zip)</a></div>
+          <div class="chips"><a class="chip chip--solid" href="downloads/franconnect-logo-pack.zip" download>${I.dl}Logo pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-icon-pack.zip" download>${I.dl}Icon pack (.zip)</a><a class="chip chip--solid" href="downloads/franconnect-icon-library.zip" download>${I.dl}Icon library (.zip)</a><a class="chip chip--solid" href="downloads/poppins-font.zip" download>${I.dl}Poppins font (.zip)</a><a class="chip chip--solid" href="downloads/montserrat-font.zip" download>${I.dl}Montserrat font (.zip)</a></div>
         </div>
       </div>
     </section>`;
@@ -421,15 +421,19 @@
   V['iconography/library'] = (s) => {
     const L = window.FC_ICON_LIBRARY || { cats: [], items: [] };
     const count = (c) => L.items.filter((x) => x.cat === c).length;
-    const card = (x, i) => `<button class="lib-card" data-lib="${x.slug}" data-cat="${x.cat}" aria-label="${esc(x.name)} — preview and download"><span class="lib-art"><img src="assets/icon-library/svg/${x.slug}.svg" alt="" loading="lazy" decoding="async" width="160" height="160"></span><span class="lib-name">${esc(x.name)}</span></button>`;
-    return `${head(s, 'Type in the search box or pick a category. Select an icon to preview it and download it as SVG or PNG.')}
+    const card = (x, i) => `<button class="lib-card lib-card--${x.style}" data-lib="${x.slug}" data-cat="${x.cat}" data-style="${x.style}" aria-label="${esc(x.name)} — preview and download"><span class="lib-art"><img src="assets/icon-library/svg/${x.slug}.svg" alt="" loading="lazy" decoding="async" width="160" height="160"></span><span class="lib-name">${esc(x.name)}</span></button>`;
+    return `${head(s, 'Type in the search box or pick a style or category. Select an icon to preview it and download it as SVG or PNG.')}
     <div class="lib" id="lib">
       <div class="lib-bar no-swipe" data-a="up" style="--i:3">
         <label class="lib-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
           <input id="lib-q" type="search" placeholder="Search icons — e.g. support, training" autocomplete="off" spellcheck="false" maxlength="60" aria-label="Search icons">
           <button type="button" class="lib-clear" id="lib-clear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </label>
-        <a class="chip chip--solid lib-all" href="downloads/franconnect-engage-icons.zip" download>${I.dl}Download all ${L.items.length} icons (.zip)</a>
+        <a class="chip chip--solid lib-all" href="downloads/franconnect-icon-library.zip" download>${I.dl}Download all ${L.items.length} icons (.zip)</a>
+      </div>
+      <div class="seg lib-styles no-swipe" role="radiogroup" aria-label="Filter by style" data-a="up" style="--i:4">
+        <label><input type="radio" name="lib-style" value="" checked><span>All styles</span></label>
+        ${(L.styles || []).map((st) => `<label><input type="radio" name="lib-style" value="${st.id}"><span>${esc(st.name)} <em>${L.items.filter((x) => x.style === st.id).length}</em></span></label>`).join('')}
       </div>
       <div class="lib-cats no-swipe" role="radiogroup" aria-label="Filter by category" data-a="up" style="--i:4">
         <label><input type="radio" name="lib-cat" value="" checked><span>All <em>${L.items.length}</em></span></label>

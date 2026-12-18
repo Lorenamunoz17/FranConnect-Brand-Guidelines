@@ -268,22 +268,26 @@
     const L = window.FC_ICON_LIBRARY, cat = L.cats.find((c) => c.id === x.cat);
     const f = (ext, wide) => `assets/icon-library/${ext}/${x.slug}${wide ? '-wide' : ''}.${ext}`;
     const a = (ext, wide, label) => `<a class="chip${wide ? '' : ' chip--solid'}" href="${f(ext, wide)}" download="franconnect-${x.slug}${wide ? '-wide' : ''}.${ext}">${I.dl}${label}</a>`;
-    openLB(`<div class="lb-icon lb-icon--lib"><img src="${f('svg')}" alt="${esc(x.name)} icon"></div><div class="lb-meta"><h2 class="h-md">${esc(x.name)}</h2><p>${esc(cat ? cat.name : '')} · Engage illustrated icon</p><div class="chips">${a('svg', false, 'SVG')}${a('png', false, 'PNG')}${x.wide ? a('svg', true, 'Wide SVG') + a('png', true, 'Wide PNG') : ''}</div></div>`);
+    openLB(`<div class="lb-icon lb-icon--lib"><img src="${f('svg')}" alt="${esc(x.name)} icon"></div><div class="lb-meta"><h2 class="h-md">${esc(x.name)}</h2><p>${esc(cat ? cat.name : '')} · ${x.style === 'outline' ? 'Style 1 · Outline icon' : 'Style 2 · Illustrated icon'}</p><div class="chips">${a('svg', false, 'SVG')}${a('png', false, 'PNG')}${x.wide ? a('svg', true, 'Wide SVG') + a('png', true, 'Wide PNG') : ''}</div></div>`);
   }
   function bindLibrary() {
     const L = window.FC_ICON_LIBRARY; if (!L) return;
     const q = $('#lib-q'), clr = $('#lib-clear'), cnt = $('#lib-count'), empty = $('#lib-empty');
     const cards = $$('.lib-card');
-    const hay = new Map(L.items.map((x) => { const c = L.cats.find((k) => k.id === x.cat) || {}; return [x.slug, fold(`${x.name} ${c.name || ''} ${c.kw || ''}`)]; }));
+    const hay = new Map(L.items.map((x) => { const c = L.cats.find((k) => k.id === x.cat) || {}; const st = (L.styles || []).find((k) => k.id === x.style) || {}; return [x.slug, fold(`${x.name} ${c.name || ''} ${c.kw || ''} ${x.kw || ''} ${st.name || ''} ${x.style === 'outline' ? 'line linea lineal outline style 1 estilo 1' : 'illustrated ilustrado color style 2 estilo 2 engage'}`)]; }));
     const run = () => {
       const terms = fold(q.value.trim()).split(/\s+/).filter(Boolean);
       const cat = ($('input[name=lib-cat]:checked') || {}).value || '';
+      const sty = ($('input[name=lib-style]:checked') || {}).value || '';
       let n = 0;
       cards.forEach((el) => {
         const h = hay.get(el.dataset.lib) || '';
-        const show = (!cat || el.dataset.cat === cat) && terms.every((t) => h.includes(t));
+        const show = (!cat || el.dataset.cat === cat) && (!sty || el.dataset.style === sty) && terms.every((t) => h.includes(t));
         el.hidden = !show; if (show) n++;
       });
+      const per = {}; let tot = 0;
+      cards.forEach((el) => { const h = hay.get(el.dataset.lib) || ''; if ((!sty || el.dataset.style === sty) && terms.every((t) => h.includes(t))) { per[el.dataset.cat] = (per[el.dataset.cat] || 0) + 1; tot++; } });
+      $$('input[name=lib-cat]').forEach((r) => { const em = r.nextElementSibling.querySelector('em'); if (em) em.textContent = r.value ? (per[r.value] || 0) : tot; });
       clr.hidden = !q.value;
       empty.hidden = n > 0; $('#lib-empty-q').textContent = q.value ? `“${q.value.trim()}”` : 'this filter';
       cnt.textContent = n === L.items.length ? `${n} icons` : `${n} of ${L.items.length} icons`;
@@ -291,8 +295,8 @@
     q.addEventListener('input', run);
     q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; run(); e.stopPropagation(); } });
     clr.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
-    $$('input[name=lib-cat]').forEach((r) => r.addEventListener('change', run));
-    $('#lib-reset').addEventListener('click', () => { q.value = ''; $('input[name=lib-cat][value=""]').checked = true; run(); q.focus(); });
+    $$('input[name=lib-cat], input[name=lib-style]').forEach((r) => r.addEventListener('change', run));
+    $('#lib-reset').addEventListener('click', () => { q.value = ''; $('input[name=lib-cat][value=""]').checked = true; $('input[name=lib-style][value=""]').checked = true; run(); q.focus(); });
     run();
   }
 
