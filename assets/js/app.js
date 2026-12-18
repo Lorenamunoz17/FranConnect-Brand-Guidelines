@@ -298,6 +298,56 @@
     $$('input[name=lib-cat], input[name=lib-style]').forEach((r) => r.addEventListener('change', run));
     $('#lib-reset').addEventListener('click', () => { q.value = ''; $('input[name=lib-cat][value=""]').checked = true; $('input[name=lib-style][value=""]').checked = true; run(); q.focus(); });
     run();
+    bindGenerator(q);
+  }
+
+  /* AI icon generator (served by /api/icon on Vercel) */
+  function bindGenerator(q) {
+    const form = $('#lib-gen-form'); if (!form) return;
+    const nameI = $('#lib-gen-name'), detI = $('#lib-gen-details'), btn = $('#lib-gen-btn'), msg = $('#lib-gen-msg');
+    const out = $('#lib-gen-out'), prev = $('#lib-gen-prev');
+    let last = null, busyGen = false;
+    const say = (t, kind = '') => { msg.textContent = t; msg.dataset.kind = kind; };
+    const slug = (t) => fold(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'icon';
+    const save = (blob, fn) => { const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast(`<span>Downloading <b>${esc(fn)}</b></span>`); };
+    const MSG = { not_configured: 'The generator is not set up yet. An admin needs to add the API key in Vercel.', rate_limited: 'Hourly limit reached. Try again later.', timeout: 'It took too long. Try again.', invalid_svg: 'The result was not usable. Try again or rephrase it.', forbidden_origin: 'The generator only works on the official site.' };
+    async function generate() {
+      if (busyGen) return;
+      const name = nameI.value.trim();
+      if (name.length < 2) { say('Describe the icon first.', 'warn'); nameI.focus(); return; }
+      const style = ($('input[name=lib-gen-style]:checked') || {}).value || 'outline';
+      busyGen = true; btn.disabled = true; btn.textContent = 'Generating…'; say(style === 'illustrated' ? 'Drawing the illustration — this can take up to a minute.' : 'Drawing the icon — this takes a few seconds.', 'info');
+      form.classList.add('is-busy');
+      try {
+        const r = await fetch('api/icon', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, details: detI.value.trim(), style }) });
+        const j = await r.json().catch(() => null);
+        if (!j) throw Object.assign(new Error('x'), { code: r.status === 404 ? 'not_available' : 'bad_response' });
+        if (j.status !== 'ok') throw Object.assign(new Error('x'), { code: j.error && j.error.code, text: j.error && j.error.message });
+        last = { svg: j.data.svg, style, name };
+        prev.innerHTML = `<img alt="${esc(name)} icon" src="${URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml' }))}">`;
+        prev.dataset.style = style;
+        $('#lib-gen-title').textContent = name;
+        $('#lib-gen-sub').textContent = ` · ${style === 'illustrated' ? 'Style 2 · Illustrated' : 'Style 1 · Outline'} · AI draft`;
+        out.hidden = false; say('');
+        out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } catch (e) {
+        say(e.code === 'not_available' ? 'The generator works on the Vercel site only.' : (MSG[e.code] || e.text || 'Something went wrong. Try again.'), 'warn');
+      } finally { busyGen = false; btn.disabled = false; btn.textContent = 'Generate icon'; form.classList.remove('is-busy'); }
+    }
+    form.addEventListener('submit', (e) => { e.preventDefault(); generate(); });
+    $('#lib-gen-again').addEventListener('click', generate);
+    $('#lib-gen-svg').addEventListener('click', () => last && save(new Blob([last.svg], { type: 'image/svg+xml' }), `franconnect-${slug(last.name)}.svg`));
+    $('#lib-gen-png').addEventListener('click', () => {
+      if (!last) return;
+      const vb = last.svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/), w = vb ? +vb[1] : 1, h = vb ? +vb[2] : 1;
+      const W = 1000, H = Math.round(W * h / w), img = new Image(), u = URL.createObjectURL(new Blob([last.svg], { type: 'image/svg+xml' }));
+      img.onload = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(img, 0, 0, W, H); URL.revokeObjectURL(u); c.toBlob((b) => b && save(b, `franconnect-${slug(last.name)}.png`), 'image/png'); };
+      img.src = u;
+    });
+    $('#lib-make').addEventListener('click', () => {
+      nameI.value = q.value.trim(); $('#lib-gen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => nameI.focus({ preventScroll: true }), 400);
+    });
   }
 
   /* ---------------- Global delegated events ---------------- */

@@ -1,0 +1,3 @@
+{
+  "functions": { "api/icon.js": { "maxDuration": 60 } }
+}

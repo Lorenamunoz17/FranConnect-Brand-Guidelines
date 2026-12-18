@@ -441,7 +441,23 @@
       </div>
       <p class="lib-count" id="lib-count" aria-live="polite" data-a="up" style="--i:5"></p>
       <div class="lib-grid" id="lib-grid">${L.items.map(card).join('')}</div>
-      <div class="lib-empty" id="lib-empty" hidden><p>No icons match <b id="lib-empty-q"></b>.</p><button type="button" class="chip" id="lib-reset">Show all icons</button></div>
+      <div class="lib-empty" id="lib-empty" hidden><p>No icons match <b id="lib-empty-q"></b>.</p><div class="chips"><button type="button" class="chip chip--solid" id="lib-make">Create it with AI</button><button type="button" class="chip" id="lib-reset">Show all icons</button></div></div>
+      <section class="lib-gen no-swipe" id="lib-gen" aria-labelledby="lib-gen-h">
+        <div class="lib-gen-head"><span class="lib-gen-badge">AI</span><div><h2 id="lib-gen-h" class="h-md">Can’t find an icon? Create one</h2><p class="muted">Describe it, choose a style and the generator draws a new icon following the FranConnect style. Review it before using it in official materials.</p></div></div>
+        <form id="lib-gen-form" class="lib-gen-form" novalidate>
+          <label class="lib-field"><span>What should the icon show?</span><input id="lib-gen-name" required minlength="2" maxlength="80" placeholder="e.g. Customer loyalty program" autocomplete="off"></label>
+          <label class="lib-field"><span>Details <em>(optional)</em></span><input id="lib-gen-details" maxlength="240" placeholder="e.g. a gift card with a heart" autocomplete="off"></label>
+          <fieldset class="lib-gen-styles"><legend>Style</legend>
+            <label><input type="radio" name="lib-gen-style" value="outline" checked><span><img src="assets/icon-library/svg/outline-chat.svg" alt=""><b>Style 1 · Outline</b><small>Simple navy line icon</small></span></label>
+            <label><input type="radio" name="lib-gen-style" value="illustrated"><span><img src="assets/icon-library/svg/franchisee-support.svg" alt=""><b>Style 2 · Illustrated</b><small>Colorful Engage illustration</small></span></label>
+          </fieldset>
+          <div class="lib-gen-go"><button type="submit" class="chip chip--solid" id="lib-gen-btn">Generate icon</button><p class="lib-gen-msg" id="lib-gen-msg" role="status" aria-live="polite"></p></div>
+        </form>
+        <div class="lib-gen-out" id="lib-gen-out" hidden>
+          <div class="lib-gen-prev" id="lib-gen-prev"></div>
+          <div class="lib-gen-acts"><p><b id="lib-gen-title"></b><span id="lib-gen-sub"></span></p><div class="chips"><button type="button" class="chip chip--solid" id="lib-gen-svg">${I.dl}SVG</button><button type="button" class="chip chip--solid" id="lib-gen-png">${I.dl}PNG</button><button type="button" class="chip" id="lib-gen-again">Generate another version</button></div></div>
+        </div>
+      </section>
     </div>`;
   };
 

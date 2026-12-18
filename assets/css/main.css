@@ -1167,3 +1167,44 @@ button.ck-where:hover, button.ck-where.on { background: var(--navy); border-colo
 .lib-styles em { font-style: normal; font-size: .72rem; opacity: .75; }
 .lib-card--outline .lib-art img { width: 70%; height: 70%; }
 @media (max-width: 640px) { .lib-styles { display: flex; width: 100%; } .lib-styles label { flex: 1; } .lib-styles span { width: 100%; justify-content: center; padding: .5rem .4rem; font-size: .78rem; } }
+
+/* AI icon generator */
+.lib-gen { margin-top: clamp(32px, 4vw, 56px); padding: clamp(20px, 2.6vw, 36px); border-radius: var(--r-lg, 16px); background: linear-gradient(135deg, #F4F7FA 0%, #FFFFFF 70%); border: 1px solid var(--line); box-shadow: var(--sh); }
+.lib-gen-head { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+.lib-gen-head p { max-width: 70ch; margin-top: .3rem; }
+.lib-gen-badge { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--orange); color: #fff; font-weight: 700; letter-spacing: .04em; }
+.lib-gen-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+.lib-field { display: grid; gap: .4rem; font-size: .84rem; font-weight: 500; }
+.lib-field em { font-style: normal; color: var(--muted); font-weight: 400; }
+.lib-field input { height: 48px; padding: 0 .9rem; border-radius: 10px; border: 1px solid var(--line); background: #fff; font: inherit; font-size: .95rem; color: var(--ink); outline: 0; transition: border-color .2s, box-shadow .2s; }
+.lib-field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(23, 102, 155, .18); }
+.lib-gen-styles { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; border: 0; padding: 0; margin: 0; }
+.lib-gen-styles legend { font-size: .84rem; font-weight: 500; margin-bottom: .4rem; }
+.lib-gen-styles label { position: relative; }
+.lib-gen-styles input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.lib-gen-styles span { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: .9rem; align-items: center; padding: .8rem 1rem; border-radius: 12px; border: 2px solid var(--line); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.lib-gen-styles img { grid-row: span 2; width: 56px; height: 56px; object-fit: contain; }
+.lib-gen-styles b { font-size: .92rem; align-self: end; }
+.lib-gen-styles small { color: var(--muted); font-size: .8rem; align-self: start; }
+.lib-gen-styles input:checked + span { border-color: var(--navy); box-shadow: 0 8px 22px -14px rgba(2, 26, 56, .6); }
+.lib-gen-styles input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.lib-gen-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.lib-gen-go .chip--solid { height: 48px; padding: 0 1.6rem; border-radius: 10px; font-size: .92rem; }
+.lib-gen-go .chip--solid:disabled { opacity: .7; cursor: progress; }
+.lib-gen-msg { font-size: .86rem; color: var(--muted); }
+.lib-gen-msg[data-kind="warn"] { color: #B4262E; font-weight: 500; }
+.lib-gen-form.is-busy .lib-gen-go .chip--solid { background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, .25), transparent); background-size: 200% 100%; animation: genShimmer 1.2s linear infinite; }
+@keyframes genShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.lib-gen-out { margin-top: 1.4rem; display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 1.2rem 1.6rem; align-items: center; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.lib-gen-prev { display: grid; place-items: center; aspect-ratio: 1; border-radius: 14px; background: var(--gray-50); border: 1px solid var(--line); }
+.lib-gen-prev img { width: 82%; height: 82%; object-fit: contain; animation: libIn .5s var(--ease) both; }
+.lib-gen-prev[data-style="outline"] img { width: 64%; height: 64%; }
+.lib-gen-acts p { margin-bottom: .8rem; }
+.lib-gen-acts p span { color: var(--muted); font-size: .88rem; }
+.lib-gen-acts .chips { justify-content: flex-start; }
+@media (max-width: 760px) {
+  .lib-gen-form, .lib-gen-styles, .lib-gen-out { grid-template-columns: 1fr; }
+  .lib-gen-out { justify-items: center; text-align: center; }
+  .lib-gen-prev { width: min(260px, 100%); }
+  .lib-gen-acts .chips { justify-content: center; }
+}
