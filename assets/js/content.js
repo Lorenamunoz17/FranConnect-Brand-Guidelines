@@ -63,7 +63,9 @@ FC.chapters = [
       { id: 'styles', num: '4.1', title: 'Icon Styles', artboard: 18,
         lead: 'FranConnect uses two complementary icon styles. Each serves a different communication purpose while maintaining a consistent brand identity.' },
       { id: 'consistency', num: '4.2', title: 'Icon Consistency & Usage', artboard: 19,
-        lead: 'Maintain a consistent icon style to ensure clarity and visual cohesion across brand materials.' }
+        lead: 'Maintain a consistent icon style to ensure clarity and visual cohesion across brand materials.' },
+      { id: 'library', num: '4.3', title: 'Icon Library',
+        lead: 'The full set of illustrated icons for the Engage portal. Search by name or topic, filter by category and download any icon as SVG or PNG.' }
     ]
   },
   {

@@ -158,7 +158,7 @@
     if (!wrap) return;
     wrap.style.zoom = '';
     const k = fitR && fitR.section ? `${fitR.chapter.id}/${fitR.section.id}` : '';
-    if (k === 'checker/check' || innerWidth < 961 || innerHeight < 560 || !('zoom' in wrap.style)) return;
+    if (k === 'checker/check' || k === 'iconography/library' || innerWidth < 961 || innerHeight < 560 || !('zoom' in wrap.style)) return;
     let z = 1;
     for (let n = 0; n < 5; n++) {
       const over = main.scrollHeight - main.clientHeight;
@@ -260,6 +260,42 @@
     openLB(`<div class="lb-icon">${svg(key, 'ico')}</div><div class="lb-meta"><h2 class="h-md">${esc(FC.icons.labels[key] || key)}</h2><p>${key.startsWith('illustrative') ? 'Illustrative icon' : 'Outline icon'} · vector (SVG)</p><div class="chips"><button class="chip" data-dl="${key}" data-ext="svg">${I.dl}SVG</button></div></div>`);
   }
 
+  /* ---------------- Icon library ---------------- */
+  const fold = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  function libItem(slug) { const L = window.FC_ICON_LIBRARY; return L && L.items.find((x) => x.slug === slug); }
+  function libLB(slug) {
+    const x = libItem(slug); if (!x) return;
+    const L = window.FC_ICON_LIBRARY, cat = L.cats.find((c) => c.id === x.cat);
+    const f = (ext, wide) => `assets/icon-library/${ext}/${x.slug}${wide ? '-wide' : ''}.${ext}`;
+    const a = (ext, wide, label) => `<a class="chip${wide ? '' : ' chip--solid'}" href="${f(ext, wide)}" download="franconnect-${x.slug}${wide ? '-wide' : ''}.${ext}">${I.dl}${label}</a>`;
+    openLB(`<div class="lb-icon lb-icon--lib"><img src="${f('svg')}" alt="${esc(x.name)} icon"></div><div class="lb-meta"><h2 class="h-md">${esc(x.name)}</h2><p>${esc(cat ? cat.name : '')} · Engage illustrated icon</p><div class="chips">${a('svg', false, 'SVG')}${a('png', false, 'PNG')}${x.wide ? a('svg', true, 'Wide SVG') + a('png', true, 'Wide PNG') : ''}</div></div>`);
+  }
+  function bindLibrary() {
+    const L = window.FC_ICON_LIBRARY; if (!L) return;
+    const q = $('#lib-q'), clr = $('#lib-clear'), cnt = $('#lib-count'), empty = $('#lib-empty');
+    const cards = $$('.lib-card');
+    const hay = new Map(L.items.map((x) => { const c = L.cats.find((k) => k.id === x.cat) || {}; return [x.slug, fold(`${x.name} ${c.name || ''} ${c.kw || ''}`)]; }));
+    const run = () => {
+      const terms = fold(q.value.trim()).split(/\s+/).filter(Boolean);
+      const cat = ($('input[name=lib-cat]:checked') || {}).value || '';
+      let n = 0;
+      cards.forEach((el) => {
+        const h = hay.get(el.dataset.lib) || '';
+        const show = (!cat || el.dataset.cat === cat) && terms.every((t) => h.includes(t));
+        el.hidden = !show; if (show) n++;
+      });
+      clr.hidden = !q.value;
+      empty.hidden = n > 0; $('#lib-empty-q').textContent = q.value ? `“${q.value.trim()}”` : 'this filter';
+      cnt.textContent = n === L.items.length ? `${n} icons` : `${n} of ${L.items.length} icons`;
+    };
+    q.addEventListener('input', run);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Escape' && q.value) { q.value = ''; run(); e.stopPropagation(); } });
+    clr.addEventListener('click', () => { q.value = ''; run(); q.focus(); });
+    $$('input[name=lib-cat]').forEach((r) => r.addEventListener('change', run));
+    $('#lib-reset').addEventListener('click', () => { q.value = ''; $('input[name=lib-cat][value=""]').checked = true; run(); q.focus(); });
+    run();
+  }
+
   /* ---------------- Global delegated events ---------------- */
   document.addEventListener('click', (e) => {
     const c = e.target.closest('[data-copy]'); if (c) { copy(c.dataset.copy, c.dataset.copyLabel); return; }
@@ -267,6 +303,7 @@
     const z = e.target.closest('[data-zoom]'); if (z) { openLB(`<img class="lb-img" src="${z.dataset.zoom}" alt="">`, esc(z.dataset.caption || '')); return; }
     const zl = e.target.closest('[data-zoom-logo]'); if (zl) { logoLB(zl.dataset.zoomLogo); return; }
     const zi = e.target.closest('[data-zoom-icon]'); if (zi) { iconLB(zi.dataset.zoomIcon); return; }
+    const lb = e.target.closest('[data-lib]'); if (lb) { libLB(lb.dataset.lib); return; }
   });
 
   document.addEventListener('keydown', (e) => {
@@ -284,6 +321,8 @@
     const k = r.section ? `${r.chapter.id}/${r.section.id}` : r.kind;
 
     if (k === 'checker/check' && FC.checker) FC.checker.mount();
+
+    if (k === 'iconography/library') bindLibrary();
 
     if (k === 'logo/clear-space') {
       const t = $('#cs-toggle'), box = $('#clearspace');
